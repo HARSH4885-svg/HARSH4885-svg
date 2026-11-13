@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280" role="img" aria-label="Developer Workspace with Chess Strategy (Light)">
+  <defs>
+    <linearGradient id="laptopScreenLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F6F8FA"/>
+    </linearGradient>
+
+    <linearGradient id="laptopBodyLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2DDD4"/>
+      <stop offset="100%" stop-color="#CEC7BC"/>
+    </linearGradient>
+
+    <linearGradient id="goldHighlightLight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8A6D2F"/>
+      <stop offset="100%" stop-color="#B49A62"/>
+    </linearGradient>
+
+    <filter id="deskGlowLight" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#8C8273" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+
+  <!-- Background container with soft rounded border -->
+  <rect width="400" height="280" rx="10" fill="#FAF8F3" stroke="#D8D0C3" stroke-width="1"/>
+  
+  <!-- Subtle chessboard watermark grid in top-right corner -->
+  <g opacity="0.12" transform="translate(240, 15)">
+    <rect x="0" y="0" width="30" height="30" fill="#8A6D2F"/>
+    <rect x="30" y="0" width="30" height="30" fill="#FFFFFF"/>
+    <rect x="60" y="0" width="30" height="30" fill="#8A6D2F"/>
+    <rect x="90" y="0" width="30" height="30" fill="#FFFFFF"/>
+    <rect x="0" y="30" width="30" height="30" fill="#FFFFFF"/>
+    <rect x="30" y="30" width="30" height="30" fill="#8A6D2F"/>
+    <rect x="60" y="30" width="30" height="30" fill="#FFFFFF"/>
+    <rect x="90" y="30" width="30" height="30" fill="#8A6D2F"/>
+    <rect x="0" y="60" width="30" height="30" fill="#8A6D2F"/>
+    <rect x="30" y="60" width="30" height="30" fill="#FFFFFF"/>
+    <rect x="60" y="60" width="30" height="30" fill="#8A6D2F"/>
+    <rect x="90" y="60" width="30" height="30" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Ambient light behind workstation -->
+  <ellipse cx="180" cy="140" rx="120" ry="70" fill="#8A6D2F" fill-opacity="0.05"/>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       DESK SURFACE (Subtle Perspective Platform)
+  ════════════════════════════════════════════════════════════════ -->
+  <polygon points="30,225 370,225 340,245 60,245" fill="#EAE5DB" stroke="#D4CBBF" stroke-width="1"/>
+  <line x1="30" y1="225" x2="370" y2="225" stroke="#C4B9A5" stroke-width="1.5"/>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LAPTOP COMPUTER
+  ════════════════════════════════════════════════════════════════ -->
+  <g transform="translate(55, 65)">
+    <!-- Screen Bezel -->
+    <rect x="0" y="0" width="190" height="125" rx="6" fill="#E0D8CB" stroke="#C4B9A5" stroke-width="1.5"/>
+    <!-- Web Camera -->
+    <circle cx="95" cy="5" r="1.5" fill="#8C8273"/>
+    
+    <!-- Screen Display (GitHub Light Theme) -->
+    <rect x="7" y="10" width="176" height="106" rx="3" fill="url(#laptopScreenLight)" stroke="#D0C7B7" stroke-width="0.5"/>
+
+    <!-- Code Editor UI -->
+    <!-- Window controls -->
+    <circle cx="16" cy="18" r="2.5" fill="#E5534B"/>
+    <circle cx="24" cy="18" r="2.5" fill="#D29922"/>
+    <circle cx="32" cy="18" r="2.5" fill="#3FB950"/>
+
+    <!-- Editor Tab -->
+    <rect x="42" y="13" width="55" height="10" rx="2" fill="#EAE5DB"/>
+    <text x="47" y="21" fill="#1F2328" class="mono" font-size="6.5">strategy.cpp</text>
+
+    <!-- Code Lines / Tokens (GitHub Light Editor Syntax) -->
+    <!-- Line 1: #include <algorithm> -->
+    <text x="14" y="34" fill="#CF222E" class="mono" font-size="7">#include</text>
+    <text x="56" y="34" fill="#0550AE" class="mono" font-size="7">&lt;algorithm&gt;</text>
+    
+    <!-- Line 2: class ChessEngine { -->
+    <text x="14" y="46" fill="#CF222E" class="mono" font-size="7">class</text>
+    <text x="44" y="46" fill="#953800" class="mono" font-size="7">ChessEngine</text>
+    <text x="100" y="46" fill="#1F2328" class="mono" font-size="7">{</text>
+
+    <!-- Line 3: Move findBestMove() { -->
+    <text x="24" y="58" fill="#0550AE" class="mono" font-size="7">Move</text>
+    <text x="50" y="58" fill="#8250DF" class="mono" font-size="7">findBestMove</text>
+    <text x="110" y="58" fill="#1F2328" class="mono" font-size="7">() {</text>
+
+    <!-- Line 4: evaluatePosition(); -->
+    <text x="34" y="70" fill="#57606A" class="mono" font-size="6.5">// plan 3 moves ahead</text>
+
+    <!-- Line 5: return optimalMove; -->
+    <text x="34" y="82" fill="#CF222E" class="mono" font-size="7">return</text>
+    <text x="68" y="82" fill="#1F2328" class="mono" font-size="7">optimalMove;</text>
+
+    <!-- Line 6: } -->
+    <text x="24" y="94" fill="#1F2328" class="mono" font-size="7">}</text>
+
+    <!-- Terminal Pane below -->
+    <rect x="7" y="100" width="176" height="16" fill="#F0ECE4"/>
+    <text x="14" y="111" fill="#1A7F37" class="mono" font-size="6.5">✔ Build succeeded [0 errors]</text>
+
+    <!-- Laptop Base / Keyboard -->
+    <polygon points="-15,130 205,130 195,145 -5,145" fill="url(#laptopBodyLight)" stroke="#C4B9A5" stroke-width="1"/>
+    <!-- Trackpad -->
+    <rect x="72" y="133" width="46" height="8" rx="1.5" fill="#D8D0C3" stroke="#B8AD9B" stroke-width="0.75"/>
+    <!-- Keyboard indent -->
+    <polygon points="5,131 185,131 180,137 10,137" fill="#C4B9A5"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CHESS STATUE: PROMINENT STAUNTON KNIGHT ON DESK (CHARCOAL/BLACK)
+  ════════════════════════════════════════════════════════════════ -->
+  <g transform="translate(280, 115)">
+    <!-- Pedestal shadow -->
+    <ellipse cx="36" cy="115" rx="34" ry="7" fill="#8C8273" fill-opacity="0.25"/>
+
+    <!-- Pedestal Base -->
+    <rect x="8" y="106" width="56" height="7" rx="1.5" fill="#E0D8CB" stroke="#B8AD9B" stroke-width="1"/>
+    <rect x="14" y="101" width="44" height="6" rx="1" fill="#EAE5DB" stroke="#C4B9A5" stroke-width="1"/>
+    <rect x="18" y="96" width="36" height="6" rx="1" fill="#DCD5C8" stroke="#B8AD9B" stroke-width="1"/>
+
+    <!-- Authentic Staunton Knight Vector (Charcoal with white fine details) -->
+    <g transform="translate(10, 16) scale(1.15)">
+      <!-- Silhouette body in solid charcoal -->
+      <path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18"
+            fill="#1F2328" stroke="#1F2328" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10"
+            fill="#1F2328" stroke="#1F2328" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Knight Eye in white -->
+      <circle cx="9" cy="25.5" r="1.3" fill="#FFFFFF"/>
+      <!-- Mane Detailing in white -->
+      <ellipse cx="14.5" cy="15.5" rx="1.8" ry="0.8" transform="rotate(30 14.5 15.5)" fill="#FFFFFF"/>
+      <ellipse cx="18.5" cy="12" rx="1.8" ry="0.8" transform="rotate(30 18.5 12)" fill="#FFFFFF"/>
+      <ellipse cx="13" cy="21" rx="1.5" ry="0.7" transform="rotate(40 13 21)" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Tactical Label beneath Knight -->
+    <text x="36" y="126" fill="#656D76" class="mono" font-size="8" text-anchor="middle" letter-spacing="1">
+      KNIGHT · TACTICS
+    </text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       COFFEE CUP ON DESK
+  ════════════════════════════════════════════════════════════════ -->
+  <g transform="translate(32, 192)">
+    <!-- Saucer -->
+    <ellipse cx="18" cy="28" rx="14" ry="3" fill="#E0D8CB" stroke="#B8AD9B" stroke-width="0.75"/>
+    <!-- Cup -->
+    <path d="M7,12 L9,26 C9,27.5 13,28 18,28 C23,28 27,27.5 27,26 L29,12 Z" fill="#FFFFFF" stroke="#B8AD9B" stroke-width="1"/>
+    <!-- Cup handle -->
+    <path d="M28,15 C33,15 33,23 27,23" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Steam waves -->
+    <path d="M14,8 Q12,4 15,1 Q18,-2 15,-6" fill="none" stroke="#8C8273" stroke-opacity="0.3" stroke-width="1" stroke-linecap="round"/>
+    <path d="M21,7 Q23,3 20,0 Q17,-3 21,-7" fill="none" stroke="#8C8273" stroke-opacity="0.25" stroke-width="1" stroke-linecap="round"/>
+  </g>
+
+  <!-- Subtitle banner at bottom -->
+  <g transform="translate(20, 266)">
+    <text x="0" y="0" fill="#656D76" class="mono" font-size="9" letter-spacing="1">
+      // STRATEGY IN MIND, CODE IN HAND
+    </text>
+  </g>
+</svg>

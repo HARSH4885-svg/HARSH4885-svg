@@ -7,45 +7,53 @@ from playwright.sync_api import sync_playwright
 
 def capture_both(artifact_dir):
     os.makedirs(artifact_dir, exist_ok=True)
-    dark_path = os.path.join(artifact_dir, "header_dark_preview.png")
-    light_path = os.path.join(artifact_dir, "header_light_preview.png")
+    dark_header_path = os.path.join(artifact_dir, "header_dark_preview.png")
+    light_header_path = os.path.join(artifact_dir, "header_light_preview.png")
+    dark_about_path = os.path.join(artifact_dir, "about_dark_preview.png")
+    light_about_path = os.path.join(artifact_dir, "about_light_preview.png")
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
         
         # 1. Capture Dark Theme
-        context_dark = browser.new_context(viewport={"width": 1280, "height": 900}, color_scheme="dark")
-        page_dark = context_dark.new_page()
-        page_dark.goto("http://localhost:3456")
-        page_dark.wait_for_selector("#content img", timeout=5000)
-        page_dark.evaluate("setTheme('dark')")
-        page_dark.wait_for_timeout(1500)
-        page_dark.wait_for_function("""() => {
+        c1 = browser.new_context(viewport={"width": 1280, "height": 1300}, color_scheme="dark")
+        p1 = c1.new_page()
+        p1.goto("http://localhost:3456")
+        p1.wait_for_selector("#content img")
+        p1.evaluate("setTheme('dark')")
+        p1.wait_for_timeout(3500)
+        p1.wait_for_function("""() => {
             const imgs = Array.from(document.querySelectorAll('#content img'));
             return imgs.length > 0 && imgs.every(img => img.complete);
         }""", timeout=15000)
-        shot_dark = page_dark.screenshot()
-        im_dark = Image.open(io.BytesIO(shot_dark))
-        im_dark.crop((0, 0, im_dark.size[0], min(560, im_dark.size[1]))).save(dark_path)
-        print(f"📸 Captured dark preview: {dark_path}")
-        context_dark.close()
+        shot1 = p1.screenshot()
+        im1 = Image.open(io.BytesIO(shot1))
+        # Crop Header (0 to 560)
+        im1.crop((0, 0, 1280, 560)).save(dark_header_path)
+        # Crop About Me section (from divider down through about table: roughly 470 to 1050)
+        im1.crop((0, 470, 1280, 1060)).save(dark_about_path)
+        print(f"📸 Saved dark about: {dark_about_path}")
+        c1.close()
 
         # 2. Capture Light Theme
-        context_light = browser.new_context(viewport={"width": 1280, "height": 900}, color_scheme="light")
-        page_light = context_light.new_page()
-        page_light.goto("http://localhost:3456")
-        page_light.wait_for_selector("#content img", timeout=5000)
-        page_light.evaluate("setTheme('light')")
-        page_light.wait_for_timeout(1500)
-        page_light.wait_for_function("""() => {
+        c2 = browser.new_context(viewport={"width": 1280, "height": 1300}, color_scheme="light")
+        p2 = c2.new_page()
+        p2.goto("http://localhost:3456")
+        p2.wait_for_selector("#content img")
+        p2.evaluate("setTheme('light')")
+        p2.wait_for_timeout(3500)
+        p2.wait_for_function("""() => {
             const imgs = Array.from(document.querySelectorAll('#content img'));
             return imgs.length > 0 && imgs.every(img => img.complete);
         }""", timeout=15000)
-        shot_light = page_light.screenshot()
-        im_light = Image.open(io.BytesIO(shot_light))
-        im_light.crop((0, 0, im_light.size[0], min(560, im_light.size[1]))).save(light_path)
-        print(f"📸 Captured light preview: {light_path}")
-        context_light.close()
+        shot2 = p2.screenshot()
+        im2 = Image.open(io.BytesIO(shot2))
+        # Crop Header
+        im2.crop((0, 0, 1280, 560)).save(light_header_path)
+        # Crop About Me section
+        im2.crop((0, 470, 1280, 1060)).save(light_about_path)
+        print(f"📸 Saved light about: {light_about_path}")
+        c2.close()
 
         browser.close()
 

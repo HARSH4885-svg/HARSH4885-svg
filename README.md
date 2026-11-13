@@ -36,21 +36,25 @@
 </div>
 
 <!-- ABOUT ME -->
-## ♟ &nbsp;About Me
+## ♟️ &nbsp;About Me
 
 <table>
 <tr>
-<td valign="top" width="60%">
+<td valign="middle" width="58%">
 
-- 🚀 **Software Development** — Interested in software development, problem-solving, and building practical, well-engineered applications.
-- 💻 **Languages & Web** — Enjoy working with core programming languages, exploring web technologies, and understanding how systems fit together under the hood.
-- 🧩 **Algorithms & Foundations** — Continuously improving my understanding of Data Structures and Algorithms through disciplined problem-solving and competitive programming.
-- 🎨 **Design & Prototyping** — Appreciate clean interfaces and thoughtful developer experiences, using tools like **Figma** and **Canva** to design before building.
-- ♞ **Chess & Mindset** — An avid chess enthusiast. The game directly influences how I approach challenging engineering problems: **think ahead, stay patient, and make thoughtful, deliberate decisions**.
+- 💻 **Software Development** — Passionate about building robust applications, exploring modern web technologies, and understanding systems from the ground up.
+- 🧩 **Algorithms &amp; Problem Solving** — Focused on **Data Structures &amp; Algorithms** and competitive programming; enjoying the challenge of writing clean, optimal solutions.
+- 🌐 **Full-Stack &amp; Web** — Building responsive interfaces with **React, TypeScript, and Tailwind CSS**, backed by pragmatic backend architecture.
+- 🎨 **Design &amp; Prototyping** — Bridging engineering and user experience with tools like **Figma** and **Canva** to create thoughtful, intuitive designs.
+- ♞ **Chess &amp; Strategy** — An avid chess enthusiast. The game directly influences how I approach complex engineering challenges: **think ahead, stay patient, and make deliberate moves**.
 
 </td>
-<td valign="center" align="center" width="40%">
-<img src="assets/about-illustration.svg" width="100%" alt="Tactical Thinking & Scalable Code" />
+<td valign="middle" align="center" width="42%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/about-illustration-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/about-illustration-light.svg">
+  <img src="assets/about-illustration-dark.svg" width="100%" alt="Developer Workspace with Chess Strategy" />
+</picture>
 </td>
 </tr>
 </table>
