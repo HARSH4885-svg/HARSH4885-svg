@@ -2,7 +2,7 @@
      width="800" height="110"
      viewBox="0 0 800 110"
      role="img"
-     aria-label="Chess Quote: Every move is a decision. Every decision shapes the game.">
+     aria-label="Chess Quote: Code is like chess: one careless move can change everything.">
 
   <defs>
     <linearGradient id="quoteGrad" x1="0" y1="0" x2="1" y2="0">
@@ -74,7 +74,7 @@
   <text x="46" y="28" class="quote-title">&#x2658; GRANDMASTER&#x27;S NOTE &#x00B7; APHORISM</text>
 
   <!-- Quote content -->
-  <text x="46" y="58" class="quote-text">&#x201C;Every move is a decision. Every decision shapes the game.&#x201D;</text>
+  <text x="46" y="58" class="quote-text">&#x201C;Code is like chess: one careless move can change everything.&#x201D;</text>
 
   <!-- Attribution -->
   <text x="46" y="86" class="quote-attr">&#x2014; original aphorism &#x00B7; HARSH4885-svg</text>
