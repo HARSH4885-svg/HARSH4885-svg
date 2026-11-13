@@ -1,24 +1,39 @@
 <div align="center">
 
-<!-- HEADER -->
-<img src="assets/header.svg" width="800" alt="Harshvardhan — Developer × Problem Solver" />
+<!-- HEADER (THEME AWARE) -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
+  <img src="assets/header-dark.svg" width="100%" alt="Harshvardhan — Chess × Software Engineering" />
+</picture>
+
+<!-- TYPING ANIMATION (THEME AWARE) -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=500&amp;size=16&amp;pause=1200&amp;color=EDE8DC&amp;center=true&amp;vCenter=true&amp;width=700&amp;height=45&amp;lines=I+write+code+like+I+play+chess+%E2%80%94+several+moves+ahead.;Full-Stack+Development+%E2%80%A2+Algorithms+%E2%80%A2+Clean+Code;Strategic+thinker+%E2%80%A2+Problem+solver+%E2%80%A2+Continuous+learner">
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=500&amp;size=16&amp;pause=1200&amp;color=1F2328&amp;center=true&amp;vCenter=true&amp;width=700&amp;height=45&amp;lines=I+write+code+like+I+play+chess+%E2%80%94+several+moves+ahead.;Full-Stack+Development+%E2%80%A2+Algorithms+%E2%80%A2+Clean+Code;Strategic+thinker+%E2%80%A2+Problem+solver+%E2%80%A2+Continuous+learner">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=500&amp;size=16&amp;pause=1200&amp;color=EDE8DC&amp;center=true&amp;vCenter=true&amp;width=700&amp;height=45&amp;lines=I+write+code+like+I+play+chess+%E2%80%94+several+moves+ahead.;Full-Stack+Development+%E2%80%A2+Algorithms+%E2%80%A2+Clean+Code;Strategic+thinker+%E2%80%A2+Problem+solver+%E2%80%A2+Continuous+learner" alt="Typing Tagline" />
+  </picture>
+</p>
+
+<!-- SOCIAL / PROFILE BADGES -->
+<p align="center">
+  <a href="https://github.com/HARSH4885-svg"><img src="https://img.shields.io/badge/GitHub-0A0A0A?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://linkedin.com"><img src="https://img.shields.io/badge/LinkedIn-0A0A0A?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn" /></a>
+  <a href="https://leetcode.com"><img src="https://img.shields.io/badge/LeetCode-0A0A0A?style=for-the-badge&logo=leetcode&logoColor=FFA116" alt="LeetCode" /></a>
+  <a href="mailto:harshvardhan@example.com"><img src="https://img.shields.io/badge/Email-0A0A0A?style=for-the-badge&logo=gmail&logoColor=EA4335" alt="Email" /></a>
+</p>
+
+<!-- CHESS PATTERN DIVIDER (THEME AWARE) -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-chess-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-chess-light.svg">
+    <img src="assets/divider-chess-dark.svg" width="100%" alt="Chess Divider" />
+  </picture>
+</p>
 
 </div>
-
----
-
-<!-- INTRO -->
-<div align="center">
-
-```
-♟  Developer. Problem Solver. Chess Enthusiast.
-   Turning ideas into working, resilient software.
-   I write code like I play chess — several moves ahead.
-```
-
-</div>
-
----
 
 <!-- ABOUT ME -->
 ## ♟ &nbsp;About Me

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="12" viewBox="0 0 880 12" role="img" aria-label="Chessboard Divider (Light)">
+  <defs>
+    <pattern id="dividerSquaresLight" x="0" y="0" width="24" height="12" patternUnits="userSpaceOnUse">
+      <rect x="0"  y="0" width="12" height="6" fill="#C4B9A5" fill-opacity="0.6"/>
+      <rect x="12" y="0" width="12" height="6" fill="#EAE5DA"/>
+      <rect x="0"  y="6" width="12" height="6" fill="#EAE5DA"/>
+      <rect x="12" y="6" width="12" height="6" fill="#C4B9A5" fill-opacity="0.6"/>
+    </pattern>
+    <linearGradient id="fadeMaskLight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="85%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="dividerMaskLight">
+      <rect width="880" height="12" fill="url(#fadeMaskLight)"/>
+    </mask>
+  </defs>
+
+  <rect width="880" height="12" fill="url(#dividerSquaresLight)" mask="url(#dividerMaskLight)"/>
+  <line x1="80" y1="6" x2="800" y2="6" stroke="#8A6D2F" stroke-width="0.75" stroke-opacity="0.4" stroke-dasharray="3 4"/>
+</svg>
