@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="150" viewBox="0 0 800 150" role="img" aria-label="Contribution Snake Preview">
+  <defs>
+    <style>
+      .snake-text { font-family: 'Courier New', Courier, monospace; font-size: 11px; fill: #888888; }
+      .snake-title { font-family: 'Courier New', Courier, monospace; font-size: 12px; fill: #c9a84c; font-weight: bold; letter-spacing: 1.5px; }
+      @keyframes crawl {
+        0% { transform: translateX(0); }
+        50% { transform: translateX(40px); }
+        100% { transform: translateX(0); }
+      }
+      .snake-head { animation: crawl 4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="800" height="150" rx="6" ry="6" fill="#0a0a0a"/>
+  <rect x="1" y="1" width="798" height="148" rx="6" ry="6" fill="none" stroke="#c9a84c" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- Chess & Contribution Grid simulation (subtle) -->
+  <g opacity="0.15">
+    <!-- Grid of contribution-like squares -->
+    <g fill="#1b4d24">
+      <rect x="50" y="30" width="10" height="10" rx="2"/>
+      <rect x="65" y="30" width="10" height="10" rx="2" fill="#2e7d32"/>
+      <rect x="80" y="30" width="10" height="10" rx="2"/>
+      <rect x="95" y="30" width="10" height="10" rx="2" fill="#4ade80"/>
+      <rect x="110" y="30" width="10" height="10" rx="2"/>
+      <rect x="125" y="30" width="10" height="10" rx="2" fill="#2e7d32"/>
+      <rect x="140" y="30" width="10" height="10" rx="2"/>
+      <rect x="155" y="30" width="10" height="10" rx="2" fill="#4ade80"/>
+
+      <rect x="50" y="45" width="10" height="10" rx="2" fill="#2e7d32"/>
+      <rect x="65" y="45" width="10" height="10" rx="2" fill="#4ade80"/>
+      <rect x="80" y="45" width="10" height="10" rx="2" fill="#2e7d32"/>
+      <rect x="95" y="45" width="10" height="10" rx="2"/>
+      <rect x="110" y="45" width="10" height="10" rx="2" fill="#4ade80"/>
+      <rect x="125" y="45" width="10" height="10" rx="2"/>
+      <rect x="140" y="45" width="10" height="10" rx="2" fill="#2e7d32"/>
+      <rect x="155" y="45" width="10" height="10" rx="2"/>
+    </g>
+  </g>
+
+  <!-- Snake trail -->
+  <g class="snake-head">
+    <circle cx="280" cy="50" r="5" fill="#4ade80"/>
+    <circle cx="295" cy="50" r="6" fill="#4ade80"/>
+    <circle cx="310" cy="50" r="7" fill="#86efac"/>
+    <text x="325" y="55" font-size="16" fill="#c9a84c">♞</text>
+  </g>
+
+  <!-- Centered description -->
+  <text x="400" y="90" text-anchor="middle" class="snake-title">&#x265E; CONTRIBUTION SNAKE &#x00B7; CHESS EDITION</text>
+  <text x="400" y="115" text-anchor="middle" class="snake-text">Automated via GitHub Actions &#x00B7; Regenerates daily at 12:00 UTC</text>
+</svg>

@@ -1,0 +1,246 @@
+<!-- chess-board.svg — Chess-themed decorative SVG for GitHub README -->
+<!-- Dimensions: 800×200px | Dark-themed | CSS @keyframes animation -->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="200"
+     viewBox="0 0 800 200"
+     role="img"
+     aria-label="Chess board decoration — Beyond the Code: The Chessboard">
+
+  <defs>
+    <!-- Static styling for reliable GitHub rendering -->
+    <style>
+      .pawn-float {
+        opacity: 0.85;
+      }
+    </style>
+
+    <!-- Gold gradient for header text -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#c9a84c"/>
+      <stop offset="100%" stop-color="#e8c96a"/>
+    </linearGradient>
+
+    <!-- Clip the board area -->
+    <clipPath id="boardClip">
+      <rect x="27" y="2" width="296" height="296"/>
+    </clipPath>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       OUTER CARD BORDER
+  ═══════════════════════════════════════════════════════════ -->
+  <rect x="1" y="1" width="798" height="198"
+        rx="6" ry="6"
+        fill="#0a0a0a"
+        stroke="#c9a84c" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LEFT SIDE — 8×8 CHESSBOARD  (350px wide column)
+       Board starts at x=27, y=2; each square = 37×37px
+       8 × 37 = 296px board width/height
+  ═══════════════════════════════════════════════════════════ -->
+
+  <!-- Board background / subtle gold outline -->
+  <rect x="26" y="1" width="298" height="198"
+        rx="3" fill="none"
+        stroke="#c9a84c" stroke-opacity="0.20" stroke-width="1"/>
+
+  <!-- === BOARD SQUARES (ranks 1-8, files a-h) ===
+       Squares are laid out row by row.
+       row 0 = top (black back-rank), row 7 = bottom (white back-rank)
+       col 0 = a-file (queen-side), col 7 = h-file (king-side)
+
+       Square colour rule:  (row + col) % 2 == 0 → light (#2a2a2a)
+                             (row + col) % 2 == 1 → dark  (#1a1a1a)
+       x = 27 + col*37,  y = 2 + row*24   (height limited to 196 → 24px rows)
+  -->
+
+  <!-- Row 0 -->
+  <rect x="27"  y="2"  width="37" height="24" fill="#2a2a2a"/>
+  <rect x="64"  y="2"  width="37" height="24" fill="#1a1a1a"/>
+  <rect x="101" y="2"  width="37" height="24" fill="#2a2a2a"/>
+  <rect x="138" y="2"  width="37" height="24" fill="#1a1a1a"/>
+  <rect x="175" y="2"  width="37" height="24" fill="#2a2a2a"/>
+  <rect x="212" y="2"  width="37" height="24" fill="#1a1a1a"/>
+  <rect x="249" y="2"  width="37" height="24" fill="#2a2a2a"/>
+  <rect x="286" y="2"  width="37" height="24" fill="#1a1a1a"/>
+
+  <!-- Row 1 -->
+  <rect x="27"  y="26" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="64"  y="26" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="101" y="26" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="138" y="26" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="175" y="26" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="212" y="26" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="249" y="26" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="286" y="26" width="37" height="24" fill="#2a2a2a"/>
+
+  <!-- Row 2 -->
+  <rect x="27"  y="50" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="64"  y="50" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="101" y="50" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="138" y="50" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="175" y="50" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="212" y="50" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="249" y="50" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="286" y="50" width="37" height="24" fill="#1a1a1a"/>
+
+  <!-- Row 3 -->
+  <rect x="27"  y="74" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="64"  y="74" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="101" y="74" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="138" y="74" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="175" y="74" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="212" y="74" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="249" y="74" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="286" y="74" width="37" height="24" fill="#2a2a2a"/>
+
+  <!-- Row 4 -->
+  <rect x="27"  y="98" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="64"  y="98" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="101" y="98" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="138" y="98" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="175" y="98" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="212" y="98" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="249" y="98" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="286" y="98" width="37" height="24" fill="#1a1a1a"/>
+
+  <!-- Row 5 -->
+  <rect x="27"  y="122" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="64"  y="122" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="101" y="122" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="138" y="122" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="175" y="122" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="212" y="122" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="249" y="122" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="286" y="122" width="37" height="24" fill="#2a2a2a"/>
+
+  <!-- Row 6 -->
+  <rect x="27"  y="146" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="64"  y="146" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="101" y="146" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="138" y="146" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="175" y="146" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="212" y="146" width="37" height="24" fill="#1a1a1a"/>
+  <rect x="249" y="146" width="37" height="24" fill="#2a2a2a"/>
+  <rect x="286" y="146" width="37" height="24" fill="#1a1a1a"/>
+
+  <!-- Row 7 -->
+  <rect x="27"  y="170" width="37" height="28" fill="#1a1a1a"/>
+  <rect x="64"  y="170" width="37" height="28" fill="#2a2a2a"/>
+  <rect x="101" y="170" width="37" height="28" fill="#1a1a1a"/>
+  <rect x="138" y="170" width="37" height="28" fill="#2a2a2a"/>
+  <rect x="175" y="170" width="37" height="28" fill="#1a1a1a"/>
+  <rect x="212" y="170" width="37" height="28" fill="#2a2a2a"/>
+  <rect x="249" y="170" width="37" height="28" fill="#1a1a1a"/>
+  <rect x="286" y="170" width="37" height="28" fill="#2a2a2a"/>
+
+  <!-- === CHESS PIECES (Unicode glyphs) ===
+       Centre x of column c = 27 + c*37 + 18 = 45 + c*37
+       Text y is mid of row r = 2 + r*24 + 18 (adjusted per row height)
+  -->
+
+  <!-- Row 0: Black back-rank ♜♞♝♛♚♝♞♜ — off-white -->
+  <text font-family="serif" font-size="18" fill="#e8e8e8" text-anchor="middle" dominant-baseline="central">
+    <tspan x="45"  y="14">♜</tspan>
+    <tspan x="82"  y="14">♞</tspan>
+    <tspan x="119" y="14">♝</tspan>
+    <tspan x="156" y="14">♛</tspan>
+    <tspan x="193" y="14">♚</tspan>
+    <tspan x="230" y="14">♝</tspan>
+    <tspan x="267" y="14">♞</tspan>
+    <tspan x="304" y="14">♜</tspan>
+  </text>
+
+  <!-- Row 1: Black pawns ♟ — off-white -->
+  <text font-family="serif" font-size="18" fill="#e8e8e8" text-anchor="middle" dominant-baseline="central">
+    <tspan x="45"  y="38">♟</tspan>
+    <tspan x="82"  y="38">♟</tspan>
+    <tspan x="119" y="38">♟</tspan>
+    <tspan x="156" y="38">♟</tspan>
+    <tspan x="193" y="38">♟</tspan>
+    <tspan x="230" y="38">♟</tspan>
+    <tspan x="267" y="38">♟</tspan>
+    <tspan x="304" y="38">♟</tspan>
+  </text>
+
+  <!-- Rows 2-5: empty board squares — no pieces -->
+
+  <!-- Row 6: White pawns ♙ — muted gray -->
+  <text font-family="serif" font-size="18" fill="#888888" text-anchor="middle" dominant-baseline="central">
+    <tspan x="45"  y="158">♙</tspan>
+    <tspan x="82"  y="158">♙</tspan>
+    <tspan x="119" y="158">♙</tspan>
+    <tspan x="156" y="158">♙</tspan>
+    <tspan x="193" y="158">♙</tspan>
+    <tspan x="230" y="158">♙</tspan>
+    <tspan x="267" y="158">♙</tspan>
+    <tspan x="304" y="158">♙</tspan>
+  </text>
+
+  <!-- Row 7: White back-rank ♖♘♗♕♔♗♘♖ — muted gray -->
+  <text font-family="serif" font-size="18" fill="#888888" text-anchor="middle" dominant-baseline="central">
+    <tspan x="45"  y="184">♖</tspan>
+    <tspan x="82"  y="184">♘</tspan>
+    <tspan x="119" y="184">♗</tspan>
+    <tspan x="156" y="184">♕</tspan>
+    <tspan x="193" y="184">♔</tspan>
+    <tspan x="230" y="184">♗</tspan>
+    <tspan x="267" y="184">♘</tspan>
+    <tspan x="304" y="184">♖</tspan>
+  </text>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RIGHT SIDE — TEXT CONTENT  (x=380 → x=790)
+  ═══════════════════════════════════════════════════════════ -->
+
+  <!-- Section header -->
+  <text x="400" y="40"
+        font-family="'Courier New', Courier, monospace"
+        font-size="18" font-weight="700"
+        fill="url(#goldGrad)"
+        letter-spacing="3">THE CHESSBOARD</text>
+
+  <!-- Subtitle -->
+  <text x="400" y="60"
+        font-family="'Courier New', Courier, monospace"
+        font-size="12"
+        fill="#888888"
+        letter-spacing="1">Beyond the Code</text>
+
+  <!-- Separator line -->
+  <line x1="400" y1="70" x2="785" y2="70"
+        stroke="#c9a84c" stroke-opacity="0.30" stroke-width="1"/>
+
+  <!-- Philosophy lines -->
+  <text font-family="'Courier New', Courier, monospace"
+        font-size="12" fill="#e8e8e8">
+    <tspan x="400" y="90">&#x22;Every move is a decision.&#x22;</tspan>
+    <tspan x="400" dy="18">&#x22;Every decision shapes the game.&#x22;</tspan>
+  </text>
+
+  <text font-family="'Courier New', Courier, monospace"
+        font-size="12" fill="#e8e8e8">
+    <tspan x="400" y="135">&#x22;Think several moves ahead.&#x22;</tspan>
+    <tspan x="400" dy="18">&#x22;Build code that lasts.&#x22;</tspan>
+  </text>
+
+  <!-- Attribution -->
+  <text x="400" y="175"
+        font-family="Georgia, serif"
+        font-size="11"
+        font-style="italic"
+        fill="#c9a84c"
+        fill-opacity="0.75">&#x2014; Harshvardhan</text>
+
+  <!-- Animated floating pawn — bottom right -->
+  <text class="pawn-float"
+        x="760" y="185"
+        font-family="serif"
+        font-size="24"
+        fill="#c9a84c"
+        fill-opacity="0.70"
+        text-anchor="middle"
+        dominant-baseline="central">♟</text>
+
+</svg>

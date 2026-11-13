@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="100%" height="auto" role="img" aria-label="Chess Strategy Meets Software Engineering">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="aboutBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="50%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#0d0d0d"/>
+    </linearGradient>
+
+    <!-- Gold Accent Gradients -->
+    <linearGradient id="goldGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#c9a84c"/>
+      <stop offset="100%" stop-color="#8a6a28"/>
+    </linearGradient>
+
+    <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.2"/>
+    </linearGradient>
+
+    <linearGradient id="boardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c9a84c" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#c9a84c" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <!-- Styling for static, crisp rendering -->
+    <style>
+      .code-pulse {
+        opacity: 0.95;
+      }
+      .caret-blink {
+        opacity: 1;
+      }
+      .term-text {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 10px;
+      }
+    </style>
+  </defs>
+
+  <!-- Container Box -->
+  <rect width="400" height="280" rx="10" ry="10" fill="url(#aboutBg)"/>
+  <rect x="1" y="1" width="398" height="278" rx="10" ry="10" fill="none" stroke="#c9a84c" stroke-opacity="0.35" stroke-width="1.2"/>
+
+  <!-- Perspective Isometric-like Chessboard Base -->
+  <g transform="translate(60, 160)" opacity="0.85">
+    <!-- Isometric board frame -->
+    <polygon points="140,0 260,35 140,70 20,35" fill="#18181b" stroke="#c9a84c" stroke-opacity="0.4" stroke-width="1.5"/>
+    
+    <!-- Isometric squares pattern -->
+    <!-- Row 1 -->
+    <polygon points="140,0 170,8.75 140,17.5 110,8.75" fill="#27272a"/>
+    <polygon points="170,8.75 200,17.5 170,26.25 140,17.5" fill="#c9a84c" fill-opacity="0.2"/>
+    <polygon points="200,17.5 230,26.25 200,35 170,26.25" fill="#27272a"/>
+    <polygon points="230,26.25 260,35 230,43.75 200,35" fill="#c9a84c" fill-opacity="0.2"/>
+    
+    <!-- Row 2 -->
+    <polygon points="110,8.75 140,17.5 110,26.25 80,17.5" fill="#c9a84c" fill-opacity="0.2"/>
+    <polygon points="140,17.5 170,26.25 140,35 110,26.25" fill="#27272a"/>
+    <polygon points="170,26.25 200,35 170,43.75 140,35" fill="#c9a84c" fill-opacity="0.2"/>
+    <polygon points="200,35 230,43.75 200,52.5 170,43.75" fill="#27272a"/>
+
+    <!-- Row 3 -->
+    <polygon points="80,17.5 110,26.25 80,35 50,26.25" fill="#27272a"/>
+    <polygon points="110,26.25 140,35 110,43.75 80,35" fill="#c9a84c" fill-opacity="0.2"/>
+    <polygon points="140,35 170,43.75 140,52.5 110,43.75" fill="#27272a"/>
+    <polygon points="170,43.75 200,52.5 170,61.25 140,52.5" fill="#c9a84c" fill-opacity="0.2"/>
+
+    <!-- Row 4 -->
+    <polygon points="50,26.25 80,35 50,43.75 20,35" fill="#c9a84c" fill-opacity="0.2"/>
+    <polygon points="80,35 110,43.75 80,52.5 50,43.75" fill="#27272a"/>
+    <polygon points="110,43.75 140,52.5 110,61.25 80,52.5" fill="#c9a84c" fill-opacity="0.2"/>
+    <polygon points="140,52.5 170,61.25 140,70 110,61.25" fill="#27272a"/>
+  </g>
+
+  <!-- Developer Terminal Box Behind/Beside the Board -->
+  <g transform="translate(45, 20)">
+    <rect width="310" height="95" rx="6" ry="6" fill="#111113" stroke="#27272a" stroke-width="1"/>
+    <!-- Terminal Titlebar -->
+    <rect width="310" height="18" rx="6" ry="6" fill="#18181b"/>
+    <rect y="12" width="310" height="6" fill="#18181b"/>
+    <circle cx="12" cy="9" r="3" fill="#ef4444" opacity="0.8"/>
+    <circle cx="22" cy="9" r="3" fill="#f59e0b" opacity="0.8"/>
+    <circle cx="32" cy="9" r="3" fill="#10b981" opacity="0.8"/>
+    <text x="155" y="12" text-anchor="middle" class="term-text" fill="#71717a" font-size="8.5">grandmaster@dev-terminal:~</text>
+
+    <!-- Terminal Code Lines -->
+    <g class="code-pulse" transform="translate(14, 34)">
+      <text y="0" class="term-text" fill="#67e8f9">&gt; const</text>
+      <text x="42" y="0" class="term-text" fill="#e8e8e8">strategy = new ChessMind();</text>
+
+      <text y="16" class="term-text" fill="#4ade80">&gt; strategy</text>
+      <text x="66" y="16" class="term-text" fill="#e8e8e8">.thinkAhead({ depth: 5 });</text>
+
+      <text y="32" class="term-text" fill="#c9a84c">&gt; [OK]</text>
+      <text x="36" y="32" class="term-text" fill="#a1a1aa">Found optimal move: 1. e4 e5 2. Nf3</text>
+
+      <text y="48" class="term-text" fill="#67e8f9">&gt; git commit -m</text>
+      <text x="96" y="48" class="term-text" fill="#4ade80">&quot;deliberate execution&quot;</text>
+      <rect x="238" y="40" width="5" height="10" fill="#4ade80" class="caret-blink"/>
+    </g>
+  </g>
+
+  <!-- Glowing Chess Knight in Center Focus -->
+  <g class="knight-float" transform="translate(200, 155)">
+    <!-- Aura / Shadow below knight -->
+    <ellipse cx="0" cy="40" rx="36" ry="12" fill="#c9a84c" fill-opacity="0.2" filter="blur(4px)"/>
+
+    <!-- Golden Knight Glyph -->
+    <text x="0" y="30"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-size="78"
+          fill="url(#goldGlow)"
+          text-anchor="middle"
+          filter="drop-shadow(0 4px 12px rgba(201,168,76,0.5))">&#x265E;</text>
+  </g>
+
+  <!-- Small Chess Motifs Floating -->
+  <text x="80" y="220" font-family="serif" font-size="20" fill="#c9a84c" opacity="0.35">&#x265F;</text>
+  <text x="325" y="215" font-family="serif" font-size="22" fill="#c9a84c" opacity="0.4">&#x265C;</text>
+  <text x="340" y="150" font-family="serif" font-size="16" fill="#c9a84c" opacity="0.25">&#x265D;</text>
+
+  <!-- Bottom Badge: Tactical Strategy meets Scalable Architecture -->
+  <rect x="60" y="248" width="280" height="20" rx="4" ry="4" fill="#141416" stroke="#c9a84c" stroke-opacity="0.3" stroke-width="0.8"/>
+  <text x="200" y="261" text-anchor="middle" class="term-text" fill="#c9a84c" font-size="9" letter-spacing="1">TACTICAL THINKING &#x00B7; SCALABLE CODE</text>
+</svg>

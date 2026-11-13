@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "developer": "HARSH4885-svg",
+  "audit_version": "2.0",
+  "last_audited": "2026-11-13",
+  "category_a_explicitly_provided_skills": {
+    "programming_languages": [
+      {"name": "C", "slug": "c"},
+      {"name": "C++", "slug": "cpp"},
+      {"name": "Java", "slug": "java"},
+      {"name": "JavaScript", "slug": "js"},
+      {"name": "HTML5", "slug": "html"},
+      {"name": "CSS3", "slug": "css"}
+    ],
+    "frontend_and_ui": [
+      {"name": "React", "slug": "react"},
+      {"name": "TypeScript", "slug": "ts"},
+      {"name": "Tailwind CSS", "slug": "tailwind"}
+    ],
+    "tools_and_design": [
+      {"name": "Git", "slug": "git"},
+      {"name": "GitHub", "slug": "github"},
+      {"name": "VS Code", "slug": "vscode"},
+      {"name": "Firebase", "slug": "firebase"},
+      {"name": "Figma", "slug": "figma"},
+      {"name": "Canva", "slug": "canva", "badge": "shields_io"}
+    ],
+    "core_problem_solving": [
+      "Data Structures & Algorithms",
+      "Competitive Programming"
+    ]
+  },
+  "category_b_verified_project_contributions": {
+    "languages_and_runtimes": [
+      {
+        "name": "Python",
+        "slug": "python",
+        "evidence": "Authored desktop automation agent with API clients, hotkey manager, and safety policies in sarvam-desktop-agent (agent.py, browser_controller.py, main.py).",
+        "repositories": ["sarvam-desktop-agent", "OOC"]
+      },
+      {
+        "name": "Node.js & Express",
+        "slug": "nodejs,express",
+        "evidence": "Authored backend REST endpoints, middleware, and Gemini AI stream proxy in CivicPilot (server.ts), Eduverse-LMS (server.ts), and Smart-Trade (api/index.ts).",
+        "repositories": ["CivicPilot", "Eduverse-LMS", "Smart-Trade"]
+      }
+    ],
+    "frameworks_and_libraries": [
+      {
+        "name": "Next.js",
+        "slug": "nextjs",
+        "evidence": "Authored App Router page components, layout configurations, and client/server integrations across multiple repositories.",
+        "repositories": ["sun-sand-blossoms", "v0-portfolio", "open-code-landing-page", "OC-TEST"]
+      },
+      {
+        "name": "Spring Boot (Java)",
+        "slug": "spring",
+        "evidence": "Authored assignment controllers, services, JPA domain logic, and unit tests (AssignmentServiceTest.java) in Caliper.",
+        "repositories": ["Caliper", "Caliper-College-Team"]
+      },
+      {
+        "name": "Vite",
+        "slug": "vite",
+        "evidence": "Configured and maintained Vite frontend build tooling across multiple TypeScript/React web apps.",
+        "repositories": ["CivicPilot", "Eduverse-LMS", "Smart-Trade", "fun", "open-code-homepage"]
+      }
+    ],
+    "databases_and_infrastructure": [
+      {
+        "name": "PostgreSQL",
+        "slug": "postgres",
+        "evidence": "Configured database service in Docker Compose and mapped JPA entities in Caliper; Supabase relational database in sun-sand-blossoms.",
+        "repositories": ["Caliper", "sun-sand-blossoms"]
+      },
+      {
+        "name": "Docker",
+        "slug": "docker",
+        "evidence": "Authored compose.yaml and orchestrated multi-container judge execution architecture in Caliper.",
+        "repositories": ["Caliper"]
+      },
+      {
+        "name": "Supabase",
+        "slug": "supabase",
+        "evidence": "Implemented client-side auth and data integration using @supabase/ssr and @supabase/supabase-js.",
+        "repositories": ["sun-sand-blossoms"]
+      }
+    ]
+  },
+  "category_c_project_and_deployment_exposure": {
+    "description": "Platforms, package managers, and deployment configurations used in projects but categorized as infrastructure exposure rather than primary developer skills.",
+    "items": [
+      {
+        "name": "Bun",
+        "role": "Runtime & lockfile format",
+        "evidence": "Used as execution runtime and package manager in scratch testing repository 'fun' (bun.lock)."
+      },
+      {
+        "name": "Vercel",
+        "role": "Hosting & continuous deployment",
+        "evidence": "Configured automated frontend hosting via vercel.json in open-code-homepage and v0-portfolio."
+      },
+      {
+        "name": "Postman",
+        "role": "API development & manual testing",
+        "evidence": "REST endpoint testing workflows for Caliper and Express backends."
+      }
+    ]
+  }
+}

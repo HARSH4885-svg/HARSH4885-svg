@@ -1,0 +1,40 @@
+name: 🐍 Contribution Snake
+
+on:
+  schedule:
+    - cron: '0 12 * * *'   # Daily at noon UTC
+  workflow_dispatch:
+
+concurrency:
+  group: contribution-snake
+  cancel-in-progress: false
+
+jobs:
+  generate-snake:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Generate chess-themed contribution snake
+        uses: Platane/snk@v3
+        with:
+          github_user_name: HARSH4885-svg
+          outputs: |
+            generated/github-snake.gif?color_snake=#c9a84c
+            generated/github-snake-dark.gif?palette=github-dark&color_snake=#c9a84c&color_background=#0a0a0a&color_dots=#161b22,#0e4429,#006d32,#26a641,#39d353
+            generated/github-snake.svg?color_snake=#c9a84c
+            generated/github-snake-dark.svg?palette=github-dark&color_snake=#c9a84c&color_dots=#161b22,#0e4429,#006d32,#26a641,#39d353
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Commit snake animation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add generated/github-snake* || true
+          git diff --cached --quiet && echo "No changes" || git commit -m "chore(snake): update contribution snake [skip ci]"
+          git push || true

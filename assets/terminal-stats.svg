@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="320"
+     viewBox="0 0 800 320"
+     role="img"
+     aria-label="GitHub Stats Terminal Card for HARSH4885-svg">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       terminal-stats.svg — GitHub Stats Terminal Card
+       Template: Python replaces {{REPOS}} {{COMMITS}} {{PRS}}
+                 {{STARS}} {{ISSUES}} {{FOLLOWERS}} {{TOP_LANG}} {{UPDATED}}
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <defs>
+    <!-- Solid terminal block cursor for crisp rendering -->
+    <style>
+      .blink {
+        opacity: 1;
+      }
+    </style>
+  </defs>
+
+  <!-- ── Terminal body background ───────────────────────────────── -->
+  <rect x="0" y="0" width="800" height="320"
+        fill="#0d0d0d" rx="4" ry="4"/>
+
+  <!-- ── Title bar / chrome ─────────────────────────────────────── -->
+  <rect x="0" y="0" width="800" height="28"
+        fill="#1a1a1a" rx="4" ry="4"/>
+  <!-- Square bottom corners on the chrome strip -->
+  <rect x="0" y="14" width="800" height="14" fill="#1a1a1a"/>
+
+  <!-- Traffic-light buttons -->
+  <circle cx="18" cy="14" r="6" fill="#ff5f57"/>
+  <circle cx="38" cy="14" r="6" fill="#febc2e"/>
+  <circle cx="58" cy="14" r="6" fill="#28c840"/>
+
+  <!-- Chrome title -->
+  <text x="400" y="19"
+        font-family="'Courier New', Courier, monospace"
+        font-size="12" fill="#888888"
+        text-anchor="middle" dominant-baseline="middle">
+    HARSH4885-svg@github: ~
+  </text>
+
+  <!-- ── Left gold accent bar (terminal body only, y=28→320) ─────── -->
+  <rect x="0" y="28" width="3" height="292" fill="#c9a84c"/>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       TERMINAL CONTENT
+       All text: font-family="'Courier New', Courier, monospace"
+       x baseline starts at 20, lines step 22px apart
+       ════════════════════════════════════════════════════════════════ -->
+
+  <!-- Line 1 (y=55): prompt + whoami command -->
+  <text y="55" font-family="'Courier New', Courier, monospace" font-size="13">
+    <tspan x="20"   fill="#4ade80">HARSH4885-svg@github</tspan>
+    <tspan          fill="#e8e8e8">:~$</tspan>
+    <tspan          fill="#ffffff"> whoami</tspan>
+  </text>
+
+  <!-- Line 2 (y=78): identity output -->
+  <text x="20" y="78"
+        font-family="'Courier New', Courier, monospace"
+        font-size="12" fill="#e8e8e8">
+    Harshvardhan · Developer · Problem Solver · Chess Strategist
+  </text>
+
+  <!-- Line 3 (y=108): prompt + git log command -->
+  <text y="108" font-family="'Courier New', Courier, monospace" font-size="13">
+    <tspan x="20"   fill="#4ade80">HARSH4885-svg@github</tspan>
+    <tspan          fill="#e8e8e8">:~$</tspan>
+    <tspan          fill="#ffffff"> git log --stats</tspan>
+  </text>
+
+  <!-- Line 4 (y=131): separator rule -->
+  <text x="20" y="131"
+        font-family="'Courier New', Courier, monospace"
+        font-size="12" fill="#333333"
+        textLength="760" lengthAdjust="spacingAndGlyphs">
+    ────────────────────────────────────────────────────────────────────────────────────────────────────
+  </text>
+
+  <!-- ── Stats table (y=152, step=22px) ───────────────────────── -->
+
+  <!-- Repositories -->
+  <text y="152" font-family="'Courier New', Courier, monospace" font-size="12">
+    <tspan x="20"  fill="#67e8f9">  Repositories      </tspan>
+    <tspan         fill="#333333">····················</tspan>
+    <tspan         fill="#c9a84c"> {{REPOS}}</tspan>
+  </text>
+
+  <!-- Commits -->
+  <text y="174" font-family="'Courier New', Courier, monospace" font-size="12">
+    <tspan x="20"  fill="#67e8f9">  Commits (2026)    </tspan>
+    <tspan         fill="#333333">····················</tspan>
+    <tspan         fill="#c9a84c"> {{COMMITS}}</tspan>
+  </text>
+
+  <!-- Pull Requests -->
+  <text y="196" font-family="'Courier New', Courier, monospace" font-size="12">
+    <tspan x="20"  fill="#67e8f9">  Pull Requests     </tspan>
+    <tspan         fill="#333333">····················</tspan>
+    <tspan         fill="#c9a84c"> {{PRS}}</tspan>
+  </text>
+
+  <!-- Stars Earned -->
+  <text y="218" font-family="'Courier New', Courier, monospace" font-size="12">
+    <tspan x="20"  fill="#67e8f9">  Stars Earned      </tspan>
+    <tspan         fill="#333333">····················</tspan>
+    <tspan         fill="#c9a84c"> {{STARS}}</tspan>
+  </text>
+
+  <!-- Issues -->
+  <text y="240" font-family="'Courier New', Courier, monospace" font-size="12">
+    <tspan x="20"  fill="#67e8f9">  Issues            </tspan>
+    <tspan         fill="#333333">····················</tspan>
+    <tspan         fill="#c9a84c"> {{ISSUES}}</tspan>
+  </text>
+
+  <!-- Followers -->
+  <text y="262" font-family="'Courier New', Courier, monospace" font-size="12">
+    <tspan x="20"  fill="#67e8f9">  Followers         </tspan>
+    <tspan         fill="#333333">····················</tspan>
+    <tspan         fill="#c9a84c"> {{FOLLOWERS}}</tspan>
+  </text>
+
+  <!-- Top Language -->
+  <text y="284" font-family="'Courier New', Courier, monospace" font-size="12">
+    <tspan x="20"  fill="#67e8f9">  Top Language      </tspan>
+    <tspan         fill="#333333">····················</tspan>
+    <tspan         fill="#c9a84c"> {{TOP_LANG}}</tspan>
+  </text>
+
+  <!-- ── Bottom prompt with blinking cursor (y=305) ─────────────── -->
+  <text y="305" font-family="'Courier New', Courier, monospace" font-size="13">
+    <tspan x="20"  fill="#4ade80">HARSH4885-svg@github</tspan>
+    <tspan         fill="#e8e8e8">:~$</tspan>
+    <tspan         fill="#ffffff"> </tspan>
+    <tspan class="blink" fill="#4ade80">█</tspan>
+  </text>
+
+  <!-- ── Outer border: gold at 25% opacity ──────────────────────── -->
+  <rect x="0.5" y="0.5" width="799" height="319"
+        fill="none"
+        stroke="#c9a84c" stroke-opacity="0.25" stroke-width="1"
+        rx="4" ry="4"/>
+
+</svg>

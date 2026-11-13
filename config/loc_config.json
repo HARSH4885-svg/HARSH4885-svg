@@ -1,0 +1,7 @@
+{
+  "include_forks": false,
+  "exclude_repos": [],
+  "include_member_repos": false,
+  "timezone": "UTC",
+  "comment": "Set include_member_repos to true to include repos you contribute to (not just own). Set include_forks to true to include forks."
+}

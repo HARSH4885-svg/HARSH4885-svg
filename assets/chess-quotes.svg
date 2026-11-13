@@ -1,0 +1,83 @@
+<!-- chess-quotes.svg — 5 chess-philosophy quotes laid out simultaneously -->
+<!-- Dimensions: 800×160px | Dark-themed | GitHub README compatible -->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="160"
+     viewBox="0 0 800 160"
+     role="img"
+     aria-label="Chess quotes — original aphorisms on code and chess">
+
+  <!-- ═══ BACKGROUND ═══ -->
+  <rect width="800" height="160" rx="6" ry="6" fill="#0a0a0a"/>
+
+  <!-- ═══ ALTERNATING ROW BACKGROUNDS (every other row ≈ 24px tall) ═══
+       Rows start at y=18 (after header space), each row ~24px
+       Even-index rows (0, 2, 4) get a subtle #111111 tint
+  -->
+  <!-- Row 0 (y=18, h=24) -->
+  <rect x="1" y="18" width="798" height="24" fill="#111111" fill-opacity="0.50"/>
+  <!-- Row 1 (y=42, h=24) — no tint -->
+  <!-- Row 2 (y=66, h=24) -->
+  <rect x="1" y="66" width="798" height="24" fill="#111111" fill-opacity="0.50"/>
+  <!-- Row 3 (y=90, h=24) — no tint -->
+  <!-- Row 4 (y=114, h=24) -->
+  <rect x="1" y="114" width="798" height="24" fill="#111111" fill-opacity="0.50"/>
+
+  <!-- ═══ OUTER BORDER ═══ -->
+  <rect x="1" y="1" width="798" height="158"
+        rx="6" ry="6"
+        fill="none"
+        stroke="#c9a84c" stroke-opacity="0.40" stroke-width="1"/>
+
+  <!-- ═══ DECORATIVE OPENING QUOTE MARK ═══ -->
+  <text x="10" y="60"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="72"
+        fill="#c9a84c"
+        fill-opacity="0.20"
+        dominant-baseline="auto"
+        aria-hidden="true">&#x201C;</text>
+
+  <!-- ═══ QUOTE LINES ═══
+       5 quotes, each centered, 11.5px monospace, ~24px line spacing
+       Vertical band: y=30 to y=138
+  -->
+  <text font-family="'Courier New', Courier, monospace"
+        font-size="11.5"
+        fill="#e8e8e8"
+        text-anchor="middle">
+
+    <!-- Quote 1 — row 0 centre -->
+    <tspan x="400" y="34">
+      &#x22;Every move is a decision. Every decision shapes the game.&#x22;
+    </tspan>
+
+    <!-- Quote 2 — row 1 -->
+    <tspan x="400" dy="24">
+      &#x22;Code is like chess: one careless move can change everything.&#x22;
+    </tspan>
+
+    <!-- Quote 3 — row 2 -->
+    <tspan x="400" dy="24">
+      &#x22;The opening defines you. The endgame reveals you.&#x22;
+    </tspan>
+
+    <!-- Quote 4 — row 3 -->
+    <tspan x="400" dy="24">
+      &#x22;Think several moves ahead. Write code that lasts.&#x22;
+    </tspan>
+
+    <!-- Quote 5 — row 4 -->
+    <tspan x="400" dy="24">
+      &#x22;A grandmaster plays the board. An engineer plays the system.&#x22;
+    </tspan>
+
+  </text>
+
+  <!-- ═══ ATTRIBUTION NOTE ═══ -->
+  <text x="400" y="152"
+        font-family="'Courier New', Courier, monospace"
+        font-size="10"
+        fill="#444444"
+        text-anchor="middle">&#x2014; original aphorisms</text>
+
+</svg>

@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" role="img" aria-label="Harsh4885 GitHub Profile Header">
+
+  <defs>
+    <style>
+      .card-root {
+        opacity: 1;
+      }
+      .cursor {
+        opacity: 0.9;
+      }
+    </style>
+
+    <!-- Chessboard tile pattern: 8×8 across the full 800px width, 200px height -->
+    <!-- Each cell = 100×25px for 8 cols × 8 rows, almost invisible -->
+    <pattern id="chessGrid" x="0" y="0" width="100" height="25" patternUnits="userSpaceOnUse">
+      <!-- Alternating squares: row-even col-even and row-odd col-odd are #111111; rest stay #0a0a0a -->
+      <!-- We draw only the "light" squares as tiny filled rects inside a 2×2 tile repeat -->
+      <rect width="100" height="25" fill="#0a0a0a"/>
+      <!-- light square top-left of the 2×2 repeat -->
+      <rect x="0"  y="0"  width="50" height="12.5" fill="#111111"/>
+      <rect x="50" y="12.5" width="50" height="12.5" fill="#111111"/>
+    </pattern>
+
+    <!-- Gold vertical-line gradient: fades at top and bottom edges -->
+    <linearGradient id="vlineGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#c9a84c" stop-opacity="0"/>
+      <stop offset="20%"  stop-color="#c9a84c" stop-opacity="0.4"/>
+      <stop offset="80%"  stop-color="#c9a84c" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Horizontal rule gradient for the decorative rule under the knight -->
+    <linearGradient id="hruleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#c9a84c" stop-opacity="0"/>
+      <stop offset="30%"  stop-color="#c9a84c" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Soft radial glow behind the knight -->
+    <radialGradient id="knightGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#c9a84c" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LAYER 0 — Background fill + chessboard texture
+  ════════════════════════════════════════════════════════════════ -->
+  <g class="card-root">
+
+    <!-- Solid background -->
+    <rect width="800" height="200" fill="#0a0a0a" rx="4"/>
+
+    <!-- Chess grid texture overlay -->
+    <rect width="800" height="200" fill="url(#chessGrid)" rx="4" opacity="1"/>
+
+    <!-- Outer border: 1px, gold at 30% opacity -->
+    <rect x="0.5" y="0.5" width="799" height="199" fill="none"
+          stroke="#c9a84c" stroke-opacity="0.30" stroke-width="1" rx="4"/>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         LAYER 1 — Left panel: Knight + decorative elements
+    ════════════════════════════════════════════════════════════════ -->
+
+    <!-- Soft glow circle behind knight -->
+    <ellipse cx="120" cy="98" rx="90" ry="75" fill="url(#knightGlow)"/>
+
+    <!-- Knight piece group (floats) -->
+    <g class="knight-group">
+      <!-- Chess knight unicode rendered as SVG text -->
+      <text x="120" y="130"
+            font-family="Georgia, 'Times New Roman', serif"
+            font-size="90"
+            fill="#c9a84c"
+            fill-opacity="0.92"
+            text-anchor="middle"
+            dominant-baseline="auto">♞</text>
+    </g>
+
+    <!-- Decorative horizontal rule under the knight -->
+    <rect x="30" y="158" width="180" height="1" fill="url(#hruleGrad)"/>
+
+    <!-- Small corner accent squares (top-left) -->
+    <rect x="12" y="12" width="6" height="6" fill="#c9a84c" fill-opacity="0.5"/>
+    <rect x="22" y="12" width="2" height="6" fill="#c9a84c" fill-opacity="0.25"/>
+    <rect x="12" y="22" width="6" height="2" fill="#c9a84c" fill-opacity="0.25"/>
+
+    <!-- Small corner accent squares (bottom-left) -->
+    <rect x="12" y="182" width="6" height="6" fill="#c9a84c" fill-opacity="0.5"/>
+    <rect x="22" y="184" width="2" height="6" fill="#c9a84c" fill-opacity="0.25"/>
+    <rect x="12" y="182" width="6" height="2" fill="#c9a84c" fill-opacity="0.25"/>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         LAYER 2 — Divider line (left panel / text panel)
+    ════════════════════════════════════════════════════════════════ -->
+    <rect x="240" y="0" width="1" height="200" fill="url(#vlineGrad)"/>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         LAYER 3 — Typography section
+    ════════════════════════════════════════════════════════════════ -->
+
+    <!-- Label: faint "< PROFILE />" tag above the title -->
+    <text x="272" y="52"
+          font-family="'Courier New', Courier, monospace"
+          font-size="10"
+          fill="#c9a84c"
+          fill-opacity="0.35"
+          letter-spacing="2">&#60; PROFILE /&#62;</text>
+
+    <!-- Main title: username -->
+    <text x="272" y="92"
+          font-family="'Courier New', Courier, monospace"
+          font-size="32"
+          font-weight="700"
+          fill="#e8e8e8"
+          letter-spacing="1">HARSH4885-svg</text>
+
+    <!-- Blinking cursor after the title -->
+    <text x="590" y="92"
+          font-family="'Courier New', Courier, monospace"
+          font-size="32"
+          font-weight="400"
+          fill="#c9a84c"
+          class="cursor">|</text>
+
+    <!-- Subtitle 1: role tags -->
+    <text x="272" y="118"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="15"
+          font-weight="400"
+          fill="#c9a84c"
+          fill-opacity="0.90"
+          letter-spacing="0.5">Developer × Problem Solver</text>
+
+    <!-- Subtitle 2: focus areas -->
+    <text x="272" y="140"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="13"
+          fill="#888888"
+          letter-spacing="0.5">Algorithms &#x00B7; Systems &#x00B7; Creative Engineering</text>
+
+    <!-- Subtitle 3: terminal motto -->
+    <text x="272" y="161"
+          font-family="'Courier New', Courier, monospace"
+          font-size="12"
+          fill="#4ade80"
+          fill-opacity="0.70"
+          letter-spacing="0.3">$ think ahead. build to last.</text>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         LAYER 4 — Right edge decorative elements
+    ════════════════════════════════════════════════════════════════ -->
+
+    <!-- Right vertical accent line -->
+    <rect x="778" y="0" width="2" height="200" fill="url(#vlineGrad)"/>
+
+    <!-- Corner accents — top-right -->
+    <rect x="782" y="12" width="6" height="6" fill="#c9a84c" fill-opacity="0.5"/>
+    <rect x="776" y="12" width="2" height="6" fill="#c9a84c" fill-opacity="0.25"/>
+    <rect x="782" y="22" width="6" height="2" fill="#c9a84c" fill-opacity="0.25"/>
+
+    <!-- Corner accents — bottom-right -->
+    <rect x="782" y="182" width="6" height="6" fill="#c9a84c" fill-opacity="0.5"/>
+    <rect x="776" y="184" width="2" height="6" fill="#c9a84c" fill-opacity="0.25"/>
+    <rect x="782" y="182" width="6" height="2" fill="#c9a84c" fill-opacity="0.25"/>
+
+    <!-- Faint rank/file labels along the bottom right (chess flavour) -->
+    <text x="660" y="188"
+          font-family="'Courier New', Courier, monospace"
+          font-size="9"
+          fill="#c9a84c"
+          fill-opacity="0.20"
+          letter-spacing="6">a b c d e f g h</text>
+
+  </g>
+</svg>
