@@ -51,9 +51,9 @@
 </td>
 <td valign="middle" align="center" width="42%">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/about-illustration-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/about-illustration-light.svg">
-  <img src="assets/about-illustration-dark.svg" width="100%" alt="Developer Workspace with Chess Strategy" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/about-illustration-dark.gif">
+  <source media="(prefers-color-scheme: light)" srcset="assets/about-illustration-light.gif">
+  <img src="assets/about-illustration-dark.gif" width="100%" alt="Developer at work — laptop coding session with coffee" />
 </picture>
 </td>
 </tr>
