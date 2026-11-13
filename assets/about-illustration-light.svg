@@ -1,168 +1,218 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280" role="img" aria-label="Developer Workspace with Chess Strategy (Light)">
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="310" viewBox="0 0 440 310" role="img" aria-label="Strategy and Execution: Developer Console and Staunton Knight">
   <defs>
-    <linearGradient id="laptopScreenLight" x1="0" y1="0" x2="0" y2="1">
+    <!-- Background Card Gradients -->
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111113"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="bgLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCFAF7"/>
+      <stop offset="100%" stop-color="#F4EFE6"/>
+    </linearGradient>
+
+    <!-- Code Card Gradients -->
+    <linearGradient id="codeBgDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16171B"/>
+      <stop offset="100%" stop-color="#0F1012"/>
+    </linearGradient>
+    <linearGradient id="codeBgLight" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F6F8FA"/>
+      <stop offset="100%" stop-color="#FBF9F5"/>
     </linearGradient>
 
-    <linearGradient id="laptopBodyLight" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#E2DDD4"/>
-      <stop offset="100%" stop-color="#CEC7BC"/>
-    </linearGradient>
-
-    <linearGradient id="goldHighlightLight" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8A6D2F"/>
-      <stop offset="100%" stop-color="#B49A62"/>
-    </linearGradient>
-
-    <filter id="deskGlowLight" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#8C8273" flood-opacity="0.15"/>
+    <!-- Filters -->
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/>
     </filter>
   </defs>
 
   <style>
     .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   </style>
 
-  <!-- Background container with soft rounded border -->
-  <rect width="400" height="280" rx="10" fill="#FAF8F3" stroke="#D8D0C3" stroke-width="1"/>
-  
-  <!-- Subtle chessboard watermark grid in top-right corner -->
-  <g opacity="0.12" transform="translate(240, 15)">
-    <rect x="0" y="0" width="30" height="30" fill="#8A6D2F"/>
-    <rect x="30" y="0" width="30" height="30" fill="#FFFFFF"/>
-    <rect x="60" y="0" width="30" height="30" fill="#8A6D2F"/>
-    <rect x="90" y="0" width="30" height="30" fill="#FFFFFF"/>
-    <rect x="0" y="30" width="30" height="30" fill="#FFFFFF"/>
-    <rect x="30" y="30" width="30" height="30" fill="#8A6D2F"/>
-    <rect x="60" y="30" width="30" height="30" fill="#FFFFFF"/>
-    <rect x="90" y="30" width="30" height="30" fill="#8A6D2F"/>
-    <rect x="0" y="60" width="30" height="30" fill="#8A6D2F"/>
-    <rect x="30" y="60" width="30" height="30" fill="#FFFFFF"/>
-    <rect x="60" y="60" width="30" height="30" fill="#8A6D2F"/>
-    <rect x="90" y="60" width="30" height="30" fill="#FFFFFF"/>
+  <!-- 1. Canvas Boundary & Architectural Frame -->
+  <rect x="1" y="1" width="438" height="308" rx="8" fill="url(#bgLight)" stroke="#DCD3C4" stroke-width="1.2"/>
+  <rect x="6" y="6" width="428" height="298" rx="5" fill="none" stroke="#665544" stroke-opacity="0.06" stroke-width="1"/>
+
+  <!-- Subtle Architectural Coordinate Axes -->
+  <g opacity="0.2" stroke="#8C8270" stroke-width="0.75" stroke-dasharray="2,4">
+    <line x1="22" y1="40" x2="22" y2="260"/>
+    <line x1="226" y1="20" x2="226" y2="260"/>
+    <line x1="418" y1="40" x2="418" y2="260"/>
+    <line x1="20" y1="256" x2="420" y2="256"/>
   </g>
 
-  <!-- Ambient light behind workstation -->
-  <ellipse cx="180" cy="140" rx="120" ry="70" fill="#8A6D2F" fill-opacity="0.05"/>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       DESK SURFACE (Subtle Perspective Platform)
-  ════════════════════════════════════════════════════════════════ -->
-  <polygon points="30,225 370,225 340,245 60,245" fill="#EAE5DB" stroke="#D4CBBF" stroke-width="1"/>
-  <line x1="30" y1="225" x2="370" y2="225" stroke="#C4B9A5" stroke-width="1.5"/>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       LAPTOP COMPUTER
-  ════════════════════════════════════════════════════════════════ -->
-  <g transform="translate(55, 65)">
-    <!-- Screen Bezel -->
-    <rect x="0" y="0" width="190" height="125" rx="6" fill="#E0D8CB" stroke="#C4B9A5" stroke-width="1.5"/>
-    <!-- Web Camera -->
-    <circle cx="95" cy="5" r="1.5" fill="#8C8273"/>
+  <!-- 2. Developer Strategy Terminal Card (Left) -->
+  <g transform="translate(20, 22)" filter="url(#cardShadow)">
+    <rect width="224" height="196" rx="6" fill="url(#codeBgLight)" stroke="#D6CCBC" stroke-width="1.2"/>
     
-    <!-- Screen Display (GitHub Light Theme) -->
-    <rect x="7" y="10" width="176" height="106" rx="3" fill="url(#laptopScreenLight)" stroke="#D0C7B7" stroke-width="0.5"/>
-
-    <!-- Code Editor UI -->
-    <!-- Window controls -->
-    <circle cx="16" cy="18" r="2.5" fill="#E5534B"/>
-    <circle cx="24" cy="18" r="2.5" fill="#D29922"/>
-    <circle cx="32" cy="18" r="2.5" fill="#3FB950"/>
-
-    <!-- Editor Tab -->
-    <rect x="42" y="13" width="55" height="10" rx="2" fill="#EAE5DB"/>
-    <text x="47" y="21" fill="#1F2328" class="mono" font-size="6.5">strategy.cpp</text>
-
-    <!-- Code Lines / Tokens (GitHub Light Editor Syntax) -->
-    <!-- Line 1: #include <algorithm> -->
-    <text x="14" y="34" fill="#CF222E" class="mono" font-size="7">#include</text>
-    <text x="56" y="34" fill="#0550AE" class="mono" font-size="7">&lt;algorithm&gt;</text>
+    <!-- Titlebar -->
+    <rect width="224" height="26" rx="6 6 0 0" fill="#F2ECE2"/>
+    <rect y="25" width="224" height="1" fill="#DDD3C4"/>
+    <circle cx="14" cy="13" r="3.2" fill="#ED6A5E"/>
+    <circle cx="24" cy="13" r="3.2" fill="#F5BF4F"/>
+    <circle cx="34" cy="13" r="3.2" fill="#62C554"/>
+    <text x="48" y="17" fill="#22252A" class="mono" font-size="9" font-weight="600">search.cpp</text>
     
-    <!-- Line 2: class ChessEngine { -->
-    <text x="14" y="46" fill="#CF222E" class="mono" font-size="7">class</text>
-    <text x="44" y="46" fill="#953800" class="mono" font-size="7">ChessEngine</text>
-    <text x="100" y="46" fill="#1F2328" class="mono" font-size="7">{</text>
+    <!-- Depth Pill -->
+    <rect x="156" y="5" width="58" height="15" rx="3" fill="#FFFFFF" stroke="#9E7D3B" stroke-width="0.8"/>
+    <circle cx="163" cy="12.5" r="2" fill="#7A5E26"/>
+    <text x="169" y="15.5" fill="#7A5E26" class="mono" font-size="7.5" font-weight="700">DEPTH 34</text>
 
-    <!-- Line 3: Move findBestMove() { -->
-    <text x="24" y="58" fill="#0550AE" class="mono" font-size="7">Move</text>
-    <text x="50" y="58" fill="#8250DF" class="mono" font-size="7">findBestMove</text>
-    <text x="110" y="58" fill="#1F2328" class="mono" font-size="7">() {</text>
-
-    <!-- Line 4: evaluatePosition(); -->
-    <text x="34" y="70" fill="#57606A" class="mono" font-size="6.5">// plan 3 moves ahead</text>
-
-    <!-- Line 5: return optimalMove; -->
-    <text x="34" y="82" fill="#CF222E" class="mono" font-size="7">return</text>
-    <text x="68" y="82" fill="#1F2328" class="mono" font-size="7">optimalMove;</text>
-
-    <!-- Line 6: } -->
-    <text x="24" y="94" fill="#1F2328" class="mono" font-size="7">}</text>
-
-    <!-- Terminal Pane below -->
-    <rect x="7" y="100" width="176" height="16" fill="#F0ECE4"/>
-    <text x="14" y="111" fill="#1A7F37" class="mono" font-size="6.5">✔ Build succeeded [0 errors]</text>
-
-    <!-- Laptop Base / Keyboard -->
-    <polygon points="-15,130 205,130 195,145 -5,145" fill="url(#laptopBodyLight)" stroke="#C4B9A5" stroke-width="1"/>
-    <!-- Trackpad -->
-    <rect x="72" y="133" width="46" height="8" rx="1.5" fill="#D8D0C3" stroke="#B8AD9B" stroke-width="0.75"/>
-    <!-- Keyboard indent -->
-    <polygon points="5,131 185,131 180,137 10,137" fill="#C4B9A5"/>
-  </g>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       CHESS STATUE: PROMINENT STAUNTON KNIGHT ON DESK (CHARCOAL/BLACK)
-  ════════════════════════════════════════════════════════════════ -->
-  <g transform="translate(280, 115)">
-    <!-- Pedestal shadow -->
-    <ellipse cx="36" cy="115" rx="34" ry="7" fill="#8C8273" fill-opacity="0.25"/>
-
-    <!-- Pedestal Base -->
-    <rect x="8" y="106" width="56" height="7" rx="1.5" fill="#E0D8CB" stroke="#B8AD9B" stroke-width="1"/>
-    <rect x="14" y="101" width="44" height="6" rx="1" fill="#EAE5DB" stroke="#C4B9A5" stroke-width="1"/>
-    <rect x="18" y="96" width="36" height="6" rx="1" fill="#DCD5C8" stroke="#B8AD9B" stroke-width="1"/>
-
-    <!-- Authentic Staunton Knight Vector (Charcoal with white fine details) -->
-    <g transform="translate(10, 16) scale(1.15)">
-      <!-- Silhouette body in solid charcoal -->
-      <path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18"
-            fill="#1F2328" stroke="#1F2328" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10"
-            fill="#1F2328" stroke="#1F2328" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Knight Eye in white -->
-      <circle cx="9" cy="25.5" r="1.3" fill="#FFFFFF"/>
-      <!-- Mane Detailing in white -->
-      <ellipse cx="14.5" cy="15.5" rx="1.8" ry="0.8" transform="rotate(30 14.5 15.5)" fill="#FFFFFF"/>
-      <ellipse cx="18.5" cy="12" rx="1.8" ry="0.8" transform="rotate(30 18.5 12)" fill="#FFFFFF"/>
-      <ellipse cx="13" cy="21" rx="1.5" ry="0.7" transform="rotate(40 13 21)" fill="#FFFFFF"/>
+    <!-- Code Lines Area -->
+    <g class="mono" font-size="10.5" fill="#9A9284" text-anchor="end">
+      <text x="20" y="50">1</text>
+      <text x="20" y="72">2</text>
+      <text x="20" y="94">3</text>
+      <text x="20" y="116">4</text>
+      <text x="20" y="138">5</text>
+      <text x="20" y="160">6</text>
     </g>
 
-    <!-- Tactical Label beneath Knight -->
-    <text x="36" y="126" fill="#656D76" class="mono" font-size="8" text-anchor="middle" letter-spacing="1">
-      KNIGHT · TACTICS
-    </text>
+    <g class="mono" font-size="10.5">
+      <!-- Line 1: // tactical minimax search -->
+      <text x="30" y="50" fill="#756D60" font-style="italic">// tactical minimax search</text>
+
+      <!-- Line 2: auto move = search( -->
+      <text x="30" y="72" fill="#0550AE" font-weight="600">auto</text>
+      <text x="62" y="72" fill="#1F2328">move = search(</text>
+
+      <!-- Line 3: board, depth=34, α, β); -->
+      <text x="44" y="94" fill="#953800">board</text>
+      <text x="76" y="94" fill="#1F2328">, </text>
+      <text x="86" y="94" fill="#116329" font-weight="600">depth=34</text>
+      <text x="140" y="94" fill="#1F2328">, α, β);</text>
+
+      <!-- Line 4: if (move.isOutpost("e5")) -->
+      <text x="30" y="116" fill="#CF222E" font-weight="600">if</text>
+      <text x="46" y="116" fill="#1F2328"> (move.isOutpost(</text>
+      <text x="144" y="116" fill="#0A3069">"e5"</text>
+      <text x="168" y="116" fill="#1F2328">))</text>
+
+      <!-- Line 5: return move.execute(); -->
+      <text x="44" y="138" fill="#CF222E" font-weight="600">return</text>
+      <text x="88" y="138" fill="#1F2328">move.</text>
+      <text x="122" y="138" fill="#7A5E26" font-weight="700">execute()</text>
+      <text x="176" y="138" fill="#1F2328">;</text>
+
+      <!-- Line 6: ✔ +1.28 [optimal move] -->
+      <text x="30" y="160" fill="#1A7F37" font-weight="600">✔ +1.28 [optimal move]</text>
+    </g>
+
+    <!-- Terminal Footer Status Bar -->
+    <rect y="171" width="224" height="25" rx="0 0 6 6" fill="#F6F1E9"/>
+    <line x1="0" y1="171" x2="224" y2="171" stroke="#E4DCD0" stroke-width="1"/>
+    <text x="10" y="187" fill="#6B6254" class="mono" font-size="8">Stockfish 16 Core</text>
+    <text x="112" y="187" fill="#7A5E26" class="mono" font-size="8" font-weight="700">e5 OUTPOST</text>
+    <circle cx="212" cy="183" r="2.8" fill="#1A7F37"/>
   </g>
 
-  <!-- ═══════════════════════════════════════════════════════════
-       COFFEE CUP ON DESK
-  ════════════════════════════════════════════════════════════════ -->
-  <g transform="translate(32, 192)">
-    <!-- Saucer -->
-    <ellipse cx="18" cy="28" rx="14" ry="3" fill="#E0D8CB" stroke="#B8AD9B" stroke-width="0.75"/>
-    <!-- Cup -->
-    <path d="M7,12 L9,26 C9,27.5 13,28 18,28 C23,28 27,27.5 27,26 L29,12 Z" fill="#FFFFFF" stroke="#B8AD9B" stroke-width="1"/>
-    <!-- Cup handle -->
-    <path d="M28,15 C33,15 33,23 27,23" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
-    <!-- Steam waves -->
-    <path d="M14,8 Q12,4 15,1 Q18,-2 15,-6" fill="none" stroke="#8C8273" stroke-opacity="0.3" stroke-width="1" stroke-linecap="round"/>
-    <path d="M21,7 Q23,3 20,0 Q17,-3 21,-7" fill="none" stroke="#8C8273" stroke-opacity="0.25" stroke-width="1" stroke-linecap="round"/>
+  <!-- 3. Stepped Isometric Platform (Right: d4, e4, d5, e5) -->
+  <g transform="translate(194, 142)">
+    <!-- Base Shadow -->
+    <ellipse cx="110" cy="96" rx="90" ry="22" fill="#443322" fill-opacity="0.15"/>
+
+    <!-- d5 square (back-left) -->
+    <polygon points="50,28 105,5 160,28 105,51" fill="#C2B7A3" stroke="#8C8270" stroke-width="1"/>
+    <!-- e5 square (back-right - Outpost!) -->
+    <polygon points="105,51 160,28 215,51 160,74" fill="#E8DBBE" stroke="#9E7D3B" stroke-width="1.5"/>
+    <!-- d4 square (front-left) -->
+    <polygon points="-5,51 50,28 105,51 50,74" fill="#EDE6D8" stroke="#8C8270" stroke-width="1"/>
+    <!-- e4 square (front-right) -->
+    <polygon points="50,74 105,51 160,74 105,97" fill="#C2B7A3" stroke="#8C8270" stroke-width="1"/>
+
+    <!-- Platform Skirt (3D Edge) -->
+    <polygon points="-5,51 50,74 50,82 -5,59" fill="#B8AE9C" stroke="#8C8270" stroke-width="0.8"/>
+    <polygon points="50,74 105,97 105,105 50,82" fill="#C5BBA9" stroke="#8C8270" stroke-width="0.8"/>
+    <polygon points="105,97 160,74 160,82 105,105" fill="#B8AE9C" stroke="#8C8270" stroke-width="0.8"/>
+    <polygon points="160,74 215,51 215,59 160,82" fill="#C5BBA9" stroke="#8C8270" stroke-width="0.8"/>
+
+    <!-- Inscribed Coordinates -->
+    <text x="50" y="39" fill="#5A5243" class="mono" font-size="8" text-anchor="middle" font-weight="600">d5</text>
+    <text x="160" y="39" fill="#7A5E26" class="mono" font-size="8.5" text-anchor="middle" font-weight="700">e5</text>
+    <text x="50" y="62" fill="#5A5243" class="mono" font-size="8" text-anchor="middle" font-weight="600">d4</text>
+    <text x="105" y="85" fill="#5A5243" class="mono" font-size="8" text-anchor="middle" font-weight="600">e4</text>
+
+    <!-- Outpost Trajectory Vector (Nf3 -> e5) -->
+    <path d="M 35,92 Q 95,105 148,60" fill="none" stroke="#9E7D3B" stroke-width="1.8" stroke-dasharray="3,3" stroke-linecap="round"/>
+    <polygon points="150,58 141,59 146,67" fill="#9E7D3B"/>
+    <!-- Trajectory label pill -->
+    <rect x="58" y="94" width="56" height="14" rx="3" fill="#FFFFFF" stroke="#9E7D3B" stroke-width="0.8"/>
+    <text x="86" y="104" fill="#22252A" class="mono" font-size="7.5" text-anchor="middle" font-weight="700">♞ Nf3-e5</text>
   </g>
 
-  <!-- Subtitle banner at bottom -->
-  <g transform="translate(20, 266)">
-    <text x="0" y="0" fill="#656D76" class="mono" font-size="9" letter-spacing="1">
-      // STRATEGY IN MIND, CODE IN HAND
-    </text>
+  <!-- 4. Hero Staunton Knight (Sculpted on e5 Outpost) -->
+  <g transform="translate(288, 38)">
+    <!-- Pedestal Shadow -->
+    <ellipse cx="68" cy="176" rx="44" ry="12" fill="#3D3020" fill-opacity="0.25"/>
+
+    <!-- Lathe-Turned Stepped Pedestal Base -->
+    <!-- Tier 1: Felt Bottom Rim -->
+    <path d="M 26,168 C 26,162 110,162 110,168 C 110,175 26,175 26,168 Z" fill="#111317" stroke="#0A0B0E" stroke-width="1.2"/>
+    <!-- Tier 2: Lower Bead Ring -->
+    <path d="M 32,162 C 32,157 104,157 104,162 C 104,168 32,168 32,162 Z" fill="#262933" stroke="#0A0B0E" stroke-width="1.2"/>
+    <!-- Tier 3: Upper Collar Ring -->
+    <path d="M 40,156 C 40,151 96,151 96,156 C 96,161 40,161 40,156 Z" fill="#363A47" stroke="#0A0B0E" stroke-width="1.2"/>
+    <!-- Gold Trim Line -->
+    <line x1="40" y1="156" x2="96" y2="156" stroke="#9E7D3B" stroke-width="2"/>
+
+    <!-- Noble Staunton Knight Head (Scale 3.8, sits flush on y=156) -->
+    <g transform="translate(-6, 8) scale(3.8)">
+      <!-- Full solid body path including proud chest & neck -->
+      <path d="M 22,10 
+               C 32.5,11 38.5,18 38,39 
+               L 12,39 
+               C 12,34 16,30 20,29 
+               C 18.5,27 16,27 13.5,29 
+               C 11.5,30.5 11,31 10,30 
+               C 9,30 6,31 6,26 
+               C 6,24 12,14 12,14 
+               C 12,14 13.89,12.1 14,10.5 
+               C 13.5,8.5 13.5,7.5 14.5,6.5 
+               C 16.5,10 16.5,10 18.5,10 
+               C 18.5,10 19.28,8 21,7 
+               C 22,7 22,10 22,10 Z"
+            fill="#242730" stroke="#0A0B0E" stroke-width="1.2" stroke-linejoin="round"/>
+
+      <!-- Sculpted Shadow Facet (Dorsal crest & back neck) -->
+      <path d="M 22,10 
+               C 32.5,11 38.5,18 38,39 
+               L 26,39 
+               C 28,30 27,20 22,10 Z" 
+            fill="#14161C" stroke="none"/>
+
+      <!-- Calm Noble Nostril & Mouth Notch -->
+      <ellipse cx="7.5" cy="26.2" rx="0.6" ry="0.4" transform="rotate(-15 7.5 26.2)" fill="#0A0B0E"/>
+      <line x1="6" y1="27.8" x2="9" y2="27.8" stroke="#0A0B0E" stroke-width="0.8" stroke-linecap="round"/>
+
+      <!-- Calm Noble Staunton Eye -->
+      <ellipse cx="10.2" cy="24.2" rx="1.1" ry="0.7" transform="rotate(-20 10.2 24.2)" fill="#FAF6EE"/>
+      <!-- Brow line -->
+      <path d="M 8.8,22.8 C 10.2,22.2 11.8,22.6 12.5,23.5" fill="none" stroke="#FAF6EE" stroke-width="0.6" stroke-linecap="round"/>
+
+      <!-- Ear details -->
+      <path d="M 14,7 C 14.5,8.5 15.5,9 16,10" fill="none" stroke="#0A0B0E" stroke-width="0.6"/>
+      <path d="M 20.5,7.5 C 20.8,8.8 21.5,9.2 21.8,10" fill="none" stroke="#0A0B0E" stroke-width="0.6"/>
+
+      <!-- Mane locks -->
+      <path d="M 16.5,12 C 19,13 22,16 21,18" fill="none" stroke="#0A0B0E" stroke-width="0.7" stroke-linecap="round"/>
+      <path d="M 21,18 C 24,19 28,23 27,26" fill="none" stroke="#0A0B0E" stroke-width="0.7" stroke-linecap="round"/>
+      <path d="M 26,26 C 29,27 34,31 33,35" fill="none" stroke="#0A0B0E" stroke-width="0.7" stroke-linecap="round"/>
+
+      <!-- Outer contour crisp line -->
+      <path d="M 22,10 C 32.5,11 38.5,18 38,39 L 12,39 C 12,34 16,30 20,29 C 18.5,27 16,27 13.5,29 C 11.5,30.5 11,31 10,30 C 9,30 6,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.5,8.5 13.5,7.5 14.5,6.5 C 16.5,10 16.5,10 18.5,10 C 18.5,10 19.28,8 21,7 C 22,7 22,10 22,10 Z"
+            fill="none" stroke="#0A0B0E" stroke-width="1.0" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- 5. Sleek Architectural Bottom Strip -->
+  <g transform="translate(20, 260)">
+    <rect width="400" height="30" rx="5" fill="#FFFFFF" stroke="#DCD3C4" stroke-width="1"/>
+    <circle cx="14" cy="15" r="3.5" fill="#9E7D3B"/>
+    <text x="26" y="19" fill="#22252A" class="mono" font-size="9" font-weight="700" letter-spacing="1">THEORY × ARCHITECTURE</text>
+    
+    <text x="215" y="19" fill="#7A5E26" class="mono" font-size="8.5" font-weight="700">♞ OUTPOST [e5]</text>
+    <text x="310" y="19" fill="#6B6254" class="mono" font-size="8.5">· 3 MOVES AHEAD</text>
   </g>
 </svg>
