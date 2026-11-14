@@ -36,7 +36,7 @@ def get_palette(theme):
             'lamp_glow_color': "#D4AF37",
             'lamp_glow_op': "0.08",
             'lid_outer': "#1E222D",
-            'lid_rim': "#2D3344",
+            'lid_rim': "#1E222D",
             'lid_inner_bevel': "#161822",
             'bezel': "#0D0E13",
             'camera_dot': "#060709",
@@ -308,7 +308,7 @@ def generate_svg(f_idx, n_frames, theme):
     .mono {{ font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }}
   </style>
 
-  <rect width="460" height="320" rx="10" fill="{c['bg']}" stroke="{c['border']}" stroke-width="1.2"/>
+  <rect width="460" height="320" rx="10" fill="{c['bg']}"/>
   <circle cx="170" cy="140" r="190" fill="url(#screenBeam)"/>
   <circle cx="370" cy="190" r="100" fill="url(#aromaGlow)"/>
 
@@ -491,7 +491,9 @@ def generate_svg(f_idx, n_frames, theme):
 def build_gif(theme, out_path):
     t0 = time.time()
     n_frames = TOTAL_FRAMES
-    frame_imgs = []
+    rgb_frames = []
+    c = get_palette(theme)
+    bg_color = c['bg']
     
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -499,18 +501,49 @@ def build_gif(theme, out_path):
         
         for i in range(n_frames):
             svg_str = generate_svg(i, n_frames, theme)
-            page.set_content(svg_str)
+            html_page = f'''<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * {{ margin: 0 !important; padding: 0 !important; box-sizing: border-box !important; }}
+  html, body {{
+    width: 460px !important;
+    height: 320px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background-color: {bg_color} !important;
+  }}
+  svg {{
+    display: block !important;
+    width: 460px !important;
+    height: 320px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }}
+</style>
+</head>
+<body>
+  {svg_str}
+</body>
+</html>'''
+            page.set_content(html_page)
             png_bytes = page.screenshot()
-            pil_img = Image.open(io.BytesIO(png_bytes)).convert("RGBA")
-            p_img = pil_img.convert("P", palette=Image.ADAPTIVE, colors=256)
-            frame_imgs.append(p_img)
+            pil_img = Image.open(io.BytesIO(png_bytes)).convert("RGB")
+            rgb_frames.append(pil_img)
             
         browser.close()
         
-    frame_imgs[0].save(
+    palette_img = rgb_frames[0].convert("P", palette=Image.ADAPTIVE, colors=256)
+    opt_frames = [palette_img]
+    for f in rgb_frames[1:]:
+        opt_frames.append(f.quantize(palette=palette_img, dither=Image.Dither.NONE))
+        
+    opt_frames[0].save(
         out_path,
         save_all=True,
-        append_images=frame_imgs[1:],
+        append_images=opt_frames[1:],
         duration=FRAME_DURATION_MS,
         loop=0,
         optimize=True
