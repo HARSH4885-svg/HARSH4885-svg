@@ -10,9 +10,9 @@
 <!-- TYPING ANIMATION (THEME AWARE) -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=500&amp;size=16&amp;pause=1200&amp;color=EDE8DC&amp;center=true&amp;vCenter=true&amp;width=700&amp;height=45&amp;lines=I+write+code+like+I+play+chess+%E2%80%94+several+moves+ahead.;Full-Stack+Development+%E2%80%A2+Algorithms+%E2%80%A2+Clean+Code;Strategic+thinker+%E2%80%A2+Problem+solver+%E2%80%A2+Continuous+learner">
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=500&amp;size=16&amp;pause=1200&amp;color=1F2328&amp;center=true&amp;vCenter=true&amp;width=700&amp;height=45&amp;lines=I+write+code+like+I+play+chess+%E2%80%94+several+moves+ahead.;Full-Stack+Development+%E2%80%A2+Algorithms+%E2%80%A2+Clean+Code;Strategic+thinker+%E2%80%A2+Problem+solver+%E2%80%A2+Continuous+learner">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=500&amp;size=16&amp;pause=1200&amp;color=EDE8DC&amp;center=true&amp;vCenter=true&amp;width=700&amp;height=45&amp;lines=I+write+code+like+I+play+chess+%E2%80%94+several+moves+ahead.;Full-Stack+Development+%E2%80%A2+Algorithms+%E2%80%A2+Clean+Code;Strategic+thinker+%E2%80%A2+Problem+solver+%E2%80%A2+Continuous+learner" alt="Typing Tagline" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=500&amp;size=16&amp;pause=1200&amp;color=EDE8DC&amp;center=true&amp;vCenter=true&amp;width=740&amp;height=45&amp;lines=I+write+code+like+I+play+chess+%E2%80%94+several+moves+ahead.;B.Tech+IT+Student+%40+IIIT+Allahabad+%E2%80%A2+Aspiring+Software+Engineer;DSA+%26+Web+Development+%E2%80%A2+Strategic+Thinker+%E2%80%A2+Building+Projects">
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=500&amp;size=16&amp;pause=1200&amp;color=1F2328&amp;center=true&amp;vCenter=true&amp;width=740&amp;height=45&amp;lines=I+write+code+like+I+play+chess+%E2%80%94+several+moves+ahead.;B.Tech+IT+Student+%40+IIIT+Allahabad+%E2%80%A2+Aspiring+Software+Engineer;DSA+%26+Web+Development+%E2%80%A2+Strategic+Thinker+%E2%80%A2+Building+Projects">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=500&amp;size=16&amp;pause=1200&amp;color=EDE8DC&amp;center=true&amp;vCenter=true&amp;width=740&amp;height=45&amp;lines=I+write+code+like+I+play+chess+%E2%80%94+several+moves+ahead.;B.Tech+IT+Student+%40+IIIT+Allahabad+%E2%80%A2+Aspiring+Software+Engineer;DSA+%26+Web+Development+%E2%80%A2+Strategic+Thinker+%E2%80%A2+Building+Projects" alt="Typing Tagline" />
   </picture>
 </p>
 
@@ -42,11 +42,11 @@
 <tr>
 <td valign="middle" width="58%">
 
-- 💻 **Software Development** — Passionate about building robust applications, exploring modern web technologies, and understanding systems from the ground up.
-- 🧩 **Algorithms &amp; Problem Solving** — Focused on **Data Structures &amp; Algorithms** and competitive programming; enjoying the challenge of writing clean, optimal solutions.
-- 🌐 **Full-Stack &amp; Web** — Building responsive interfaces with **React, TypeScript, and Tailwind CSS**, backed by pragmatic backend architecture.
-- 🎨 **Design &amp; Prototyping** — Bridging engineering and user experience with tools like **Figma** and **Canva** to create thoughtful, intuitive designs.
-- ♞ **Chess &amp; Strategy** — An avid chess enthusiast. The game directly influences how I approach complex engineering challenges: **think ahead, stay patient, and make deliberate moves**.
+- 💻 **Computer Science &amp; Systems** — B.Tech IT student at **IIIT Allahabad**, passionate about core systems, writing clean code, and understanding computing from first principles.
+- 🧩 **Algorithms &amp; Problem Solving** — Deeply focused on **Data Structures &amp; Algorithms** and competitive programming; enjoying the strategic challenge of writing optimal, elegant solutions.
+- 🌐 **Web Development &amp; Exploration** — Crafting responsive, accessible web interfaces with **React, TypeScript, and Tailwind CSS**, while actively learning and building backend services and APIs.
+- 🎨 **Design &amp; Prototyping** — Bridging software engineering with thoughtful user experience using **Figma** and **Canva** to create clean, intentional visual designs.
+- ♞ **Chess &amp; Strategy** — An avid chess enthusiast. The chessboard directly shapes how I approach engineering problems: **think ahead, remain patient, and make deliberate moves**.
 
 </td>
 <td valign="middle" align="center" width="42%">
@@ -66,34 +66,20 @@
 
 <div align="center">
 
-### ♟ Programming Languages & Foundations
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=c,cpp,java,python,js,ts,html,css&perline=8" alt="Programming Languages: C, C++, Java, Python, JavaScript, TypeScript, HTML, CSS" />
-</p>
-
-### ♞ Frontend & UI Architecture
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,vite&perline=8" alt="Frontend: React, Next.js, Tailwind CSS, Vite" />
-</p>
-
-### ♜ Backend, Databases & Cloud
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=spring,nodejs,express,postgres,firebase,supabase,docker&perline=8" alt="Backend & Infrastructure: Spring Boot, Node.js, Express, PostgreSQL, Firebase, Supabase, Docker" />
-</p>
-
-### ♝ Tools, Platforms & Design
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=git,github,vscode,figma&perline=8" alt="Tools & Design: Git, GitHub, VS Code, Figma" />
-  &nbsp;
-  <img src="https://img.shields.io/badge/Canva-00C4CC?style=for-the-badge&logo=canva&logoColor=white" height="48" alt="Canva Design" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=c,cpp,java,python,js,ts,html,css,react,nextjs,tailwind,vite,spring,nodejs,express,postgres,firebase,supabase,docker,git,github,vscode,figma,canva&theme=dark&perline=8">
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=c,cpp,java,python,js,ts,html,css,react,nextjs,tailwind,vite,spring,nodejs,express,postgres,firebase,supabase,docker,git,github,vscode,figma,canva&theme=light&perline=8">
+    <img src="https://skillicons.dev/icons?i=c,cpp,java,python,js,ts,html,css,react,nextjs,tailwind,vite,spring,nodejs,express,postgres,firebase,supabase,docker,git,github,vscode,figma,canva&theme=dark&perline=8" alt="Tech Stack: C, C++, Java, Python, JavaScript, TypeScript, HTML, CSS, React, Next.js, Tailwind CSS, Vite, Spring Boot, Node.js, Express, PostgreSQL, Firebase, Supabase, Docker, Git, GitHub, VS Code, Figma, Canva" />
+  </picture>
 </p>
 
 <br/>
 
 ```txt
-⚔️ CORE PROBLEM-SOLVING COMPETENCIES
+⚔️ CORE PROBLEM-SOLVING & ENGINEERING COMPETENCIES
 • Data Structures & Algorithms   • Competitive Programming
-• Object-Oriented System Design • Full-Stack Application Architecture
+• Object-Oriented System Design • Web Application Architecture
 ```
 
 </div>
