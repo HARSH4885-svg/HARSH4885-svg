@@ -3,14 +3,11 @@
 Generates tournament-grade 8x8 SVG chessboards for GitHub README:
 - assets/chess-board-dark.svg
 - assets/chess-board-light.svg
+- assets/chess-board.svg
 
-Features:
-- Proper 8x8 square geometry with rank 1-8 and file a-h coordinates
-- Authentic Staunton piece vector silhouettes
-- Tactical position: Paul Morphy's Opera Game (White to move, Mate in 2)
-- Move highlights on key tactical squares
-- Side analysis panel with move breakdown and Stockfish evaluation
-- Dual-theme matching profile palette
+Game: Stepan Levitsky vs. Frank Marshall (Breslau, 1912 — French Defence)
+Position: Immediately after 23... Qg3!! (White to move)
+FEN: 5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 2 24
 """
 
 import os
@@ -25,7 +22,6 @@ def load_piece_svg(name):
     if path.exists():
         with open(path, "r", encoding="utf-8") as f:
             content = f.read()
-            # Extract elements inside svg
             start = content.find("<svg")
             start = content.find(">", start) + 1
             end = content.rfind("</svg>")
@@ -33,7 +29,7 @@ def load_piece_svg(name):
     return ""
 
 def generate_board_svg(theme="dark"):
-    # Pieces paths
+    # Load piece inner SVG paths
     p_wk = load_piece_svg("k_white")
     p_wq = load_piece_svg("q_white")
     p_wr = load_piece_svg("r_white")
@@ -62,8 +58,7 @@ def generate_board_svg(theme="dark"):
         text_primary = "#F0EAE1"
         text_muted = "#7E8597"
         text_gold = "#E3B341"
-        eval_bar_white = "#E3B341"
-        eval_bar_black = "#1E222D"
+        eval_pill = "#E3B341"
         eval_text = "#0F1118"
     else:
         bg_card = "#FBF9F4"
@@ -79,61 +74,51 @@ def generate_board_svg(theme="dark"):
         text_primary = "#1F2328"
         text_muted = "#57606A"
         text_gold = "#8A6D2F"
-        eval_bar_white = "#8A6D2F"
-        eval_bar_black = "#D0D7DE"
+        eval_pill = "#8A6D2F"
         eval_text = "#FFFFFF"
 
-    # Board layout:
-    # 8x8 squares, 44x44px each -> 352x352px board
-    # Coordinates offset: 20px on each side -> total board footprint: 392x392px
-    # Offset in card: x=24, y=24
+    # Board layout: 8x8 squares, 44x44px each -> 352x352px board
     sq_size = 44
     b_x = 44
     b_y = 44
 
-    # Position: Paul Morphy's Opera Game (after 15... b5)
-    # Ranks 8 down to 1, files a to h
-    # White: K at c1, Q at b3, R at d1, B at g5, B at b5, Pawns: a2, b2, c2, f2, g2, h2
-    # Black: K at e8, Q at e6, N at d7, N at f6, R at d8, R at h8, B at e7, Pawns: a7, c7, f7, g7, h7
+    # Position: Stepan Levitsky vs. Frank Marshall (Breslau 1912)
+    # FEN: 5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 2 24
     board_setup = {
-        # rank 8
-        (0, 3): ("r_black", p_br), # d8
-        (0, 4): ("k_black", p_bk), # e8
-        (0, 7): ("r_black", p_br), # h8
-        # rank 7
+        # rank 8 (row 0)
+        (0, 5): ("r_black", p_br), # f8
+        (0, 6): ("k_black", p_bk), # g8
+        # rank 7 (row 1)
         (1, 0): ("p_black", p_bp), # a7
-        (1, 2): ("p_black", p_bp), # c7
-        (1, 3): ("n_black", p_bn), # d7
-        (1, 4): ("b_black", p_bb), # e7
-        (1, 5): ("p_black", p_bp), # f7
+        (1, 1): ("p_black", p_bp), # b7
         (1, 6): ("p_black", p_bp), # g7
         (1, 7): ("p_black", p_bp), # h7
-        # rank 6
-        (2, 4): ("q_black", p_bq), # e6
-        (2, 5): ("n_black", p_bn), # f6
-        # rank 5
-        (3, 1): ("b_white", p_wb), # b5 (Morphy's Bishop)
-        (3, 6): ("b_white", p_wb), # g5 (Pinning Knight)
-        # rank 4
-        # (empty)
-        # rank 3
-        (5, 1): ("q_white", p_wq), # b3 (Morphy's Queen ready to strike b8)
-        # rank 2
+        # rank 6 (row 2)
+        (2, 4): ("p_black", p_bp), # e6
+        # rank 5 (row 3)
+        (3, 2): ("r_white", p_wr), # c5
+        (3, 6): ("q_white", p_wq), # g5
+        # rank 4 (row 4)
+        (4, 3): ("n_black", p_bn), # d4
+        # rank 3 (row 5)
+        (5, 6): ("q_black", p_bq), # g3 (Marshall's legendary queen offer!)
+        (5, 7): ("r_black", p_br), # h3
+        # rank 2 (row 6)
         (6, 0): ("p_white", p_wp), # a2
-        (6, 1): ("p_white", p_wp), # b2
         (6, 2): ("p_white", p_wp), # c2
         (6, 5): ("p_white", p_wp), # f2
         (6, 6): ("p_white", p_wp), # g2
         (6, 7): ("p_white", p_wp), # h2
-        # rank 1
-        (7, 2): ("k_white", p_wk), # c1 (castled)
-        (7, 3): ("r_white", p_wr), # d1 (open d-file battery!)
+        # rank 1 (row 7)
+        (7, 5): ("r_white", p_wr), # f1
+        (7, 6): ("k_white", p_wk), # g1
     }
 
-    # Tactical highlight squares: b3 (from) and b8 (to)
+    # Tactical highlight squares:
+    # c3 (where queen came from) and g3 (focal queen offer)
     highlight_squares = {
-        (5, 1): "from", # b3
-        (0, 1): "to",   # b8
+        (5, 2): "from", # c3
+        (5, 6): "to",   # g3
     }
 
     squares_svg = []
@@ -151,17 +136,19 @@ def generate_board_svg(theme="dark"):
             if (r, f) in highlight_squares:
                 hi_type = highlight_squares[(r, f)]
                 hi_col = sq_hi_from if hi_type == "from" else sq_hi_to
-                # Blend with square
                 squares_svg.append(f'<rect x="{x}" y="{y}" width="{sq_size}" height="{sq_size}" fill="{fill_col}"/>')
                 squares_svg.append(f'<rect x="{x}" y="{y}" width="{sq_size}" height="{sq_size}" fill="{hi_col}" opacity="0.45"/>')
-                squares_svg.append(f'<rect x="{x+1}" y="{y+1}" width="{sq_size-2}" height="{sq_size-2}" fill="none" stroke="{text_gold}" stroke-width="1.8" stroke-dasharray="3,3"/>')
+                if hi_type == "to":
+                    # Prominent dashed tactical aura for Marshall's Queen on g3
+                    squares_svg.append(f'<rect x="{x+1}" y="{y+1}" width="{sq_size-2}" height="{sq_size-2}" fill="none" stroke="{text_gold}" stroke-width="2.2" stroke-dasharray="4,3"/>')
+                else:
+                    squares_svg.append(f'<rect x="{x+1}" y="{y+1}" width="{sq_size-2}" height="{sq_size-2}" fill="none" stroke="{text_gold}" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.7"/>')
             else:
                 squares_svg.append(f'<rect x="{x}" y="{y}" width="{sq_size}" height="{sq_size}" fill="{fill_col}"/>')
 
             # Render piece if present
             if (r, f) in board_setup:
                 _, piece_inner = board_setup[(r, f)]
-                # Centered piece in 44x44 square (using 36x36 scaling)
                 px = x + 4
                 py = y + 4
                 squares_svg.append(f'<g transform="translate({px}, {py}) scale(0.8) translate(-4, -4)">{piece_inner}</g>')
@@ -182,7 +169,7 @@ def generate_board_svg(theme="dark"):
     squares_content = "\n  ".join(squares_svg)
     coords_content = "\n  ".join(coord_svg)
 
-    svg_content = f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440" role="img" aria-label="Beyond the Code - Tactical Chessboard">
+    svg_content = f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440" role="img" aria-label="Beyond the Code - Levitsky vs Marshall 1912">
   <defs>
     <filter id="shadow_{theme}" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.35"/>
@@ -213,63 +200,71 @@ def generate_board_svg(theme="dark"):
   </g>
 
   <!-- ═══════════════════════════════════════════════════════════
-       RIGHT: TACTICAL ANALYSIS & GAME PANEL (370px wide)
+       RIGHT: TACTICAL ANALYSIS & GAME PANEL (380px wide)
   ════════════════════════════════════════════════════════════════ -->
-  <g transform="translate(434, 30)">
+  <g transform="translate(434, 28)">
     <!-- Analysis Card -->
-    <rect width="380" height="380" rx="8" fill="{panel_bg}" stroke="{panel_border}" stroke-width="1"/>
+    <rect width="380" height="384" rx="8" fill="{panel_bg}" stroke="{panel_border}" stroke-width="1"/>
 
     <!-- Header & Category Pill -->
-    <rect x="20" y="20" width="145" height="22" rx="11" fill="{text_gold}" opacity="0.14"/>
-    <text x="92.5" y="34.5" fill="{text_gold}" class="mono" font-size="9" font-weight="700" text-anchor="middle">TACTICAL PUZZLE</text>
-    <text x="360" y="34" fill="{text_muted}" class="mono" font-size="8.5" text-anchor="end">PARIS · 1858</text>
+    <rect x="20" y="18" width="160" height="22" rx="11" fill="{text_gold}" opacity="0.14"/>
+    <text x="100" y="32.5" fill="{text_gold}" class="mono" font-size="9" font-weight="700" text-anchor="middle">IMMORTAL BRILLIANCY</text>
+    <text x="360" y="32" fill="{text_muted}" class="mono" font-size="8.5" text-anchor="end">BRESLAU · 1912</text>
 
     <!-- Game Title -->
-    <text x="20" y="70" fill="{text_primary}" class="serif" font-size="19" font-weight="700">The Opera Game Masterpiece</text>
-    <text x="20" y="90" fill="{text_muted}" class="sans" font-size="11.5">Paul Morphy vs. Duke of Brunswick &amp; Count Isouard</text>
+    <text x="20" y="66" fill="{text_primary}" class="serif" font-size="18.5" font-weight="700">Levitsky vs. Frank Marshall</text>
+    <text x="20" y="84" fill="{text_muted}" class="sans" font-size="11">French Defence · Marshall's Legendary 23...Qg3!!</text>
 
-    <!-- Evaluation Bar / Status Box -->
-    <g transform="translate(20, 108)">
+    <!-- Status Box -->
+    <g transform="translate(20, 100)">
       <rect width="340" height="36" rx="6" fill="{bg_card}" stroke="{panel_border}" stroke-width="0.8"/>
-      <!-- Evaluation pill -->
-      <rect x="8" y="7" width="56" height="22" rx="4" fill="{eval_bar_white}"/>
-      <text x="36" y="21.5" fill="{eval_text}" class="mono" font-size="10" font-weight="800" text-anchor="middle">#M2</text>
-      <!-- Stockfish Engine Status -->
-      <text x="74" y="19" fill="{text_primary}" class="mono" font-size="10" font-weight="600">WHITE TO MOVE · MATE IN 2</text>
-      <text x="74" y="30" fill="{text_muted}" class="mono" font-size="8.5">Stockfish 16 verified · Forced Checkmate</text>
+      <!-- Result pill -->
+      <rect x="8" y="7" width="48" height="22" rx="4" fill="{eval_pill}"/>
+      <text x="32" y="21.5" fill="{eval_text}" class="mono" font-size="10.5" font-weight="800" text-anchor="middle">0–1</text>
+      <!-- Move status -->
+      <text x="66" y="19" fill="{text_primary}" class="mono" font-size="9.5" font-weight="700">AFTER 23... Qg3!! · WHITE RESIGNS</text>
+      <text x="66" y="30" fill="{text_muted}" class="mono" font-size="8.5">Queen offer capturable 3 ways — all lose</text>
     </g>
 
-    <!-- Tactical Move Sequence List -->
-    <g transform="translate(20, 162)">
-      <text x="0" y="0" fill="{text_gold}" class="mono" font-size="9.5" font-weight="700" letter-spacing="1">IMMORTAL MOVE COMBINATION</text>
+    <!-- Tactical Refutation Variations -->
+    <g transform="translate(20, 150)">
+      <text x="0" y="0" fill="{text_gold}" class="mono" font-size="9" font-weight="700" letter-spacing="0.8">THREE QUEEN CAPTURES — ALL REFUTED</text>
 
-      <!-- Move 1 (Played by Black) -->
-      <rect x="0" y="10" width="340" height="28" rx="4" fill="{bg_card}" opacity="0.6"/>
-      <text x="12" y="28" fill="{text_muted}" class="mono" font-size="10">15...</text>
-      <text x="56" y="28" fill="{text_primary}" class="mono" font-size="10" font-weight="600">b5?</text>
-      <text x="120" y="28" fill="{text_muted}" class="sans" font-size="10">Black attacks bishop, ignoring danger</text>
+      <!-- Var 1: 24. hxg3 -->
+      <rect x="0" y="10" width="340" height="30" rx="4" fill="{bg_card}" opacity="0.6"/>
+      <text x="10" y="29" fill="{text_gold}" class="mono" font-size="10" font-weight="700">24. hxg3</text>
+      <text x="74" y="29" fill="#2EA043" class="mono" font-size="10" font-weight="800">Ne2#</text>
+      <text x="122" y="29" fill="{text_muted}" class="sans" font-size="9.5">Checkmate via open h-file rook</text>
 
-      <!-- Move 2 (Key Winning Queen Sacrifice) -->
-      <rect x="0" y="44" width="340" height="32" rx="4" fill="{text_gold}" opacity="0.12" stroke="{text_gold}" stroke-width="0.8"/>
-      <text x="12" y="64" fill="{text_gold}" class="mono" font-size="10.5" font-weight="700">16.</text>
-      <text x="56" y="64" fill="{text_gold}" class="mono" font-size="11" font-weight="800">Qb8+!!</text>
-      <text x="120" y="64" fill="{text_primary}" class="sans" font-size="10.5" font-weight="600">Queen Sacrifice Deflection</text>
+      <!-- Var 2: 24. fxg3 -->
+      <rect x="0" y="46" width="340" height="30" rx="4" fill="{bg_card}" opacity="0.6"/>
+      <text x="10" y="65" fill="{text_gold}" class="mono" font-size="10" font-weight="700">24. fxg3</text>
+      <text x="74" y="65" fill="{text_primary}" class="mono" font-size="10">Ne2+ 25.Kh1</text>
+      <text x="175" y="65" fill="#2EA043" class="mono" font-size="10" font-weight="800">Rxf1#</text>
+      <text x="228" y="65" fill="{text_muted}" class="sans" font-size="9.5">f-file mate</text>
 
-      <!-- Move 3 (Forced Response & Mate) -->
-      <rect x="0" y="82" width="340" height="28" rx="4" fill="{bg_card}" opacity="0.6"/>
-      <text x="12" y="100" fill="{text_muted}" class="mono" font-size="10">16...</text>
-      <text x="56" y="100" fill="{text_primary}" class="mono" font-size="10">Nxb8</text>
-      <text x="12" y="126" fill="{text_gold}" class="mono" font-size="10.5" font-weight="700">17.</text>
-      <text x="56" y="126" fill="#2EA043" class="mono" font-size="11" font-weight="800">Rd8#</text>
-      <text x="120" y="126" fill="#2EA043" class="sans" font-size="10.5" font-weight="600">Checkmate with Rook &amp; Bishop!</text>
+      <!-- Var 3: 24. Qxg3 -->
+      <rect x="0" y="82" width="340" height="30" rx="4" fill="{bg_card}" opacity="0.6"/>
+      <text x="10" y="101" fill="{text_gold}" class="mono" font-size="10" font-weight="700">24. Qxg3</text>
+      <text x="74" y="101" fill="{text_primary}" class="mono" font-size="10">Ne2+ 25.Kh1</text>
+      <text x="175" y="101" fill="{text_primary}" class="mono" font-size="10" font-weight="700">Nxg3+</text>
+      <text x="236" y="101" fill="{text_muted}" class="sans" font-size="9.5">Wins Queen</text>
+
+      <!-- Quiet tries: Threatens 24... Qxh2# -->
+      <rect x="0" y="118" width="340" height="26" rx="4" fill="{text_gold}" opacity="0.08" stroke="{text_gold}" stroke-width="0.6"/>
+      <text x="10" y="135" fill="{text_gold}" class="mono" font-size="9.5" font-weight="600">Quiet tries?</text>
+      <text x="82" y="135" fill="{text_primary}" class="sans" font-size="9.5">Black threatens 24... Qxh2# or 24... Ne2+ 25.Kh1 Rxh2#</text>
     </g>
 
-    <!-- Engineering Philosophy Callout -->
-    <g transform="translate(20, 318)">
+    <!-- Historical Lore & Parallel Callout -->
+    <g transform="translate(20, 322)">
       <line x1="0" y1="0" x2="340" y2="0" stroke="{panel_border}" stroke-width="0.8"/>
-      <text x="0" y="20" fill="{text_muted}" class="sans" font-size="10" font-style="italic">
-        <tspan x="0" dy="0">"A sacrifice is not a loss if it dictates the final outcome.</tspan>
-        <tspan x="0" dy="15">In software, simplify fearlessly to reveal the true solution."</tspan>
+      <text x="0" y="17" fill="{text_muted}" class="sans" font-size="9.5" font-style="italic">
+        <tspan x="0" dy="0">"Traditionally celebrated as 'The Gold Coins Game' (spectators reportedly</tspan>
+        <tspan x="0" dy="14">showered the board with gold coins, though accounts differ). Pure deflection."</tspan>
+      </text>
+      <text x="0" y="47" fill="{text_gold}" class="sans" font-size="9.5" font-weight="600">
+        In architecture: placing key state where it cannot be intercepted.
       </text>
     </g>
   </g>
@@ -284,8 +279,7 @@ if __name__ == "__main__":
         f.write(dark_svg)
     with open(ASSETS_DIR / "chess-board-light.svg", "w", encoding="utf-8") as f:
         f.write(light_svg)
-    # Default backwards compatibility
     with open(ASSETS_DIR / "chess-board.svg", "w", encoding="utf-8") as f:
         f.write(dark_svg)
 
-    print("Generated chess-board-dark.svg and chess-board-light.svg successfully")
+    print("Generated Levitsky vs. Marshall chess-board-dark.svg and chess-board-light.svg successfully")

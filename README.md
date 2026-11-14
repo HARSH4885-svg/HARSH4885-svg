@@ -66,36 +66,71 @@
 
 <div align="center">
 
-<!-- 1. Frontend & UI Architecture (Primary Focus & Maximum Visual Weight) -->
+<p align="center">
+  <em>Specialized in modern Frontend & UI Architecture, backed by core systems programming and cloud services.</em>
+</p>
+
+<!-- 1. Frontend & UI (Primary Focus & Maximum Visual Weight) -->
+<h4 align="center">🎨 Frontend &amp; UI Architecture</h4>
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,vite,html,css,figma,canva&theme=dark&perline=10">
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,vite,html,css,figma,canva&theme=light&perline=10">
-    <img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,vite,html,css,figma,canva&theme=dark&perline=10" alt="Frontend & UI: React, Next.js, TypeScript, JavaScript, Tailwind CSS, Vite, HTML5, CSS3, Figma, Canva" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html,css,react,nextjs,tailwind,vite&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=html,css,react,nextjs,tailwind,vite&theme=light">
+    <img src="https://skillicons.dev/icons?i=html,css,react,nextjs,tailwind,vite&theme=dark" alt="Frontend & UI: HTML5, CSS3, React, Next.js, Tailwind CSS, Vite" style="vertical-align: middle;" />
   </picture>
 </p>
 
-<!-- 2. Core Languages & Developer Tools -->
+<br/>
+
+<!-- 2. Languages -->
+<h4 align="center">⚡ Languages</h4>
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=c,cpp,java,python,git,github,vscode&theme=dark&perline=7">
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=c,cpp,java,python,git,github,vscode&theme=light&perline=7">
-    <img src="https://skillicons.dev/icons?i=c,cpp,java,python,git,github,vscode&theme=dark&perline=7" alt="Core Languages & Tools: C, C++, Java, Python, Git, GitHub, VS Code" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=c,cpp,java,python,js,ts&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=c,cpp,java,python,js,ts&theme=light">
+    <img src="https://skillicons.dev/icons?i=c,cpp,java,python,js,ts&theme=dark" alt="Languages: C, C++, Java, Python, JavaScript, TypeScript" style="vertical-align: middle;" />
   </picture>
 </p>
 
-<!-- 3. Backend, Cloud Services & Database (Lean & Verified) -->
+<br/>
+
+<!-- 3. Backend & Cloud -->
+<h4 align="center">☁️ Backend &amp; Cloud</h4>
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nodejs,express,firebase,supabase,docker&theme=dark">
     <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=nodejs,express,firebase,supabase,docker&theme=light">
-    <img src="https://skillicons.dev/icons?i=nodejs,express,firebase,supabase,docker&theme=dark" alt="Backend & Services: Node.js, Express, Firebase, Supabase, Docker" style="vertical-align: middle;" />
+    <img src="https://skillicons.dev/icons?i=nodejs,express,firebase,supabase,docker&theme=dark" alt="Backend & Cloud: Node.js, Express, Firebase, Supabase, Docker" style="vertical-align: middle;" />
   </picture>
-  &nbsp;
+</p>
+
+<br/>
+
+<!-- 4. Database -->
+<h4 align="center">🗄️ Database</h4>
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/icons/sql-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/icons/sql-light.svg">
-    <img src="assets/icons/sql-dark.svg" width="48" height="48" alt="SQL Database" style="vertical-align: middle;" />
+    <img src="assets/icons/sql-dark.svg" width="48" height="48" alt="Database: SQL" style="vertical-align: middle;" />
+  </picture>
+</p>
+
+<br/>
+
+<!-- 5. Developer Tools & Design -->
+<h4 align="center">🛠️ Developer Tools &amp; Design</h4>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=git,github,vscode,figma&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=git,github,vscode,figma&theme=light">
+    <img src="https://skillicons.dev/icons?i=git,github,vscode,figma&theme=dark" alt="Developer Tools & Design: Git, GitHub, VS Code, Figma" style="vertical-align: middle;" />
+  </picture>
+  &nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/icons/canva-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/icons/canva-light.svg">
+    <img src="assets/icons/canva-dark.svg" width="48" height="48" alt="Design: Canva" style="vertical-align: middle;" />
   </picture>
 </p>
 
@@ -120,7 +155,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/chess-board-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/chess-board-light.svg">
-  <img src="assets/chess-board-dark.svg" width="840" alt="Beyond the Code: Tactical Chessboard — Paul Morphy's Opera Game (1858)" style="max-width: 100%; height: auto;" />
+  <img src="assets/chess-board-dark.svg" width="840" alt="Beyond the Code: Levitsky vs. Frank Marshall (Breslau, 1912) — The 23...Qg3!! Queen Offer" style="max-width: 100%; height: auto;" />
 </picture>
 
 </div>
@@ -130,33 +165,57 @@
 <div align="center">
 
 <details>
-<summary><b>🔍 Click to reveal White's Winning Combination &amp; Move Analysis (Morphy, 1858)</b></summary>
+<summary><b>🔍 Click to examine Frank Marshall's Immortal Queen Offer &amp; Variations (23... Qg3!!)</b></summary>
 
 <br/>
 
 <div align="left" style="max-width: 840px; margin: 0 auto; line-height: 1.6;">
 
-### ♟ The Opera Game: Deflection, Tempo &amp; Sacrificial Purity
-**White:** Paul Morphy &nbsp;•&nbsp; **Black:** Duke Karl of Brunswick &amp; Count Isouard &nbsp;•&nbsp; **Paris Opera House, 1858**
+### ♟ Stepan Levitsky vs. Frank Marshall
+**Breslau, 1912 &nbsp;•&nbsp; French Defence &nbsp;•&nbsp; Result: 0–1**
 
-> **Position Evaluation:** `#M2` (Forced Mate in 2 verified by Stockfish 16). Black has just played `15... b5?`, counter-attacking White's bishop on `b5` while neglecting the vulnerable open d-file battery.
+> **Position immediately after 23... Qg3!! (White to move):**  
+> `FEN: 5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 2 24`  
+> White's Rook on `c5` has just attacked Black's Queen. Instead of retreating, Marshall drops his Queen directly into the triple capture line on `g3`!
 
 ```txt
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ TACTICAL SEQUENCE:                                                          │
-│ 15...   b5?       Black attacks the bishop, unaware of the fatal deflection.│
-│ 16.     Qb8+!!    THE QUEEN SACRIFICE. Forces Black's defending knight on   │
-│                   d7 to abandon the guard of the crucial d8 square.         │
-│ 16...   Nxb8      Forced recapture (if 16... Ke7, 17. Qd6# or 17. Rd8#).    │
-│ 17.     Rd8#      CHECKMATE. The rook delivers mate with bishop pinning.    │
+│ TACTICAL REFUTATIONS OF THE THREE QUEEN CAPTURES:                           │
+│                                                                             │
+│ 1. White captures with the h-pawn:                                          │
+│    24. hxg3  Ne2#                                                           │
+│    → CHECKMATE. The open h-file allows the rook on h3 to seal the king.     │
+│                                                                             │
+│ 2. White captures with the f-pawn:                                          │
+│    24. fxg3  Ne2+   25. Kh1  Rxf1#                                          │
+│    → CHECKMATE. The f-file opens, delivering decisive back-rank checkmate.  │
+│                                                                             │
+│ 3. White captures with the Queen:                                           │
+│    24. Qxg3  Ne2+   25. Kh1  Nxg3+                                          │
+│    → WINS QUEEN. Royal fork wins White's queen with a crushing endgame.     │
+│                                                                             │
+│ If White does not capture the Queen:                                        │
+│    Black threatens 24... Qxh2# or 24... Ne2+ 25. Kh1 Rxh2#.                 │
+│    White is defenseless and resigned immediately (0–1).                     │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-#### 💡 The Engineering Parallel
-- **Tactical Deflection vs. Decoupling:** Morphy's `16. Qb8+!!` sacrifices the most powerful piece on the board to eliminate the single dependency protecting Black's king. In software systems, eliminating tight coupling and reducing single points of failure often requires sacrificing surface complexity for architectural clarity.
-- **Dynamic Tempo:** Every move in this combination comes with tempo (check or mate threat). When building high-performance applications, keeping the critical path non-blocking and latency-minimal mirrors maintaining initiative across the 64 squares.
+#### 📜 The "Gold Coins Game" Lore
+Traditionally known as *"The Gold Coins Game"* — legend has it that spectators were so enraptured by Marshall's `23... Qg3!!` that they showered the board with gold pieces. While contemporary historians debate the literal truth of the coins story, the move remains universally recognized as one of the most astonishing queen offers in chess history.
 
-> ℹ️ **Interactive Note:** GitHub's markdown pipeline sanitizes `&lt;script&gt;` tags, inline DOM event handlers, and active Web Components for security. To deliver the cleanest cross-platform experience on GitHub, this section uses dual-theme SVGs with native collapsible analysis. To test clicking pieces, viewing legal move dots, executing `16. Qb8+!!`, and resetting the board, launch the local high-fidelity preview server (`python3 scripts/preview_server.py`) at `http://localhost:3456`.
+#### 💡 The Engineering Parallel
+- **State Invariance Under Adversity:** Marshall places the most valuable piece on the board where it is ostensibly attacked by three defenders simultaneously, yet completely invulnerable because all state transitions lead to catastrophic system failure for the opponent.
+- **Deflection & Dependency Inversion:** In software architecture, robust decoupling ensures that removing or attacking a central module cannot bring down the system without triggering predictable safeguards.
+
+#### 📜 Complete Game Score
+```pgn
+1. d4 e6 2. e4 d5 3. Nc3 c5 4. Nf3 Nc6 5. exd5 exd5 6. Be2 Nf6 7. O-O Be7 
+8. Bg5 O-O 9. dxc5 Be6 10. Nd4 Bxc5 11. Nxe6 fxe6 12. Bg4 Qd6 13. Bh3 Rae8 
+14. Qd2 Bb4 15. Bxf6 Rxf6 16. Rad1 Qc5 17. Qe2 Bxc3 18. bxc3 Qxc3 
+19. Rxd5 Nd4 20. Qh5 Ref8 21. Re5 Rh6 22. Qg5 Rxh3 23. Rc5 Qg3 0-1
+```
+
+> ℹ️ **Interactive Note:** GitHub's markdown pipeline sanitizes `&lt;script&gt;` tags, inline DOM event handlers, and active Web Components for security. To deliver the cleanest cross-platform experience on GitHub, this section uses dual-theme SVGs with native collapsible analysis. To test clicking pieces, viewing legal move dots, and triggering all three refutations interactively, launch the local preview server (`python3 scripts/preview_server.py`) at `http://localhost:3456`.
 
 </div>
 

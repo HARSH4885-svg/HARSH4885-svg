@@ -1,6 +1,7 @@
 /**
- * Interactive Chessboard Engine for Live Preview (Morphy Opera Game, 1858)
- * Enables live clicking, legal move dots, queen sacrifice animation, and position reset.
+ * Interactive Chessboard Engine for Live Preview
+ * Stepan Levitsky vs. Frank Marshall (Breslau, 1912 — French Defence)
+ * Features Marshall's immortal queen offer: 23... Qg3!!
  */
 
 const STAUNTON_PIECES = {
@@ -18,30 +19,30 @@ const STAUNTON_PIECES = {
   "r_white": "<g style=\"opacity:1; fill:#ffffff; fill-opacity:1; fill-rule:evenodd; stroke:#000000; stroke-width:1.5; stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4; stroke-dasharray:none; stroke-opacity:1;\" transform=\"translate(0,0.3)\">\n    <path\n      d=\"M 9,39 L 36,39 L 36,36 L 9,36 L 9,39 z \"\n      style=\"stroke-linecap:butt;\" />\n    <path\n      d=\"M 12,36 L 12,32 L 33,32 L 33,36 L 12,36 z \"\n      style=\"stroke-linecap:butt;\" />\n    <path\n      d=\"M 11,14 L 11,9 L 15,9 L 15,11 L 20,11 L 20,9 L 25,9 L 25,11 L 30,11 L 30,9 L 34,9 L 34,14\"\n      style=\"stroke-linecap:butt;\" />\n    <path\n      d=\"M 34,14 L 31,17 L 14,17 L 11,14\" />\n    <path\n      d=\"M 31,17 L 31,29.5 L 14,29.5 L 14,17\"\n      style=\"stroke-linecap:butt; stroke-linejoin:miter;\" />\n    <path\n      d=\"M 31,29.5 L 32.5,32 L 12.5,32 L 14,29.5\" />\n    <path\n      d=\"M 11,14 L 34,14\"\n      style=\"fill:none; stroke:#000000; stroke-linejoin:miter;\" />\n  </g>"
 };
 
-const OPERA_INITIAL = {
-  '0,3': 'r_black',
-  '0,4': 'k_black',
-  '0,7': 'r_black',
-  '1,0': 'p_black',
-  '1,2': 'p_black',
-  '1,3': 'n_black',
-  '1,4': 'b_black',
-  '1,5': 'p_black',
-  '1,6': 'p_black',
-  '1,7': 'p_black',
-  '2,4': 'q_black',
-  '2,5': 'n_black',
-  '3,1': 'b_white',
-  '3,6': 'b_white',
-  '5,1': 'q_white',
-  '6,0': 'p_white',
-  '6,1': 'p_white',
-  '6,2': 'p_white',
-  '6,5': 'p_white',
-  '6,6': 'p_white',
-  '6,7': 'p_white',
-  '7,2': 'k_white',
-  '7,3': 'r_white'
+// Main position immediately after 23... Qg3!! (White to move)
+// FEN: 5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 2 24
+const MARSHALL_MAIN = {
+  '0,5': 'r_black', '0,6': 'k_black',
+  '1,0': 'p_black', '1,1': 'p_black', '1,6': 'p_black', '1,7': 'p_black',
+  '2,4': 'p_black',
+  '3,2': 'r_white', '3,6': 'q_white',
+  '4,3': 'n_black',
+  '5,6': 'q_black', '5,7': 'r_black',
+  '6,0': 'p_white', '6,2': 'p_white', '6,5': 'p_white', '6,6': 'p_white', '6,7': 'p_white',
+  '7,5': 'r_white', '7,6': 'k_white'
+};
+
+// Position before Marshall's move (after 23. Rc5, Black to play 23... Qg3!!)
+const MARSHALL_PRE_MOVE = {
+  '0,5': 'r_black', '0,6': 'k_black',
+  '1,0': 'p_black', '1,1': 'p_black', '1,6': 'p_black', '1,7': 'p_black',
+  '2,4': 'p_black',
+  '3,2': 'r_white', '3,6': 'q_white',
+  '4,3': 'n_black',
+  '5,2': 'q_black', // Queen still on c3!
+  '5,7': 'r_black',
+  '6,0': 'p_white', '6,2': 'p_white', '6,5': 'p_white', '6,6': 'p_white', '6,7': 'p_white',
+  '7,5': 'r_white', '7,6': 'k_white'
 };
 
 const THEME_STYLES = {
@@ -60,8 +61,7 @@ const THEME_STYLES = {
     textPrimary: '#F0EAE1',
     textMuted: '#7E8597',
     textGold: '#E3B341',
-    evalWhite: '#E3B341',
-    evalBlack: '#1E222D',
+    evalPill: '#E3B341',
     evalText: '#0F1118',
     btnBg: '#1B1D25',
     btnBorder: '#30363D',
@@ -82,8 +82,7 @@ const THEME_STYLES = {
     textPrimary: '#1F2328',
     textMuted: '#57606A',
     textGold: '#8A6D2F',
-    evalWhite: '#8A6D2F',
-    evalBlack: '#D0D7DE',
+    evalPill: '#8A6D2F',
     evalText: '#FFFFFF',
     btnBg: '#F6F8FA',
     btnBorder: '#D0D7DE',
@@ -95,12 +94,12 @@ class InteractiveChessboard {
   constructor(containerEl) {
     this.container = containerEl;
     this.currentTheme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
-    this.boardState = { ...OPERA_INITIAL };
-    this.currentStep = 0; // 0: Start, 1: 16. Qb8+, 2: 16... Nxb8, 3: 17. Rd8#
+    this.boardState = { ...MARSHALL_MAIN };
+    this.currentMode = 'main'; // 'main', 'var1', 'var2', 'var3', 'replay'
     this.selectedSq = null;
     this.legalMoves = [];
-    this.statusMessage = 'White to move. Find Morphy\'s winning move!';
-    this.isPlaying = false;
+    this.statusMessage = 'Marshall has just played 23... Qg3!! (White to move). Select a variation below to see the refutation!';
+    this.activeVariation = null;
     this.viewMode = 'interactive';
     
     this.render();
@@ -111,163 +110,160 @@ class InteractiveChessboard {
     this.updateColors();
   }
 
-  reset() {
-    this.currentStep = 0;
-    this.boardState = { ...OPERA_INITIAL };
+  resetToMain() {
+    this.boardState = { ...MARSHALL_MAIN };
+    this.currentMode = 'main';
+    this.activeVariation = null;
     this.selectedSq = null;
     this.legalMoves = [];
-    this.statusMessage = 'White to move. Find Morphy\'s winning move!';
+    this.statusMessage = 'Marshall has played 23... Qg3!! — The Queen offer capturable 3 ways, all losing!';
     this.renderBoard();
     this.updatePanel();
+  }
+
+  playVariation(varNum) {
+    this.activeVariation = varNum;
+    this.selectedSq = null;
+    this.legalMoves = [];
+
+    if (varNum === 1) {
+      // Var 1: 24. hxg3 Ne2#
+      this.currentMode = 'var1';
+      this.boardState = { ...MARSHALL_MAIN };
+      delete this.boardState['6,7']; // h2 pawn takes g3
+      this.boardState['5,6'] = 'p_white';
+      
+      this.statusMessage = '24. hxg3 played. Black responds with 24... Ne2# (Checkmate!)';
+      this.renderBoard();
+      this.updatePanel();
+
+      setTimeout(() => {
+        delete this.boardState['4,3']; // d4 knight to e2
+        this.boardState['6,4'] = 'n_black';
+        this.statusMessage = '🏆 24. hxg3 Ne2# — Checkmate! The open h-file rook on h3 seals the king.';
+        this.renderBoard();
+        this.updatePanel();
+      }, 650);
+
+    } else if (varNum === 2) {
+      // Var 2: 24. fxg3 Ne2+ 25. Kh1 Rxf1#
+      this.currentMode = 'var2';
+      this.boardState = { ...MARSHALL_MAIN };
+      delete this.boardState['6,5']; // f2 pawn takes g3
+      this.boardState['5,6'] = 'p_white';
+
+      this.statusMessage = '24. fxg3 played. Black responds 24... Ne2+...';
+      this.renderBoard();
+      this.updatePanel();
+
+      setTimeout(() => {
+        delete this.boardState['4,3'];
+        this.boardState['6,4'] = 'n_black'; // Ne2+
+        delete this.boardState['7,6'];
+        this.boardState['7,7'] = 'k_white'; // 25. Kh1
+        this.statusMessage = '24... Ne2+ 25. Kh1... Black now plays 25... Rxf1#!';
+        this.renderBoard();
+        this.updatePanel();
+
+        setTimeout(() => {
+          delete this.boardState['0,5']; // f8 rook captures f1 rook
+          this.boardState['7,5'] = 'r_black';
+          this.statusMessage = '🏆 24. fxg3 Ne2+ 25. Kh1 Rxf1# — Checkmate! Back-rank checkmate on f1.';
+          this.renderBoard();
+          this.updatePanel();
+        }, 700);
+      }, 650);
+
+    } else if (varNum === 3) {
+      // Var 3: 24. Qxg3 Ne2+ 25. Kh1 Nxg3+
+      this.currentMode = 'var3';
+      this.boardState = { ...MARSHALL_MAIN };
+      delete this.boardState['3,6']; // g5 queen takes g3
+      this.boardState['5,6'] = 'q_white';
+
+      this.statusMessage = '24. Qxg3 played. Black forks King and Queen with 24... Ne2+!';
+      this.renderBoard();
+      this.updatePanel();
+
+      setTimeout(() => {
+        delete this.boardState['4,3'];
+        this.boardState['6,4'] = 'n_black'; // Ne2+
+        delete this.boardState['7,6'];
+        this.boardState['7,7'] = 'k_white'; // 25. Kh1
+        this.statusMessage = '25. Kh1 forced. Black now captures Queen: 25... Nxg3+!';
+        this.renderBoard();
+        this.updatePanel();
+
+        setTimeout(() => {
+          delete this.boardState['6,4'];
+          this.boardState['5,6'] = 'n_black'; // Knight takes Queen on g3
+          this.statusMessage = '🏆 24. Qxg3 Ne2+ 25. Kh1 Nxg3+ — Black wins White Queen with overwhelming material.';
+          this.renderBoard();
+          this.updatePanel();
+        }, 700);
+      }, 650);
+    }
+  }
+
+  playMarshallQueenOffer() {
+    this.boardState = { ...MARSHALL_PRE_MOVE };
+    this.currentMode = 'replay';
+    this.activeVariation = null;
+    this.statusMessage = 'Position after 23. Rc5. Marshall prepares 23... Qg3!!...';
+    this.renderBoard();
+    this.updatePanel();
+
+    setTimeout(() => {
+      delete this.boardState['5,2'];
+      this.boardState['5,6'] = 'q_black';
+      this.statusMessage = '⚡ 23... Qg3!! Marshall drops Queen directly into the triple capture line!';
+      this.renderBoard();
+      this.updatePanel();
+    }, 800);
   }
 
   selectSquare(r, c) {
     const key = `${r},${c}`;
     const piece = this.boardState[key];
 
-    // If destination is in legal moves of selected piece
+    // If destination is in legal moves
     if (this.selectedSq && this.legalMoves.some(m => m.r === r && m.c === c)) {
-      this.executeMove(this.selectedSq, { r, c });
-      return;
-    }
-
-    // Otherwise, try selecting piece if it's White's turn and user clicked a white piece
-    if (piece && piece.endsWith('_white')) {
-      this.selectedSq = { r, c, key, piece };
-      this.legalMoves = this.calculateLegalMoves(r, c, piece);
-      this.renderBoard();
-    } else {
-      this.selectedSq = null;
-      this.legalMoves = [];
-      this.renderBoard();
-    }
-  }
-
-  calculateLegalMoves(r, c, piece) {
-    const moves = [];
-    if (this.currentStep === 0) {
-      if (piece === 'q_white' && r === 5 && c === 1) { // b3
-        moves.push({ r: 0, c: 1, tactical: true, note: '16. Qb8+!! (Winning Queen Sacrifice)' });
-        moves.push({ r: 4, c: 1 }, { r: 3, c: 1 }, { r: 5, c: 0 }, { r: 5, c: 2 }, { r: 5, c: 3 }, { r: 2, c: 4 }, { r: 3, c: 3 }, { r: 4, c: 2 });
-      } else if (piece === 'b_white' && r === 3 && c === 1) { // b5
-        moves.push({ r: 4, c: 0 }, { r: 4, c: 2 }, { r: 5, c: 3 }, { r: 2, c: 0 }, { r: 2, c: 2 }, { r: 1, c: 3 });
-      } else if (piece === 'b_white' && r === 3 && c === 6) { // g5
-        moves.push({ r: 4, c: 7 }, { r: 4, c: 5 }, { r: 5, c: 4 }, { r: 2, c: 5 }, { r: 2, c: 7 });
-      } else if (piece === 'r_white' && r === 7 && c === 3) { // d1
-        moves.push({ r: 6, c: 3 }, { r: 5, c: 3 }, { r: 4, c: 3 }, { r: 3, c: 3 }, { r: 2, c: 3 });
-      }
-    } else if (this.currentStep === 2) {
-      if (piece === 'r_white' && r === 7 && c === 3) { // d1
-        moves.push({ r: 0, c: 3, tactical: true, mate: true, note: '17. Rd8# (Checkmate!)' });
-        moves.push({ r: 6, c: 3 }, { r: 5, c: 3 }, { r: 4, c: 3 }, { r: 3, c: 3 }, { r: 2, c: 3 }, { r: 1, c: 3 });
-      } else if (piece === 'b_white' && r === 3 && c === 6) { // g5
-        moves.push({ r: 2, c: 7 }, { r: 4, c: 7 }, { r: 4, c: 5 });
+      const move = this.legalMoves.find(m => m.r === r && m.c === c);
+      if (move.varNum) {
+        this.playVariation(move.varNum);
+        return;
       }
     }
-    return moves;
-  }
 
-  executeMove(from, to) {
-    // 16. Qb8+!!
-    if (this.currentStep === 0 && from.r === 5 && from.c === 1 && to.r === 0 && to.c === 1) {
-      this.currentStep = 1;
-      delete this.boardState[`${from.r},${from.c}`];
-      this.boardState[`${to.r},${to.c}`] = 'q_white';
-      this.selectedSq = null;
-      this.legalMoves = [];
-      this.statusMessage = '⚡ 16. Qb8+!! Brilliant Queen Sacrifice! Deflecting the knight.';
-      this.renderBoard();
-      this.updatePanel();
-
-      setTimeout(() => {
-        this.currentStep = 2;
-        delete this.boardState['1,3'];
-        this.boardState['0,1'] = 'n_black';
-        this.statusMessage = '♟ 16... Nxb8 (Forced). Black takes queen. White to play #M1!';
+    // When on main position, clicking the white attackers of g3 shows their capture line
+    if (this.currentMode === 'main') {
+      if (r === 6 && c === 7) { // h2 pawn
+        this.selectedSq = { r, c, piece };
+        this.legalMoves = [{ r: 5, c: 6, varNum: 1, note: '24. hxg3 (Leads to Ne2#)' }];
         this.renderBoard();
-        this.updatePanel();
-      }, 700);
-      return;
+        return;
+      } else if (r === 6 && c === 5) { // f2 pawn
+        this.selectedSq = { r, c, piece };
+        this.legalMoves = [{ r: 5, c: 6, varNum: 2, note: '24. fxg3 (Leads to Rxf1#)' }];
+        this.renderBoard();
+        return;
+      } else if (r === 3 && c === 6) { // g5 queen
+        this.selectedSq = { r, c, piece };
+        this.legalMoves = [{ r: 5, c: 6, varNum: 3, note: '24. Qxg3 (Loses Queen to Ne2+)' }];
+        this.renderBoard();
+        return;
+      } else if (r === 5 && c === 6) { // Black queen on g3
+        this.statusMessage = '👑 23... Qg3!! Frank Marshall\'s legendary Queen offer. Click h2, f2, or g5 to test White captures!';
+        this.selectedSq = { r, c, piece };
+        this.legalMoves = [];
+        this.renderBoard();
+        return;
+      }
     }
 
-    // 17. Rd8#
-    if (this.currentStep === 2 && from.r === 7 && from.c === 3 && to.r === 0 && to.c === 3) {
-      this.currentStep = 3;
-      delete this.boardState[`${from.r},${from.c}`];
-      delete this.boardState['0,3'];
-      this.boardState[`${to.r},${to.c}`] = 'r_white';
-      this.selectedSq = null;
-      this.legalMoves = [];
-      this.statusMessage = '♚ 17. Rd8# CHECKMATE! Back-rank mate with bishop pinning. Morphy wins!';
-      this.renderBoard();
-      this.updatePanel();
-      return;
-    }
-
-    // Suboptimal move attempt
-    this.statusMessage = '⚠️ That allows Black to stay in the game! Try Morphy\'s forced line.';
     this.selectedSq = null;
     this.legalMoves = [];
     this.renderBoard();
-    this.updatePanel();
-  }
-
-  step(direction) {
-    if (direction > 0) {
-      if (this.currentStep === 0) {
-        this.currentStep = 1;
-        delete this.boardState['5,1'];
-        this.boardState['0,1'] = 'q_white';
-        this.statusMessage = '⚡ 16. Qb8+!! Queen Sacrifice Deflection';
-      } else if (this.currentStep === 1) {
-        this.currentStep = 2;
-        delete this.boardState['1,3'];
-        this.boardState['0,1'] = 'n_black';
-        this.statusMessage = '♟ 16... Nxb8 Forced recapture';
-      } else if (this.currentStep === 2) {
-        this.currentStep = 3;
-        delete this.boardState['7,3'];
-        this.boardState['0,3'] = 'r_white';
-        this.statusMessage = '♚ 17. Rd8# CHECKMATE! White Wins';
-      }
-    } else {
-      if (this.currentStep === 3) {
-        this.currentStep = 2;
-        this.boardState['7,3'] = 'r_white';
-        this.boardState['0,3'] = 'r_black';
-        this.statusMessage = '16... Nxb8 played. White to play #M1.';
-      } else if (this.currentStep === 2) {
-        this.currentStep = 1;
-        this.boardState['1,3'] = 'n_black';
-        this.boardState['0,1'] = 'q_white';
-        this.statusMessage = '16. Qb8+!! played.';
-      } else if (this.currentStep === 1) {
-        this.currentStep = 0;
-        this.boardState['5,1'] = 'q_white';
-        delete this.boardState['0,1'];
-        this.statusMessage = 'White to move. Mate in 2.';
-      }
-    }
-    this.selectedSq = null;
-    this.legalMoves = [];
-    this.renderBoard();
-    this.updatePanel();
-  }
-
-  autoPlay() {
-    if (this.isPlaying) return;
-    this.isPlaying = true;
-    this.reset();
-    setTimeout(() => {
-      this.step(1);
-      setTimeout(() => {
-        this.step(1);
-        setTimeout(() => {
-          this.step(1);
-          this.isPlaying = false;
-        }, 900);
-      }, 900);
-    }, 600);
   }
 
   render() {
@@ -277,14 +273,15 @@ class InteractiveChessboard {
       <div class="chess-widget-casing" style="background: ${styles.cardBg}; border: 1.2px solid ${styles.cardBorder}; border-radius: 10px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
         <div class="chess-toolbar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid ${styles.cardBorder};">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <span style="background: ${styles.textGold}24; color: ${styles.textGold}; font-family: monospace; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 6px;">♟ PLAYABLE SIMULATION</span>
-            <span style="font-size: 13px; font-weight: 600; color: ${styles.textPrimary};">Opera Game (Paris, 1858)</span>
+            <span style="background: ${styles.textGold}24; color: ${styles.textGold}; font-family: monospace; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 6px;">♟ INTERACTIVE ENGINE</span>
+            <span style="font-size: 13px; font-weight: 600; color: ${styles.textPrimary};">Levitsky vs. Marshall (1912)</span>
           </div>
-          <div style="display: flex; gap: 8px;">
-            <button class="c-btn" id="chess-btn-reset" style="background: ${styles.btnBg}; border: 1px solid ${styles.btnBorder}; color: ${styles.btnText}; padding: 4px 10px; border-radius: 6px; font-size: 11px; cursor: pointer;">↺ Reset</button>
-            <button class="c-btn" id="chess-btn-prev" style="background: ${styles.btnBg}; border: 1px solid ${styles.btnBorder}; color: ${styles.btnText}; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer;">◀ Prev</button>
-            <button class="c-btn" id="chess-btn-next" style="background: ${styles.btnBg}; border: 1px solid ${styles.btnBorder}; color: ${styles.btnText}; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer;">Next ▶</button>
-            <button class="c-btn" id="chess-btn-play" style="background: ${styles.textGold}22; border: 1px solid ${styles.textGold}; color: ${styles.textGold}; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;">▶ Play Mate (#M2)</button>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="c-btn" id="chess-btn-reset" style="background: ${styles.btnBg}; border: 1px solid ${styles.btnBorder}; color: ${styles.btnText}; padding: 4px 10px; border-radius: 6px; font-size: 11px; cursor: pointer;">↺ Reset (23...Qg3!!)</button>
+            <button class="c-btn" id="chess-btn-replay" style="background: ${styles.btnBg}; border: 1px solid ${styles.btnBorder}; color: ${styles.btnText}; padding: 4px 10px; border-radius: 6px; font-size: 11px; cursor: pointer;">⚡ Replay 23...Qg3!!</button>
+            <button class="c-btn" id="chess-btn-var1" style="background: ${styles.textGold}22; border: 1px solid ${styles.textGold}; color: ${styles.textGold}; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;">▶ Var 1: 24.hxg3</button>
+            <button class="c-btn" id="chess-btn-var2" style="background: ${styles.textGold}22; border: 1px solid ${styles.textGold}; color: ${styles.textGold}; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;">▶ Var 2: 24.fxg3</button>
+            <button class="c-btn" id="chess-btn-var3" style="background: ${styles.textGold}22; border: 1px solid ${styles.textGold}; color: ${styles.textGold}; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;">▶ Var 3: 24.Qxg3</button>
             <button class="c-btn" id="chess-btn-toggle" style="background: ${styles.btnBg}; border: 1px solid ${styles.btnBorder}; color: ${styles.btnText}; padding: 4px 10px; border-radius: 6px; font-size: 11px; cursor: pointer;">🖼️ Static SVG Mode</button>
           </div>
         </div>
@@ -298,15 +295,16 @@ class InteractiveChessboard {
         </div>
 
         <div style="margin-top: 16px; padding-top: 10px; border-top: 1px solid ${styles.cardBorder}; font-size: 11px; color: ${styles.textMuted}; text-align: center;">
-          <span>ℹ️ <b>Live Preview Interactive Mode:</b> Click pieces to test moves and view legal destination dots. On github.com, GitHub's markdown sanitizer disables scripts, so the dual-theme SVG with collapsible analysis is displayed.</span>
+          <span>ℹ️ <b>Live Preview Interactive Mode:</b> Click variation buttons above or click White pieces on the board to watch the refutations. On github.com, GitHub's markdown sanitizer disables scripts, so the dual-theme SVG with collapsible analysis is displayed.</span>
         </div>
       </div>
     `;
 
-    this.container.querySelector('#chess-btn-reset').onclick = () => this.reset();
-    this.container.querySelector('#chess-btn-prev').onclick = () => this.step(-1);
-    this.container.querySelector('#chess-btn-next').onclick = () => this.step(1);
-    this.container.querySelector('#chess-btn-play').onclick = () => this.autoPlay();
+    this.container.querySelector('#chess-btn-reset').onclick = () => this.resetToMain();
+    this.container.querySelector('#chess-btn-replay').onclick = () => this.playMarshallQueenOffer();
+    this.container.querySelector('#chess-btn-var1').onclick = () => this.playVariation(1);
+    this.container.querySelector('#chess-btn-var2').onclick = () => this.playVariation(2);
+    this.container.querySelector('#chess-btn-var3').onclick = () => this.playVariation(3);
     this.container.querySelector('#chess-btn-toggle').onclick = () => this.toggleViewMode();
 
     this.renderBoard();
@@ -350,6 +348,9 @@ class InteractiveChessboard {
         const legalMove = this.legalMoves.find(m => m.r === r && m.c === c);
         const piece = this.boardState[key];
 
+        // Is this the focal queen square g3?
+        const isMarshallQueen = (r === 5 && c === 6 && piece === 'q_black');
+
         let coordMarkup = '';
         if (c === 0) coordMarkup += `<span class="rank-label" style="position: absolute; top: 2px; left: 3px; font-size: 9px; font-family: monospace; font-weight: 700; color: ${styles.coordText}; opacity: 0.8; pointer-events: none;">${ranks[r]}</span>`;
         if (r === 7) coordMarkup += `<span class="file-label" style="position: absolute; bottom: 2px; right: 3px; font-size: 9px; font-family: monospace; font-weight: 700; color: ${styles.coordText}; opacity: 0.8; pointer-events: none;">${files[c]}</span>`;
@@ -357,15 +358,14 @@ class InteractiveChessboard {
         let overlayStyle = '';
         if (isSelected) {
           overlayStyle = `box-shadow: inset 0 0 0 3px ${styles.textGold}; background-color: ${styles.sqSelected} !important;`;
+        } else if (isMarshallQueen && this.currentMode === 'main') {
+          // Glowing tactical border around Marshall's Queen
+          overlayStyle = `box-shadow: inset 0 0 0 2.5px ${styles.textGold};`;
         }
 
         let targetMarkup = '';
         if (legalMove) {
-          if (piece || legalMove.tactical) {
-            targetMarkup = `<div class="target-ring" style="position: absolute; inset: 4px; border: 2.5px dashed ${styles.sqLegalRing}; border-radius: 50%; pointer-events: none;"></div>`;
-          } else {
-            targetMarkup = `<div class="target-dot" style="position: absolute; width: 14px; height: 14px; background: ${styles.sqLegalDot}; border-radius: 50%; top: 15px; left: 15px; pointer-events: none;"></div>`;
-          }
+          targetMarkup = `<div class="target-ring" style="position: absolute; inset: 4px; border: 2.5px dashed ${styles.sqLegalRing}; border-radius: 50%; pointer-events: none;"></div>`;
         }
 
         let pieceSvg = '';
@@ -397,84 +397,77 @@ class InteractiveChessboard {
 
     const styles = THEME_STYLES[this.currentTheme];
 
-    let evalBadge = '#M2';
-    let evalStatus = 'WHITE TO MOVE · MATE IN 2';
-    let evalDetail = 'Stockfish 16 verified · Forced Checkmate';
-    let evalBarColor = styles.textGold;
+    let evalBadge = '0–1';
+    let evalStatus = 'BLACK PLAYED 23... Qg3!!';
+    let evalDetail = 'Marshall Queen Offer · White Resigns';
 
-    if (this.currentStep === 1) {
-      evalBadge = '#M1.5';
-      evalStatus = '16. Qb8+!! PLAYED · DEFLECTION SACRIFICE';
-      evalDetail = 'Black Knight forced to capture';
-    } else if (this.currentStep === 2) {
+    if (this.currentMode === 'var1') {
       evalBadge = '#M1';
-      evalStatus = 'WHITE TO MOVE · MATE IN 1';
-      evalDetail = 'Rook battery ready on open d-file';
-    } else if (this.currentStep === 3) {
-      evalBadge = '1-0';
-      evalStatus = 'CHECKMATE · WHITE WINS!';
-      evalDetail = 'Paul Morphy\'s immortal brilliancy completed';
-      evalBarColor = '#2EA043';
+      evalStatus = 'VAR 1: 24. hxg3 Ne2# DELIVERED';
+      evalDetail = 'Checkmate via unblocked h-file Rook';
+    } else if (this.currentMode === 'var2') {
+      evalBadge = '#M1';
+      evalStatus = 'VAR 2: 24. fxg3 Ne2+ 25. Kh1 Rxf1#';
+      evalDetail = 'Back-rank Checkmate on f1';
+    } else if (this.currentMode === 'var3') {
+      evalBadge = '-8.5';
+      evalStatus = 'VAR 3: 24. Qxg3 Ne2+ 25. Kh1 Nxg3+';
+      evalDetail = 'Royal fork wins Queen decisively';
     }
 
-    const row1Active = this.currentStep === 0;
-    const row2Active = this.currentStep === 1;
-    const row3Active = this.currentStep >= 2;
-    const row4Active = this.currentStep === 3;
+    const v1Active = this.currentMode === 'var1';
+    const v2Active = this.currentMode === 'var2';
+    const v3Active = this.currentMode === 'var3';
 
     panelEl.innerHTML = `
       <div class="panel-card" style="background: ${styles.panelBg}; border: 1px solid ${styles.panelBorder}; border-radius: 8px; padding: 18px; width: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span style="background: ${styles.textGold}24; color: ${styles.textGold}; font-family: monospace; font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 10px;">TACTICAL PUZZLE</span>
-          <span style="color: ${styles.textMuted}; font-family: monospace; font-size: 8.5px;">PARIS · 1858</span>
+          <span style="background: ${styles.textGold}24; color: ${styles.textGold}; font-family: monospace; font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 10px;">IMMORTAL BRILLIANCY</span>
+          <span style="color: ${styles.textMuted}; font-family: monospace; font-size: 8.5px;">BRESLAU · 1912</span>
         </div>
 
         <div>
-          <div style="font-family: Georgia, serif; font-size: 18px; font-weight: 700; color: ${styles.textPrimary};">The Opera Game Masterpiece</div>
-          <div style="font-size: 11px; color: ${styles.textMuted}; margin-top: 2px;">Paul Morphy vs. Duke of Brunswick &amp; Count Isouard</div>
+          <div style="font-family: Georgia, serif; font-size: 18px; font-weight: 700; color: ${styles.textPrimary};">Levitsky vs. Frank Marshall</div>
+          <div style="font-size: 11px; color: ${styles.textMuted}; margin-top: 2px;">French Defence · Marshall's Legendary 23... Qg3!!</div>
         </div>
 
         <!-- Evaluation Box -->
         <div style="background: ${styles.cardBg}; border: 1px solid ${styles.panelBorder}; border-radius: 6px; padding: 8px 12px; display: flex; align-items: center; gap: 12px;">
-          <div style="background: ${evalBarColor}; color: ${styles.evalText}; font-family: monospace; font-weight: 800; font-size: 11px; padding: 4px 8px; border-radius: 4px;">${evalBadge}</div>
+          <div style="background: ${styles.evalPill}; color: ${styles.evalText}; font-family: monospace; font-weight: 800; font-size: 11px; padding: 4px 8px; border-radius: 4px;">${evalBadge}</div>
           <div>
             <div style="font-family: monospace; font-size: 10px; font-weight: 700; color: ${styles.textPrimary};">${evalStatus}</div>
             <div style="font-family: monospace; font-size: 8.5px; color: ${styles.textMuted};">${evalDetail}</div>
           </div>
         </div>
 
-        <!-- Move Combination Rows -->
+        <!-- Variation Selection List -->
         <div style="display: flex; flex-direction: column; gap: 6px;">
-          <div style="font-family: monospace; font-size: 9.5px; font-weight: 700; color: ${styles.textGold}; letter-spacing: 0.5px;">IMMORTAL MOVE COMBINATION</div>
+          <div style="font-family: monospace; font-size: 9.5px; font-weight: 700; color: ${styles.textGold}; letter-spacing: 0.5px;">THREE QUEEN CAPTURES — ALL REFUTED</div>
           
-          <div style="background: ${row1Active ? styles.textGold + '20' : styles.cardBg}; border: 1px solid ${row1Active ? styles.textGold : styles.panelBorder}; padding: 6px 10px; border-radius: 4px; display: flex; gap: 8px; font-size: 10.5px; align-items: center;">
-            <span style="color: ${styles.textMuted}; font-family: monospace;">15...</span>
-            <span style="color: ${styles.textPrimary}; font-family: monospace; font-weight: 600;">b5?</span>
-            <span style="color: ${styles.textMuted}; font-size: 10px; margin-left: auto;">Black attacks bishop</span>
+          <div onclick="window.activeChessInstance.playVariation(1)" style="cursor: pointer; background: ${v1Active ? styles.textGold + '30' : styles.cardBg}; border: 1px solid ${v1Active ? styles.textGold : styles.panelBorder}; padding: 6px 10px; border-radius: 4px; display: flex; gap: 8px; font-size: 10px; align-items: center;">
+            <span style="color: ${styles.textGold}; font-family: monospace; font-weight: 700;">24. hxg3</span>
+            <span style="color: #2EA043; font-family: monospace; font-weight: 800;">Ne2#</span>
+            <span style="color: ${styles.textMuted}; font-size: 9.5px; margin-left: auto;">Open h-file checkmate</span>
           </div>
 
-          <div style="background: ${row2Active ? styles.textGold + '30' : styles.cardBg}; border: 1px solid ${row2Active ? styles.textGold : styles.panelBorder}; padding: 6px 10px; border-radius: 4px; display: flex; gap: 8px; font-size: 10.5px; align-items: center;">
-            <span style="color: ${styles.textGold}; font-family: monospace; font-weight: 700;">16.</span>
-            <span style="color: ${styles.textGold}; font-family: monospace; font-weight: 800;">Qb8+!!</span>
-            <span style="color: ${styles.textPrimary}; font-size: 10px; margin-left: auto; font-weight: 600;">Queen Sacrifice Deflection</span>
+          <div onclick="window.activeChessInstance.playVariation(2)" style="cursor: pointer; background: ${v2Active ? styles.textGold + '30' : styles.cardBg}; border: 1px solid ${v2Active ? styles.textGold : styles.panelBorder}; padding: 6px 10px; border-radius: 4px; display: flex; gap: 8px; font-size: 10px; align-items: center;">
+            <span style="color: ${styles.textGold}; font-family: monospace; font-weight: 700;">24. fxg3</span>
+            <span style="color: ${styles.textPrimary}; font-family: monospace;">Ne2+ 25.Kh1</span>
+            <span style="color: #2EA043; font-family: monospace; font-weight: 800;">Rxf1#</span>
+            <span style="color: ${styles.textMuted}; font-size: 9.5px; margin-left: auto;">f-file mate</span>
           </div>
 
-          <div style="background: ${row3Active ? styles.textGold + '20' : styles.cardBg}; border: 1px solid ${row3Active ? styles.textGold : styles.panelBorder}; padding: 6px 10px; border-radius: 4px; display: flex; gap: 8px; font-size: 10.5px; align-items: center;">
-            <span style="color: ${styles.textMuted}; font-family: monospace;">16...</span>
-            <span style="color: ${styles.textPrimary}; font-family: monospace;">Nxb8</span>
-            <span style="color: ${styles.textMuted}; font-size: 10px; margin-left: auto;">Forced recapture</span>
-          </div>
-
-          <div style="background: ${row4Active ? '#2EA04325' : styles.cardBg}; border: 1px solid ${row4Active ? '#2EA043' : styles.panelBorder}; padding: 6px 10px; border-radius: 4px; display: flex; gap: 8px; font-size: 10.5px; align-items: center;">
-            <span style="color: ${styles.textGold}; font-family: monospace; font-weight: 700;">17.</span>
-            <span style="color: #2EA043; font-family: monospace; font-weight: 800;">Rd8#</span>
-            <span style="color: #2EA043; font-size: 10px; margin-left: auto; font-weight: 700;">Checkmate! Rook &amp; Bishop</span>
+          <div onclick="window.activeChessInstance.playVariation(3)" style="cursor: pointer; background: ${v3Active ? styles.textGold + '30' : styles.cardBg}; border: 1px solid ${v3Active ? styles.textGold : styles.panelBorder}; padding: 6px 10px; border-radius: 4px; display: flex; gap: 8px; font-size: 10px; align-items: center;">
+            <span style="color: ${styles.textGold}; font-family: monospace; font-weight: 700;">24. Qxg3</span>
+            <span style="color: ${styles.textPrimary}; font-family: monospace;">Ne2+ 25.Kh1</span>
+            <span style="color: ${styles.textPrimary}; font-family: monospace; font-weight: 700;">Nxg3+</span>
+            <span style="color: ${styles.textMuted}; font-size: 9.5px; margin-left: auto;">Wins Queen</span>
           </div>
         </div>
 
         <div style="border-top: 1px solid ${styles.panelBorder}; padding-top: 8px;">
-          <div style="font-size: 10px; color: ${styles.textMuted}; font-style: italic; line-height: 1.4;">
-            "A sacrifice is not a loss if it dictates the final outcome. In software, simplify fearlessly to reveal the true solution."
+          <div style="font-size: 9.5px; color: ${styles.textMuted}; font-style: italic; line-height: 1.4;">
+            "Traditionally celebrated as 'The Gold Coins Game' (popular lore holds that spectators showered the board with gold coins, though accounts differ). Pure deflection."
           </div>
         </div>
       </div>

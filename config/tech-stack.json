@@ -1,38 +1,42 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "developer": "HARSH4885-svg",
-  "audit_version": "2.1",
+  "audit_version": "2.2",
   "last_audited": "2026-11-15",
-  "focus_area": "Frontend & UI Engineering (Primary) with Full-Stack System Awareness",
+  "focus_area": "Frontend & UI Engineering (Primary Focus) with Core Systems Programming & Cloud Services",
   "category_a_explicitly_provided_skills": {
     "frontend_and_ui": [
-      {"name": "React", "slug": "react"},
-      {"name": "Next.js", "slug": "nextjs"},
-      {"name": "TypeScript", "slug": "ts"},
-      {"name": "JavaScript", "slug": "js"},
-      {"name": "Tailwind CSS", "slug": "tailwind"},
-      {"name": "Vite", "slug": "vite"},
       {"name": "HTML5", "slug": "html"},
       {"name": "CSS3", "slug": "css"},
-      {"name": "Figma", "slug": "figma"},
-      {"name": "Canva", "slug": "canva"}
+      {"name": "React", "slug": "react"},
+      {"name": "Next.js", "slug": "nextjs"},
+      {"name": "Tailwind CSS", "slug": "tailwind"},
+      {"name": "Vite", "slug": "vite"}
     ],
-    "core_languages_and_tools": [
+    "languages": [
       {"name": "C", "slug": "c"},
       {"name": "C++", "slug": "cpp"},
       {"name": "Java", "slug": "java"},
       {"name": "Python", "slug": "python"},
-      {"name": "Git", "slug": "git"},
-      {"name": "GitHub", "slug": "github"},
-      {"name": "VS Code", "slug": "vscode"}
+      {"name": "JavaScript", "slug": "js"},
+      {"name": "TypeScript", "slug": "ts"}
     ],
-    "backend_services_and_databases": [
+    "backend_and_cloud": [
       {"name": "Node.js", "slug": "nodejs"},
       {"name": "Express", "slug": "express"},
       {"name": "Firebase", "slug": "firebase"},
       {"name": "Supabase", "slug": "supabase"},
-      {"name": "Docker", "slug": "docker"},
-      {"name": "SQL", "slug": "sql", "description": "Relational database querying and modeling"}
+      {"name": "Docker", "slug": "docker"}
+    ],
+    "database": [
+      {"name": "SQL", "slug": "sql", "description": "Relational database querying and schema design"}
+    ],
+    "developer_tools_and_design": [
+      {"name": "Git", "slug": "git"},
+      {"name": "GitHub", "slug": "github"},
+      {"name": "VS Code", "slug": "vscode"},
+      {"name": "Figma", "slug": "figma"},
+      {"name": "Canva", "slug": "canva"}
     ],
     "core_problem_solving": [
       "Data Structures & Algorithms",
@@ -98,19 +102,14 @@
         "reason_for_exclusion": "Course project backend in Caliper; excluded to maintain primary focus on Frontend & Modern Web."
       },
       {
+        "name": "PostgreSQL Specific Engine",
+        "role": "Managed DB hosting exposure",
+        "reason_for_exclusion": "Represented generically via standard SQL to avoid implying vendor-specific DBA expertise."
+      },
+      {
         "name": "MongoDB",
-        "role": "Excluded",
-        "reason_for_exclusion": "No verified primary authorship; excluded per profile accuracy policy."
-      },
-      {
-        "name": "Bun",
-        "role": "Runtime & lockfile format",
-        "evidence": "Used as package manager in scratch testing repository 'fun' (bun.lock)."
-      },
-      {
-        "name": "Vercel",
-        "role": "Hosting & continuous deployment",
-        "evidence": "Configured automated frontend hosting via vercel.json in open-code-homepage and v0-portfolio."
+        "role": "No verified repository evidence",
+        "reason_for_exclusion": "Not actively utilized in active projects; strictly omitted per developer guidelines."
       }
     ]
   }
