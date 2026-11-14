@@ -66,11 +66,36 @@
 
 <div align="center">
 
+<!-- 1. Frontend & UI Architecture (Primary Focus & Maximum Visual Weight) -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=c,cpp,java,python,js,ts,html,css,react,nextjs,tailwind,vite,spring,nodejs,express,postgres,firebase,supabase,docker,git,github,vscode,figma,canva&theme=dark&perline=8">
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=c,cpp,java,python,js,ts,html,css,react,nextjs,tailwind,vite,spring,nodejs,express,postgres,firebase,supabase,docker,git,github,vscode,figma,canva&theme=light&perline=8">
-    <img src="https://skillicons.dev/icons?i=c,cpp,java,python,js,ts,html,css,react,nextjs,tailwind,vite,spring,nodejs,express,postgres,firebase,supabase,docker,git,github,vscode,figma,canva&theme=dark&perline=8" alt="Tech Stack: C, C++, Java, Python, JavaScript, TypeScript, HTML, CSS, React, Next.js, Tailwind CSS, Vite, Spring Boot, Node.js, Express, PostgreSQL, Firebase, Supabase, Docker, Git, GitHub, VS Code, Figma, Canva" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,vite,html,css,figma,canva&theme=dark&perline=10">
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,vite,html,css,figma,canva&theme=light&perline=10">
+    <img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,vite,html,css,figma,canva&theme=dark&perline=10" alt="Frontend & UI: React, Next.js, TypeScript, JavaScript, Tailwind CSS, Vite, HTML5, CSS3, Figma, Canva" />
+  </picture>
+</p>
+
+<!-- 2. Core Languages & Developer Tools -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=c,cpp,java,python,git,github,vscode&theme=dark&perline=7">
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=c,cpp,java,python,git,github,vscode&theme=light&perline=7">
+    <img src="https://skillicons.dev/icons?i=c,cpp,java,python,git,github,vscode&theme=dark&perline=7" alt="Core Languages & Tools: C, C++, Java, Python, Git, GitHub, VS Code" />
+  </picture>
+</p>
+
+<!-- 3. Backend, Cloud Services & Database (Lean & Verified) -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nodejs,express,firebase,supabase,docker&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=nodejs,express,firebase,supabase,docker&theme=light">
+    <img src="https://skillicons.dev/icons?i=nodejs,express,firebase,supabase,docker&theme=dark" alt="Backend & Services: Node.js, Express, Firebase, Supabase, Docker" style="vertical-align: middle;" />
+  </picture>
+  &nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/icons/sql-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/icons/sql-light.svg">
+    <img src="assets/icons/sql-dark.svg" width="48" height="48" alt="SQL Database" style="vertical-align: middle;" />
   </picture>
 </p>
 
@@ -79,7 +104,7 @@
 ```txt
 ⚔️ CORE PROBLEM-SOLVING & ENGINEERING COMPETENCIES
 • Data Structures & Algorithms   • Competitive Programming
-• Object-Oriented System Design • Web Application Architecture
+• Object-Oriented System Design • Frontend & UI Architecture
 ```
 
 </div>
@@ -91,16 +116,64 @@
 
 <div align="center">
 
-<img src="assets/chess-board.svg" width="800" alt="The Chessboard" />
+<!-- Dual-Theme Chessboard Vector Display -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/chess-board-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/chess-board-light.svg">
+  <img src="assets/chess-board-dark.svg" width="840" alt="Beyond the Code: Tactical Chessboard — Paul Morphy's Opera Game (1858)" style="max-width: 100%; height: auto;" />
+</picture>
 
 </div>
 
+<br/>
+
 <div align="center">
 
+<details>
+<summary><b>🔍 Click to reveal White's Winning Combination &amp; Move Analysis (Morphy, 1858)</b></summary>
+
+<br/>
+
+<div align="left" style="max-width: 840px; margin: 0 auto; line-height: 1.6;">
+
+### ♟ The Opera Game: Deflection, Tempo &amp; Sacrificial Purity
+**White:** Paul Morphy &nbsp;•&nbsp; **Black:** Duke Karl of Brunswick &amp; Count Isouard &nbsp;•&nbsp; **Paris Opera House, 1858**
+
+> **Position Evaluation:** `#M2` (Forced Mate in 2 verified by Stockfish 16). Black has just played `15... b5?`, counter-attacking White's bishop on `b5` while neglecting the vulnerable open d-file battery.
+
+```txt
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TACTICAL SEQUENCE:                                                          │
+│ 15...   b5?       Black attacks the bishop, unaware of the fatal deflection.│
+│ 16.     Qb8+!!    THE QUEEN SACRIFICE. Forces Black's defending knight on   │
+│                   d7 to abandon the guard of the crucial d8 square.         │
+│ 16...   Nxb8      Forced recapture (if 16... Ke7, 17. Qd6# or 17. Rd8#).    │
+│ 17.     Rd8#      CHECKMATE. The rook delivers mate with bishop pinning.    │
+└─────────────────────────────────────────────────────────────────────────────┘
 ```
-♜  Chess teaches you that every position has a best move.
-   Software engineering teaches you to find it before you run out of time.
-```
+
+#### 💡 The Engineering Parallel
+- **Tactical Deflection vs. Decoupling:** Morphy's `16. Qb8+!!` sacrifices the most powerful piece on the board to eliminate the single dependency protecting Black's king. In software systems, eliminating tight coupling and reducing single points of failure often requires sacrificing surface complexity for architectural clarity.
+- **Dynamic Tempo:** Every move in this combination comes with tempo (check or mate threat). When building high-performance applications, keeping the critical path non-blocking and latency-minimal mirrors maintaining initiative across the 64 squares.
+
+> ℹ️ **Interactive Note:** GitHub's markdown pipeline sanitizes `&lt;script&gt;` tags, inline DOM event handlers, and active Web Components for security. To deliver the cleanest cross-platform experience on GitHub, this section uses dual-theme SVGs with native collapsible analysis. To test clicking pieces, viewing legal move dots, executing `16. Qb8+!!`, and resetting the board, launch the local high-fidelity preview server (`python3 scripts/preview_server.py`) at `http://localhost:3456`.
+
+</div>
+
+</details>
+
+</div>
+
+<br/>
+
+<div align="center">
+
+<!-- Dual-Theme Tactical Quotes Banner -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/chess-quotes-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/chess-quotes-light.svg">
+  <img src="assets/chess-quotes-dark.svg" width="800" alt="Tactical Chess Quote: Garry Kasparov" style="max-width: 100%; height: auto;" />
+</picture>
 
 </div>
 

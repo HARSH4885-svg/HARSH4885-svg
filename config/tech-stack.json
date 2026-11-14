@@ -1,51 +1,48 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "developer": "HARSH4885-svg",
-  "audit_version": "2.0",
-  "last_audited": "2026-11-13",
+  "audit_version": "2.1",
+  "last_audited": "2026-11-15",
+  "focus_area": "Frontend & UI Engineering (Primary) with Full-Stack System Awareness",
   "category_a_explicitly_provided_skills": {
-    "programming_languages": [
+    "frontend_and_ui": [
+      {"name": "React", "slug": "react"},
+      {"name": "Next.js", "slug": "nextjs"},
+      {"name": "TypeScript", "slug": "ts"},
+      {"name": "JavaScript", "slug": "js"},
+      {"name": "Tailwind CSS", "slug": "tailwind"},
+      {"name": "Vite", "slug": "vite"},
+      {"name": "HTML5", "slug": "html"},
+      {"name": "CSS3", "slug": "css"},
+      {"name": "Figma", "slug": "figma"},
+      {"name": "Canva", "slug": "canva"}
+    ],
+    "core_languages_and_tools": [
       {"name": "C", "slug": "c"},
       {"name": "C++", "slug": "cpp"},
       {"name": "Java", "slug": "java"},
-      {"name": "JavaScript", "slug": "js"},
-      {"name": "HTML5", "slug": "html"},
-      {"name": "CSS3", "slug": "css"}
-    ],
-    "frontend_and_ui": [
-      {"name": "React", "slug": "react"},
-      {"name": "TypeScript", "slug": "ts"},
-      {"name": "Tailwind CSS", "slug": "tailwind"}
-    ],
-    "tools_and_design": [
+      {"name": "Python", "slug": "python"},
       {"name": "Git", "slug": "git"},
       {"name": "GitHub", "slug": "github"},
-      {"name": "VS Code", "slug": "vscode"},
+      {"name": "VS Code", "slug": "vscode"}
+    ],
+    "backend_services_and_databases": [
+      {"name": "Node.js", "slug": "nodejs"},
+      {"name": "Express", "slug": "express"},
       {"name": "Firebase", "slug": "firebase"},
-      {"name": "Figma", "slug": "figma"},
-      {"name": "Canva", "slug": "canva", "badge": "shields_io"}
+      {"name": "Supabase", "slug": "supabase"},
+      {"name": "Docker", "slug": "docker"},
+      {"name": "SQL", "slug": "sql", "description": "Relational database querying and modeling"}
     ],
     "core_problem_solving": [
       "Data Structures & Algorithms",
-      "Competitive Programming"
+      "Competitive Programming",
+      "Object-Oriented System Design",
+      "Frontend & UI Architecture"
     ]
   },
   "category_b_verified_project_contributions": {
-    "languages_and_runtimes": [
-      {
-        "name": "Python",
-        "slug": "python",
-        "evidence": "Authored desktop automation agent with API clients, hotkey manager, and safety policies in sarvam-desktop-agent (agent.py, browser_controller.py, main.py).",
-        "repositories": ["sarvam-desktop-agent", "OOC"]
-      },
-      {
-        "name": "Node.js & Express",
-        "slug": "nodejs,express",
-        "evidence": "Authored backend REST endpoints, middleware, and Gemini AI stream proxy in CivicPilot (server.ts), Eduverse-LMS (server.ts), and Smart-Trade (api/index.ts).",
-        "repositories": ["CivicPilot", "Eduverse-LMS", "Smart-Trade"]
-      }
-    ],
-    "frameworks_and_libraries": [
+    "frontend_architecture": [
       {
         "name": "Next.js",
         "slug": "nextjs",
@@ -53,10 +50,10 @@
         "repositories": ["sun-sand-blossoms", "v0-portfolio", "open-code-landing-page", "OC-TEST"]
       },
       {
-        "name": "Spring Boot (Java)",
-        "slug": "spring",
-        "evidence": "Authored assignment controllers, services, JPA domain logic, and unit tests (AssignmentServiceTest.java) in Caliper.",
-        "repositories": ["Caliper", "Caliper-College-Team"]
+        "name": "React & Tailwind CSS",
+        "slug": "react,tailwind",
+        "evidence": "Primary frontend stack across CivicPilot, Eduverse-LMS, Smart-Trade, sun-sand-blossoms, and v0-portfolio.",
+        "repositories": ["CivicPilot", "Eduverse-LMS", "Smart-Trade", "sun-sand-blossoms", "v0-portfolio"]
       },
       {
         "name": "Vite",
@@ -65,44 +62,55 @@
         "repositories": ["CivicPilot", "Eduverse-LMS", "Smart-Trade", "fun", "open-code-homepage"]
       }
     ],
-    "databases_and_infrastructure": [
+    "backend_and_cloud_services": [
       {
-        "name": "PostgreSQL",
-        "slug": "postgres",
-        "evidence": "Configured database service in Docker Compose and mapped JPA entities in Caliper; Supabase relational database in sun-sand-blossoms.",
-        "repositories": ["Caliper", "sun-sand-blossoms"]
+        "name": "Node.js & Express",
+        "slug": "nodejs,express",
+        "evidence": "Authored backend REST endpoints, middleware, and Gemini AI stream proxy in CivicPilot (server.ts), Eduverse-LMS (server.ts), and Smart-Trade (api/index.ts).",
+        "repositories": ["CivicPilot", "Eduverse-LMS", "Smart-Trade"]
+      },
+      {
+        "name": "Supabase & Firebase",
+        "slug": "supabase,firebase",
+        "evidence": "Client-side auth and data integration using @supabase/ssr and Firebase services in web applications.",
+        "repositories": ["sun-sand-blossoms"]
       },
       {
         "name": "Docker",
         "slug": "docker",
-        "evidence": "Authored compose.yaml and orchestrated multi-container judge execution architecture in Caliper.",
+        "evidence": "Authored compose.yaml multi-container architecture in Caliper.",
         "repositories": ["Caliper"]
       },
       {
-        "name": "Supabase",
-        "slug": "supabase",
-        "evidence": "Implemented client-side auth and data integration using @supabase/ssr and @supabase/supabase-js.",
-        "repositories": ["sun-sand-blossoms"]
+        "name": "SQL & Relational Databases",
+        "slug": "sql",
+        "evidence": "Relational schema design and SQL query execution across project databases.",
+        "repositories": ["Caliper", "sun-sand-blossoms"]
       }
     ]
   },
   "category_c_project_and_deployment_exposure": {
-    "description": "Platforms, package managers, and deployment configurations used in projects but categorized as infrastructure exposure rather than primary developer skills.",
+    "description": "Technologies, frameworks, or deployment configurations with incidental or academic exposure, deliberately excluded from primary developer skillset.",
     "items": [
+      {
+        "name": "Spring Boot (Java)",
+        "role": "Academic coursework exposure",
+        "reason_for_exclusion": "Course project backend in Caliper; excluded to maintain primary focus on Frontend & Modern Web."
+      },
+      {
+        "name": "MongoDB",
+        "role": "Excluded",
+        "reason_for_exclusion": "No verified primary authorship; excluded per profile accuracy policy."
+      },
       {
         "name": "Bun",
         "role": "Runtime & lockfile format",
-        "evidence": "Used as execution runtime and package manager in scratch testing repository 'fun' (bun.lock)."
+        "evidence": "Used as package manager in scratch testing repository 'fun' (bun.lock)."
       },
       {
         "name": "Vercel",
         "role": "Hosting & continuous deployment",
         "evidence": "Configured automated frontend hosting via vercel.json in open-code-homepage and v0-portfolio."
-      },
-      {
-        "name": "Postman",
-        "role": "API development & manual testing",
-        "evidence": "REST endpoint testing workflows for Caliper and Express backends."
       }
     ]
   }

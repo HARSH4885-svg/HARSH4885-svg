@@ -51,6 +51,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <title>HARSH4885-svg • Profile Live Preview (v2 Redesign)</title>
   <link rel="stylesheet" href="/github-markdown.min.css">
   <script src="/marked.min.js"></script>
+  <script src="/interactive_chess.js"></script>
   <style>
     :root {
       --bg-page: #010409;
@@ -201,6 +202,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           }
         }
       });
+
+      if (window.activeChessInstance) {
+        window.activeChessInstance.setTheme(mode);
+      }
     }
 
     let lastMarkdown = '';
@@ -259,6 +264,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           // Apply current theme to pictures
           const currentMode = document.body.classList.contains('light-theme') ? 'light' : 'dark';
           setTheme(currentMode);
+
+          // Mount interactive chess simulator if present
+          if (typeof injectChessboardWidget === 'function') {
+            injectChessboardWidget();
+          }
         }
       } catch (err) {
         console.error('Failed to load README:', err);
@@ -390,7 +400,7 @@ class PreviewHandler(http.server.BaseHTTPRequestHandler):
                         clients.remove(q)
             return
 
-        elif path in ["/marked.min.js", "/github-markdown.min.css"]:
+        elif path in ["/marked.min.js", "/github-markdown.min.css", "/interactive_chess.js"]:
             fname = os.path.basename(path)
             fpath = os.path.join(PREVIEW_DIR, fname)
             if os.path.exists(fpath):

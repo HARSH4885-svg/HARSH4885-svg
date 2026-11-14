@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" role="img" aria-label="SQL Database">
+  <rect width="256" height="256" rx="55" fill="#181825"/>
+  <!-- Database Discs Stack -->
+  <g fill="none" stroke="#58A6FF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top Disc -->
+    <ellipse cx="128" cy="72" rx="72" ry="24" fill="#1E2233" stroke="#58A6FF"/>
+    <!-- Middle Tier -->
+    <path d="M 56,72 V 124 C 56,137 88,148 128,148 C 168,148 200,137 200,124 V 72" />
+    <!-- Bottom Tier -->
+    <path d="M 56,124 V 176 C 56,189 88,200 128,200 C 168,200 200,189 200,176 V 124" />
+  </g>
+  <!-- Subtle accent fill on top surface -->
+  <ellipse cx="128" cy="72" rx="58" ry="16" fill="#58A6FF" opacity="0.25"/>
+  <!-- Bold SQL Text in center -->
+  <text x="128" y="146" fill="#F0EAE1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="34" font-weight="900" letter-spacing="3" text-anchor="middle">SQL</text>
+</svg>
