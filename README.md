@@ -31,7 +31,6 @@
 
 - **Engineering & UI** — B.Tech Information Technology student at **IIIT Allahabad**, building responsive interfaces, full-stack TypeScript web apps, and practical AI tooling.
 - **Problem Solving** — Focused on **Data Structures, Algorithms, and Competitive Programming** (`C++` / `Java`), with an emphasis on systems that remain predictable under load.
-- **Design & Strategy** — Visual and UI contributor across IIITA campus collectives (**GeekHaven**, **Aparoksha**, **Effervescence**, **TEDx IIITA**, **AMS**), shaped by **chess**: patient calculation and thinking a few moves ahead.
 
 <div align="center">
   <img src="assets/divider-blinds.svg" width="100%" alt="" />
