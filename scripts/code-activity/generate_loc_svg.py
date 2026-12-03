@@ -5,8 +5,8 @@ Generate code-activity.svg from code-activity.json.
 Reads  : generated/code-activity.json
 Writes : generated/code-activity.svg
 
-SVG dimensions: 800 × 420 px
-Theme: chess terminal (dark background, gold/cyan/green/red accents)
+SVG dimensions: 880 × 420 px
+Theme: retro workstation CRT (dark teal background, cyan/green/blue/crimson accents)
 """
 
 import json
@@ -26,22 +26,23 @@ OUTPUT_PATH = BASE_DIR / "generated" / "code-activity.svg"
 # Theme constants
 # ---------------------------------------------------------------------------
 
-BG = "#0a0a0a"
-GOLD = "#c9a84c"
-GOLD_DIM = "#8a6a28"
-CYAN = "#67e8f9"
-GREEN = "#4ade80"
-RED = "#f87171"
-GRAY_LIGHT = "#aaaaaa"
-GRAY_MID = "#666666"
-GRAY_DARK = "#555555"
-GRAY_BORDER = "#c9a84c"          # gold border at 40% opacity
-FONT = "monospace"
+BG = "#101C1D"
+GOLD = "#73D6D0"
+GOLD_DIM = "#244444"
+CYAN = "#D0DAD2"
+GREEN = "#568B7C"
+RED = "#C74732"
+GRAY_LIGHT = "#D0DAD2"
+GRAY_MID = "#829B93"
+GRAY_DARK = "#829B93"
+GRAY_BORDER = "#244444"          # teal CRT bezel border
+BLUE = "#287BEA"
+FONT = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
 
 MONTH_NAMES = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",
                "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 
-SVG_W = 800
+SVG_W = 880
 SVG_H = 420
 
 # ---------------------------------------------------------------------------
@@ -127,22 +128,22 @@ def build_svg(data: dict) -> str:
         bar_data.append((m, add, dlt))
 
     max_val = max((max(a, d) for _, a, d in bar_data), default=1) or 1
-    BAR_AREA_W = 220  # px available for bars
+    BAR_AREA_W = 340  # px available for bars
 
     # -----------------------------------------------------------------------
     # Layout
     # -----------------------------------------------------------------------
     PAD_L = 36        # left padding (after accent bar)
-    ACCENT_W = 4      # left gold accent bar width
+    ACCENT_W = 4      # left accent bar width
     PAD_T = 28        # top padding
     TITLE_H = 42      # title row height
     METRICS_H = 100   # summary metrics block height
     DIVIDER_H = 10
     BAR_SECTION_T = PAD_T + TITLE_H + METRICS_H + DIVIDER_H
     BAR_ROW_H = 24    # height per month row
-    BAR_SECTION_H = len(bar_data) * BAR_ROW_H + 10
-    FOOTER_H = 48
-    TOTAL_H = max(SVG_H, BAR_SECTION_T + BAR_SECTION_H + FOOTER_H + 10)
+    BAR_SECTION_H = len(bar_data) * BAR_ROW_H + 14
+    FOOTER_H = 72
+    TOTAL_H = max(SVG_H, BAR_SECTION_T + BAR_SECTION_H + FOOTER_H + 14)
 
     # Column positions for bar chart
     LABEL_X = PAD_L + 12     # month label
@@ -220,25 +221,22 @@ def build_svg(data: dict) -> str:
 </defs>""")
 
     # -------------------------------------------------------------------
-    # Background
+    # Background & inner CRT bezel + scanlines
     # -------------------------------------------------------------------
-    elements.append(rect(0, 0, SVG_W, TOTAL_H, fill=BG, rx="6"))
+    elements.append("""<defs>
+  <pattern id="loc-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+    <rect width="4" height="2" fill="#000000" opacity="0.14"/>
+  </pattern>
+</defs>""")
+    elements.append(rect(0, 0, SVG_W, TOTAL_H, fill=BG, rx="4"))
+    elements.append(rect(6, 6, SVG_W - 12, TOTAL_H - 12, fill="#192A2B", stroke=GRAY_BORDER, stroke_width="1", rx="2"))
+    elements.append(rect(0, 0, SVG_W, TOTAL_H, fill="url(#loc-scan)", rx="4"))
 
     # -------------------------------------------------------------------
-    # Border
-    # -------------------------------------------------------------------
-    elements.append(rect(1, 1, SVG_W - 2, TOTAL_H - 2,
-                         fill="none",
-                         stroke=GOLD_DIM,
-                         stroke_width="1",
-                         stroke_opacity="0.4",
-                         rx="5"))
-
-    # -------------------------------------------------------------------
-    # Left gold accent bar
+    # Left electric-blue phosphor accent bar
     # -------------------------------------------------------------------
     elements.append(rect(0, 0, ACCENT_W, TOTAL_H,
-                         fill=GOLD, opacity="0.85", rx="3"))
+                         fill=BLUE, opacity="0.9", rx="2"))
 
     # -------------------------------------------------------------------
     # Title row
@@ -246,13 +244,13 @@ def build_svg(data: dict) -> str:
     title_y = PAD_T + 16
     elements.append(
         text(PAD_L + 12, title_y,
-             f"ANNUAL GIT CHANGE SCOREBOARD · {year}",
+             f"CRT-03 // ANNUAL GIT CHANGE SCOREBOARD · {year}",
              cls="loc-title")
     )
-    # Thin gold underline
+    # Thin electric-blue / teal underline
     elements.append(
-        line(PAD_L + 12, title_y + 6, SVG_W - 20, title_y + 6,
-             stroke=GOLD_DIM, stroke_width="0.5", opacity="0.5")
+        line(PAD_L + 12, title_y + 8, SVG_W - 20, title_y + 8,
+             stroke=BLUE, stroke_width="1.2", opacity="0.7")
     )
 
     # -------------------------------------------------------------------
@@ -297,8 +295,11 @@ def build_svg(data: dict) -> str:
     # -------------------------------------------------------------------
     header_y = BAR_SECTION_T + 2
     elements.append(text(LABEL_X, header_y, "MONTHLY BREAKDOWN", cls="loc-label"))
-    elements.append(text(BAR_START + BAR_AREA_W - 60, header_y,
-                         "▰ ADDED  ▰ DELETED", cls="loc-meta"))
+    legend_x = BAR_START + BAR_AREA_W - 126
+    elements.append(rect(legend_x, header_y - 8, 8, 8, fill=GREEN, opacity="0.85", rx="1"))
+    elements.append(text(legend_x + 13, header_y, "ADDED", cls="loc-meta"))
+    elements.append(rect(legend_x + 62, header_y - 8, 8, 8, fill=RED, opacity="0.85", rx="1"))
+    elements.append(text(legend_x + 75, header_y, "DELETED", cls="loc-meta"))
 
     # -------------------------------------------------------------------
     # Monthly bars

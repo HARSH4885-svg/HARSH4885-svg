@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="44" viewBox="0 0 410 44" role="img" aria-label="CivicPilot">
+  <defs>
+    
+  <pattern id="scan-proj" width="4" height="4" patternUnits="userSpaceOnUse">
+    <rect width="4" height="2" fill="#000000" opacity="0.12"/>
+  </pattern>
+  <linearGradient id="crt-bezel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#3A6B66" stop-opacity="0.55"/>
+    <stop offset="50%" stop-color="#244444" stop-opacity="0.8"/>
+    <stop offset="100%" stop-color="#287BEA" stop-opacity="0.35"/>
+  </linearGradient>
+  </defs>
+  <rect width="410" height="44" rx="3" fill="#101C1D"/>
+  <rect x="0.5" y="0.5" width="409" height="43" rx="3" fill="#192A2B" stroke="#244444" stroke-width="1"/>
+  <rect width="410" height="44" rx="3" fill="url(#scan-proj)"/>
+  <rect x="0" y="0" width="4" height="44" fill="#287BEA"/>
+  <rect x="14" y="10" width="8" height="8" fill="#287BEA" shape-rendering="crispEdges"/>
+  <text x="28" y="17" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" letter-spacing="0.8" fill="#829B93">CIVIC // GEMINI</text>
+  <text x="14" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#C7ECD7">CivicPilot</text>
+  <rect x="324" y="11" width="74" height="22" rx="2" fill="#0B1415" stroke="#287BEA" stroke-opacity="0.65" stroke-width="1"/>
+  <text x="361" y="26" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="700" fill="#287BEA">AI ENGINE</text>
+</svg>

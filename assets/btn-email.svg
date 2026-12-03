@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="30" viewBox="0 0 112 30" role="img" aria-label="EMAIL">
+  <rect width="112" height="30" rx="3" fill="#0B1415"/>
+  <rect x="0.5" y="0.5" width="111" height="29" rx="3" fill="#192A2B" stroke="#244444" stroke-width="1"/>
+  <!-- Top mechanical keycap highlight -->
+  <rect x="2" y="1" width="108" height="2" fill="#C74732" opacity="0.75"/>
+  <g transform="translate(10, 7)" fill="#C74732" color="#C74732">
+    <rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1" fill="none" stroke="#C74732" stroke-width="1.4"/><path d="M2.2 4l5.8 4.4L13.8 4" fill="none" stroke="#C74732" stroke-width="1.4"/>
+  </g>
+  <text x="32" y="19" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#C7ECD7">EMAIL</text>
+</svg>
