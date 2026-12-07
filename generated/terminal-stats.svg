@@ -39,6 +39,6 @@
 
   <!-- Footer sync line -->
   <line x1="22" y1="242" x2="408" y2="242" stroke="#244444" stroke-width="1"/>
-  <text x="22" y="258" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#829B93">SYNC: 2026-12-06T04:24:18Z</text>
+  <text x="22" y="258" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#829B93">SYNC: 2026-12-07T04:45:31Z</text>
   <rect class="blink" x="400" y="249" width="7" height="11" fill="#73D6D0" shape-rendering="crispEdges"/>
 </svg>
