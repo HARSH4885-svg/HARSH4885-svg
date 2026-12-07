@@ -2,7 +2,7 @@
      width="800" height="110"
      viewBox="0 0 800 110"
      role="img"
-     aria-label="Chess Quote: Tactics is knowing what to do when there is something to do; strategy is knowing what to do when there is nothing to do. - Garry Kasparov">
+     aria-label="Chess Quote: When you see a good move, look for a better one. - Emanuel Lasker">
 
   <defs>
     <linearGradient id="quoteBar_dark" x1="0" y1="0" x2="1" y2="0">
@@ -81,9 +81,8 @@
   <text x="46" y="26" class="quote-header">&#x2658; GRANDMASTER&#x27;S NOTE &#x00B7; TACTICAL WISDOM</text>
 
   <!-- Dynamic Quote Content -->
-  <text x="46" y="52" class="quote-text">&#x201C;Tactics is knowing what to do when there is something to do; strategy is knowing</text>
-  <text x="46" y="70" class="quote-text">what to do when there is nothing to do.&#x201D;</text>
-  <text x="46" y="93" class="quote-attr">&#x2014; Garry Kasparov <tspan class="quote-title">&#x00B7; 13th World Chess Champion</tspan></text>
+  <text x="46" y="58" class="quote-text">&#x201C;When you see a good move, look for a better one.&#x201D;</text>
+  <text x="46" y="86" class="quote-attr">&#x2014; Emanuel Lasker <tspan class="quote-title">&#x00B7; 2nd World Chess Champion &amp; Mathematician</tspan></text>
 
   <!-- Staunton Knight Silhouette watermark on right -->
   <text x="742" y="68" class="piece-glyph" text-anchor="middle">&#x265E;</text>
