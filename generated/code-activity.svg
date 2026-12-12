@@ -22,23 +22,23 @@
   <rect x="20" y="19" width="8" height="8" fill="#34D399" rx="1"/>
   <rect x="32" y="19" width="8" height="8" fill="#F43F5E" rx="1"/>
   <text x="48" y="27" class="loc-h">GIT.DELTA // ANNUAL CODE ACTIVITY · 2026</text>
-  <text x="858" y="27" class="loc-sub" text-anchor="end">TRACKED: 271,496 LINES</text>
+  <text x="858" y="27" class="loc-sub" text-anchor="end">TRACKED: 97,211 LINES</text>
   <rect x="20" y="48" width="198" height="54" fill="#081012" stroke="#1B3B42" stroke-width="1" rx="3"/>
   <rect x="20" y="48" width="3" height="54" fill="#34D399"/>
   <text x="32" y="67" class="loc-kpi-lbl">LINES ADDED</text>
-  <text x="32" y="90" class="loc-kpi-val" fill="#34D399">+213,498</text>
+  <text x="32" y="90" class="loc-kpi-val" fill="#34D399">+95,477</text>
   <rect x="234" y="48" width="198" height="54" fill="#081012" stroke="#1B3B42" stroke-width="1" rx="3"/>
   <rect x="234" y="48" width="3" height="54" fill="#F43F5E"/>
   <text x="246" y="67" class="loc-kpi-lbl">LINES DELETED</text>
-  <text x="246" y="90" class="loc-kpi-val" fill="#F43F5E">-57,998</text>
+  <text x="246" y="90" class="loc-kpi-val" fill="#F43F5E">-1,734</text>
   <rect x="448" y="48" width="198" height="54" fill="#081012" stroke="#1B3B42" stroke-width="1" rx="3"/>
   <rect x="448" y="48" width="3" height="54" fill="#22D3EE"/>
   <text x="460" y="67" class="loc-kpi-lbl">NET DELTA</text>
-  <text x="460" y="90" class="loc-kpi-val" fill="#22D3EE">+155,500</text>
+  <text x="460" y="90" class="loc-kpi-val" fill="#22D3EE">+93,743</text>
   <rect x="662" y="48" width="198" height="54" fill="#081012" stroke="#1B3B42" stroke-width="1" rx="3"/>
   <rect x="662" y="48" width="3" height="54" fill="#F59E0B"/>
   <text x="674" y="67" class="loc-kpi-lbl">REPOS / COMMITS</text>
-  <text x="674" y="90" class="loc-kpi-val" fill="#F59E0B">18 / 91</text>
+  <text x="674" y="90" class="loc-kpi-val" fill="#F59E0B">9 / 43</text>
   <rect x="20" y="114" width="840" height="204" fill="#0B161A" stroke="#1B3B42" stroke-width="1" rx="3"/>
   <text x="34" y="134" class="loc-sub" font-weight="700">MONTHLY VOLUME</text>
   <rect x="706" y="126" width="8" height="8" fill="#34D399" rx="1"/>
@@ -48,9 +48,9 @@
   <line x1="34" y1="286" x2="846" y2="286" stroke="#1B3B42" stroke-width="1" stroke-dasharray="none"/>
   <line x1="34" y1="221" x2="846" y2="221" stroke="#1B3B42" stroke-width="1" stroke-dasharray="3,4"/>
   <line x1="34" y1="156" x2="846" y2="156" stroke="#1B3B42" stroke-width="1" stroke-dasharray="3,4"/>
-  <rect x="51" y="280" width="15" height="6" fill="#34D399" rx="1"/>
+  <rect x="51" y="271" width="15" height="15" fill="#34D399" rx="1"/>
   <rect x="68" y="283" width="15" height="3" fill="#F43F5E" rx="1"/>
-  <text x="67" y="274" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+4.2k</text>
+  <text x="67" y="265" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+4.2k</text>
   <text x="67" y="304" class="loc-month" text-anchor="middle" fill="#22D3EE">JAN</text>
   <rect x="119" y="284" width="15" height="2" fill="#1B3B42"/>
   <rect x="136" y="284" width="15" height="2" fill="#1B3B42"/>
@@ -58,42 +58,41 @@
   <rect x="187" y="284" width="15" height="2" fill="#1B3B42"/>
   <rect x="204" y="284" width="15" height="2" fill="#1B3B42"/>
   <text x="203" y="304" class="loc-month" text-anchor="middle" fill="#7CA3AA">MAR</text>
-  <rect x="254" y="262" width="15" height="24" fill="#34D399" rx="1"/>
+  <rect x="254" y="227" width="15" height="59" fill="#34D399" rx="1"/>
   <rect x="271" y="283" width="15" height="3" fill="#F43F5E" rx="1"/>
-  <text x="270" y="256" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+16k</text>
+  <text x="270" y="221" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+16k</text>
   <text x="270" y="304" class="loc-month" text-anchor="middle" fill="#22D3EE">APR</text>
   <rect x="322" y="284" width="15" height="2" fill="#1B3B42"/>
   <rect x="339" y="284" width="15" height="2" fill="#1B3B42"/>
   <text x="338" y="304" class="loc-month" text-anchor="middle" fill="#7CA3AA">MAY</text>
-  <rect x="390" y="259" width="15" height="27" fill="#34D399" rx="1"/>
+  <rect x="390" y="220" width="15" height="66" fill="#34D399" rx="1"/>
   <rect x="407" y="283" width="15" height="3" fill="#F43F5E" rx="1"/>
-  <text x="406" y="253" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+18k</text>
+  <text x="406" y="214" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+18k</text>
   <text x="406" y="304" class="loc-month" text-anchor="middle" fill="#22D3EE">JUN</text>
-  <rect x="457" y="220" width="15" height="66" fill="#34D399" rx="1"/>
-  <rect x="474" y="238" width="15" height="48" fill="#F43F5E" rx="1"/>
-  <text x="473" y="214" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+44k</text>
+  <rect x="457" y="242" width="15" height="44" fill="#34D399" rx="1"/>
+  <rect x="474" y="283" width="15" height="3" fill="#F43F5E" rx="1"/>
+  <text x="473" y="236" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+12k</text>
   <text x="473" y="304" class="loc-month" text-anchor="middle" fill="#22D3EE">JUL</text>
   <rect x="525" y="283" width="15" height="3" fill="#34D399" rx="1"/>
   <rect x="542" y="284" width="15" height="2" fill="#1B3B42"/>
   <text x="541" y="277" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+309</text>
   <text x="541" y="304" class="loc-month" text-anchor="middle" fill="#22D3EE">AUG</text>
-  <rect x="593" y="274" width="15" height="12" fill="#34D399" rx="1"/>
-  <rect x="610" y="283" width="15" height="3" fill="#F43F5E" rx="1"/>
-  <text x="609" y="268" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+8.2k</text>
-  <text x="609" y="304" class="loc-month" text-anchor="middle" fill="#22D3EE">SEP</text>
-  <rect x="660" y="228" width="15" height="58" fill="#34D399" rx="1"/>
-  <rect x="677" y="258" width="15" height="28" fill="#F43F5E" rx="1"/>
-  <text x="676" y="222" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+38k</text>
+  <rect x="593" y="284" width="15" height="2" fill="#1B3B42"/>
+  <rect x="610" y="284" width="15" height="2" fill="#1B3B42"/>
+  <text x="609" y="304" class="loc-month" text-anchor="middle" fill="#7CA3AA">SEP</text>
+  <rect x="660" y="248" width="15" height="38" fill="#34D399" rx="1"/>
+  <rect x="677" y="283" width="15" height="3" fill="#F43F5E" rx="1"/>
+  <text x="676" y="242" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+10k</text>
   <text x="676" y="304" class="loc-month" text-anchor="middle" fill="#22D3EE">OCT</text>
   <rect x="728" y="156" width="15" height="130" fill="#34D399" rx="1"/>
-  <rect x="745" y="278" width="15" height="8" fill="#F43F5E" rx="1"/>
-  <text x="744" y="150" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+85k</text>
+  <rect x="745" y="283" width="15" height="3" fill="#F43F5E" rx="1"/>
+  <text x="744" y="150" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+35k</text>
   <text x="744" y="304" class="loc-month" text-anchor="middle" fill="#22D3EE">NOV</text>
   <rect x="796" y="284" width="15" height="2" fill="#1B3B42"/>
   <rect x="813" y="283" width="15" height="3" fill="#F43F5E" rx="1"/>
   <text x="812" y="277" class="loc-bar-lbl" text-anchor="middle" fill="#F43F5E">-1</text>
   <text x="812" y="304" class="loc-month" text-anchor="middle" fill="#22D3EE">DEC</text>
   <text x="20" y="342" class="loc-foot">PERIOD: 2026-01-01 → 2026-12-12   ·   SKIPPED: 0</text>
-  <text x="860" y="342" class="loc-foot" text-anchor="end">UPDATED: 2026-12-12 08:27 UTC</text>
+  <text x="860" y="342" class="loc-foot" text-anchor="end">UPDATED: 2026-12-12 08:37 UTC</text>
   <text x="20" y="358" class="loc-foot">GitHub REST API, deduplicated by SHA, excluding merge commits</text>
 </svg>
