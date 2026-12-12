@@ -47,5 +47,4 @@ jobs:
           git add generated/ || true
           git diff --cached --quiet \
             && echo "No changes to commit." \
-            || git commit -m "chore(stats): update github statistics [skip ci]"
-          git push || true
+            || (git commit -m "chore(stats): update github statistics [skip ci]" && git pull --rebase origin main && git push) || true
