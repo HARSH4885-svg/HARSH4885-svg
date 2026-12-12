@@ -35,7 +35,7 @@
   <!-- Divider -->
   <line x1="20" y1="172" x2="410" y2="172" stroke="#1B3B42" stroke-width="1"/>
   <text x="20" y="186" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.7" fill="#7CA3AA">24-WEEK ACTIVITY HEATMAP</text>
-  <text x="410" y="186" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#34D399">154 contribs (1Y)</text>
+  <text x="410" y="186" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#34D399">155 contribs (1Y)</text>
 
   <!-- Heatmap -->
   <rect x="16" y="191" width="198" height="62" rx="2" fill="#0B161A" stroke="#1B3B42" stroke-width="0.8"/>
