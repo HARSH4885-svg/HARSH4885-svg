@@ -431,6 +431,22 @@ class TestRepoFiltering(unittest.TestCase):
         self.assertIn("original", names)
         self.assertNotIn("forked", names)
 
+    @patch("collect_loc.GitHubClient.paginate")
+    def test_falls_back_to_public_user_repos_on_403(self, mock_paginate):
+        import requests as req
+        resp_403 = MagicMock()
+        resp_403.status_code = 403
+        err = req.HTTPError("403 Forbidden", response=resp_403)
+        public_repo = self._base_repo(full_name="user/public", name="public")
+        mock_paginate.side_effect = [err, iter([public_repo])]
+
+        client = cl.GitHubClient(token="tok", username="user")
+        config = {"include_forks": False, "exclude_repos": [], "include_member_repos": False}
+        result = cl.discover_repos(client, config)
+
+        self.assertEqual([r["name"] for r in result], ["public"])
+        self.assertEqual(mock_paginate.call_count, 2)
+
 
 # ---------------------------------------------------------------------------
 # Run

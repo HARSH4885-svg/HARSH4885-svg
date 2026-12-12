@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '0 1 * * *'  # Daily at 1am UTC
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/code-activity/**'
+      - '.github/workflows/code-activity.yml'
 
 concurrency:
   group: code-activity

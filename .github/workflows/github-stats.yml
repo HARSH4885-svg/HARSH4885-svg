@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '0 0 * * *'   # Daily at midnight UTC
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/github-stats/**'
+      - 'assets/terminal-stats.svg'
+      - '.github/workflows/github-stats.yml'
 
 concurrency:
   group: github-stats
@@ -30,6 +36,7 @@ jobs:
       - name: Update GitHub stats
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
           GITHUB_USERNAME: HARSH4885-svg
         run: python scripts/github-stats/update_stats.py
 

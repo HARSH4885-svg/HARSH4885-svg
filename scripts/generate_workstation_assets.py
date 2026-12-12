@@ -11,22 +11,23 @@ from xml.sax.saxutils import escape
 BASE_DIR = Path(__file__).resolve().parents[1]
 ASSETS_DIR = BASE_DIR / "assets"
 
-# Workstation Palette (derived directly from assets/workstation.gif)
+# Workstation Palette (luminous cyberpunk CRT harmonized with assets/workstation.gif)
 PALETTE = {
-    "bg_deep": "#0B1415",
-    "bg": "#101C1D",
-    "surface": "#192A2B",
-    "surface_alt": "#142324",
-    "border": "#244444",
-    "border_bright": "#3A6B66",
-    "green": "#568B7C",
-    "cyan": "#73D6D0",
-    "cyan_bright": "#C7ECD7",
-    "blue": "#287BEA",
-    "blue_deep": "#1069FC",
-    "red": "#C74732",
-    "text": "#D0DAD2",
-    "muted": "#829B93",
+    "bg_deep": "#081012",
+    "bg": "#0B161A",
+    "surface": "#0E1C20",
+    "surface_alt": "#122328",
+    "border": "#1B3B42",
+    "border_bright": "#2B5B66",
+    "green": "#34D399",
+    "cyan": "#22D3EE",
+    "cyan_bright": "#E2F3F0",
+    "blue": "#3B82F6",
+    "blue_deep": "#1D4ED8",
+    "red": "#F43F5E",
+    "amber": "#F59E0B",
+    "text": "#D6ECE8",
+    "muted": "#7CA3AA",
 }
 
 MONO_FONT = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
@@ -351,8 +352,8 @@ def build_about_dossier() -> None:
         ("USER", "Harshvardhan  (@HARSH4885-svg)"),
         ("INSTITUTE", "IIIT Allahabad — B.Tech Information Technology"),
         ("FOCUS", "Frontend & UI Architecture · Full-Stack AI Apps · DSA / CP"),
-        ("DESIGN", "GeekHaven · Aparoksha · Effervescence · TEDx IIITA · AMS"),
-        ("MINDSET", "Chess & systems thinking — deliberate structure over noise"),
+        ("TOOLING", "TypeScript · React · Next.js · Python · Java · C++"),
+        ("APPROACH", "Chess & systems thinking — deliberate structure over noise"),
     ]
     row_svg: list[str] = []
     for idx, (k, v) in enumerate(rows):
@@ -612,27 +613,24 @@ def build_project_headers() -> None:
 # ---------------------------------------------------------------------------
 
 def build_terminal_stats_template() -> None:
-    w, h = 430, 276
-    rows = [
-        ("REPOSITORIES", "{{REPOS}}", PALETTE["cyan"]),
-        ("COMMITS (1Y)", "{{COMMITS}}", PALETTE["cyan_bright"]),
-        ("PULL REQUESTS", "{{PRS}}", PALETTE["green"]),
-        ("STARS EARNED", "{{STARS}}", PALETTE["blue"]),
-        ("ISSUES OPENED", "{{ISSUES}}", PALETTE["text"]),
-        ("FOLLOWERS", "{{FOLLOWERS}}", PALETTE["text"]),
-        ("TOP LANGUAGE", "{{TOP_LANG}}", PALETTE["cyan"]),
+    w, h = 430, 292
+    cells = [
+        ("PULL REQUESTS", "{{PRS}}", PALETTE["cyan"], 20, 138),
+        ("STARS EARNED", "{{STARS}}", PALETTE["amber"], 220, 138),
+        ("ISSUES OPENED", "{{ISSUES}}", PALETTE["red"], 20, 198),
+        ("FOLLOWERS", "{{FOLLOWERS}}", PALETTE["green"], 220, 198),
     ]
-    rows_svg: list[str] = []
-    for idx, (label, val, col) in enumerate(rows):
-        ry = 98 + idx * 22
-        rows_svg.append(
-            f'<text x="22" y="{ry}" font-family="{MONO_FONT}" font-size="11.5" fill="{PALETTE["muted"]}">{label}</text>'
+    cells_svg: list[str] = []
+    for label, val, accent, cx, cy in cells:
+        cells_svg.append(
+            f'<rect x="{cx}" y="{cy}" width="190" height="50" rx="3" fill="{PALETTE["bg_deep"]}" stroke="{PALETTE["border"]}" stroke-width="1"/>'
         )
-        rows_svg.append(
-            f'<line x1="142" y1="{ry - 4}" x2="298" y2="{ry - 4}" stroke="{PALETTE["border"]}" stroke-width="1" stroke-dasharray="2,4"/>'
+        cells_svg.append(f'<rect x="{cx}" y="{cy}" width="3" height="50" fill="{accent}"/>')
+        cells_svg.append(
+            f'<text x="{cx + 12}" y="{cy + 18}" font-family="{MONO_FONT}" font-size="9.5" letter-spacing="0.6" fill="{PALETTE["muted"]}">{label}</text>'
         )
-        rows_svg.append(
-            f'<text x="408" y="{ry}" text-anchor="end" font-family="{MONO_FONT}" font-size="12" font-weight="700" fill="{col}">{val}</text>'
+        cells_svg.append(
+            f'<text x="{cx + 12}" y="{cy + 39}" font-family="{MONO_FONT}" font-size="16" font-weight="700" fill="{accent}">{val}</text>'
         )
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg"
@@ -640,189 +638,52 @@ def build_terminal_stats_template() -> None:
      viewBox="0 0 {w} {h}"
      role="img"
      aria-label="GitHub Stats Telemetry Monitor for HARSH4885-svg">
-  <!-- Template: Python replaces {{REPOS}} {{COMMITS}} {{PRS}} {{STARS}} {{ISSUES}} {{FOLLOWERS}} {{TOP_LANG}} {{UPDATED}} -->
+  <!-- Template: Python replaces {{REPOS}} {{COMMITS}} {{PRS}} {{STARS}} {{ISSUES}} {{FOLLOWERS}} {{TOP_LANG}} {{ALL_TIME}} {{UPDATED}} -->
   <defs>
     {scanline_defs("scan-stats", 0.16)}
     <style>
       @keyframes curBlink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-      .blink {{ animation: curBlink 1.1s steps(2, start) infinite; }}
+      .blink {{ animation: curBlink 1.2s steps(2, start) infinite; }}
     </style>
   </defs>
-  <rect width="{w}" height="{h}" rx="4" fill="{PALETTE['bg']}"/>
-  <rect x="6" y="6" width="{w - 12}" height="{h - 12}" rx="2" fill="{PALETTE['surface']}" stroke="{PALETTE['border']}" stroke-width="1"/>
-  <rect width="{w}" height="{h}" rx="4" fill="url(#scan-stats)"/>
-  {pixel_corners(w, h, PALETTE['cyan'], 8)}
+  <rect width="{w}" height="{h}" rx="5" fill="{PALETTE['bg_deep']}"/>
+  <rect x="6" y="6" width="{w - 12}" height="{h - 12}" rx="3" fill="{PALETTE['surface']}" stroke="{PALETTE['border']}" stroke-width="1"/>
+  <rect width="{w}" height="{h}" rx="5" fill="url(#scan-stats)"/>
+  <rect x="6" y="6" width="{w - 12}" height="3" fill="{PALETTE['green']}"/>
 
   <!-- Header bar -->
-  <rect x="7" y="7" width="{w - 14}" height="28" fill="{PALETTE['bg_deep']}"/>
-  <rect x="18" y="17" width="8" height="8" fill="{PALETTE['red']}" shape-rendering="crispEdges"/>
-  <rect x="30" y="17" width="8" height="8" fill="{PALETTE['cyan']}" shape-rendering="crispEdges"/>
-  <text x="46" y="25" font-family="{MONO_FONT}" font-size="11" font-weight="700" fill="{PALETTE['cyan_bright']}">CRT-01 // GITHUB TELEMETRY</text>
-  <text x="410" y="25" text-anchor="end" font-family="{MONO_FONT}" font-size="10" fill="{PALETTE['muted']}">GRAPHQL</text>
+  <rect x="7" y="9" width="{w - 14}" height="28" fill="{PALETTE['bg']}"/>
+  <rect class="blink" x="20" y="19" width="8" height="8" rx="1" fill="{PALETTE['green']}"/>
+  <rect x="32" y="19" width="8" height="8" rx="1" fill="{PALETTE['cyan']}"/>
+  <text x="48" y="27" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="0.6" fill="{PALETTE['cyan_bright']}">SYS.TELEMETRY // OVERVIEW</text>
+  <text x="410" y="27" text-anchor="end" font-family="{MONO_FONT}" font-size="10" fill="{PALETTE['muted']}">@HARSH4885-svg</text>
 
-  <!-- Command line -->
-  <text x="22" y="56" font-family="{MONO_FONT}" font-size="11.5"><tspan fill="{PALETTE['green']}">harsh4885@workstation:~$ </tspan><tspan fill="{PALETTE['cyan_bright']}">gh status --summary</tspan></text>
-  <line x1="22" y1="68" x2="408" y2="68" stroke="{PALETTE['blue']}" stroke-width="1.5"/>
+  <!-- Hero KPI Pair -->
+  <rect x="20" y="48" width="190" height="78" rx="3" fill="{PALETTE['bg_deep']}" stroke="{PALETTE['border_bright']}" stroke-width="1"/>
+  <rect x="20" y="48" width="190" height="3" fill="{PALETTE['green']}"/>
+  <text x="32" y="68" font-family="{MONO_FONT}" font-size="10" font-weight="700" letter-spacing="0.7" fill="{PALETTE['muted']}">COMMITS (1Y)</text>
+  <text x="32" y="102" font-family="{MONO_FONT}" font-size="24" font-weight="700" fill="{PALETTE['green']}">{{{{COMMITS}}}}</text>
+  <text x="198" y="116" text-anchor="end" font-family="{MONO_FONT}" font-size="9.5" fill="{PALETTE['muted']}">ALL-TIME: {{{{ALL_TIME}}}}</text>
 
-  {"".join(rows_svg)}
+  <rect x="220" y="48" width="190" height="78" rx="3" fill="{PALETTE['bg_deep']}" stroke="{PALETTE['border_bright']}" stroke-width="1"/>
+  <rect x="220" y="48" width="190" height="3" fill="{PALETTE['blue']}"/>
+  <text x="232" y="68" font-family="{MONO_FONT}" font-size="10" font-weight="700" letter-spacing="0.7" fill="{PALETTE['muted']}">REPOSITORIES</text>
+  <text x="232" y="102" font-family="{MONO_FONT}" font-size="24" font-weight="700" fill="{PALETTE['blue']}">{{{{REPOS}}}}</text>
+  <text x="398" y="116" text-anchor="end" font-family="{MONO_FONT}" font-size="9.5" fill="{PALETTE['cyan']}">TOP: {{{{TOP_LANG}}}}</text>
+
+  <!-- 2x2 Metric Grid -->
+  {"".join(cells_svg)}
 
   <!-- Footer sync line -->
-  <line x1="22" y1="242" x2="408" y2="242" stroke="{PALETTE['border']}" stroke-width="1"/>
-  <text x="22" y="258" font-family="{MONO_FONT}" font-size="10" fill="{PALETTE['muted']}">SYNC: {{{{UPDATED}}}}</text>
-  <rect class="blink" x="400" y="249" width="7" height="11" fill="{PALETTE['cyan']}" shape-rendering="crispEdges"/>
+  <text x="20" y="274" font-family="{MONO_FONT}" font-size="9.5" fill="{PALETTE['muted']}">SYNC: {{{{UPDATED}}}}</text>
+  <rect x="348" y="264" width="62" height="14" rx="2" fill="{PALETTE['bg_deep']}" stroke="{PALETTE['green']}" stroke-opacity="0.45" stroke-width="0.8"/>
+  <text x="379" y="274" text-anchor="middle" font-family="{MONO_FONT}" font-size="9" font-weight="700" fill="{PALETTE['green']}">DYNAMIC</text>
 </svg>"""
     write_svg("terminal-stats.svg", svg)
 
 
 # ---------------------------------------------------------------------------
-# 9. Language Distribution & Contribution Heatmap CRT (assets/lang-telemetry.svg)
-# ---------------------------------------------------------------------------
-
-def fetch_live_lang_and_calendar() -> tuple[list[tuple[str, float, str]], list[list[int]], int, int]:
-    """Fetch real language percentages & recent 16-week calendar via gh CLI."""
-    query = """
-    {
-      user(login: "HARSH4885-svg") {
-        repositories(first: 100, isFork: false, ownerAffiliations: OWNER) {
-          nodes {
-            languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-              edges { size node { name } }
-            }
-          }
-        }
-        contributionsCollection {
-          contributionCalendar {
-            totalContributions
-            weeks {
-              contributionDays { contributionCount }
-            }
-          }
-        }
-      }
-    }
-    """
-    raw = subprocess.check_output(
-        ["gh", "api", "graphql", "-f", f"query={query}"],
-        text=True,
-        timeout=20,
-    )
-    data = json.loads(raw)["data"]["user"]
-    from collections import Counter
-
-    counts: Counter[str] = Counter()
-    for repo in data["repositories"]["nodes"]:
-        for edge in repo["languages"]["edges"]:
-            counts[edge["node"]["name"]] += edge["size"]
-
-    total_bytes = sum(counts.values()) or 1
-    top5 = counts.most_common(5)
-    rest = sum(v for _, v in counts.most_common()[5:])
-    palette_bars = [PALETTE["blue"], PALETTE["cyan"], PALETTE["green"], PALETTE["cyan_bright"], PALETTE["red"]]
-    langs: list[tuple[str, float, str]] = []
-    for idx, (name, val) in enumerate(top5):
-        langs.append((name, val * 100.0 / total_bytes, palette_bars[idx % len(palette_bars)]))
-    if rest > 0:
-        langs.append(("Other", rest * 100.0 / total_bytes, PALETTE["muted"]))
-
-    cal = data["contributionsCollection"]["contributionCalendar"]
-    total_contribs = cal["totalContributions"]
-    all_days = [d["contributionCount"] for w in cal["weeks"] for d in w["contributionDays"]]
-    cur, best = 0, 0
-    for c in all_days:
-        if c > 0:
-            cur += 1
-            best = max(best, cur)
-        else:
-            cur = 0
-    recent_weeks = [
-        [d["contributionCount"] for d in w["contributionDays"]]
-        for w in cal["weeks"][-24:]
-    ]
-    return langs, recent_weeks, total_contribs, best
-
-
-def build_lang_telemetry() -> None:
-    langs, weeks, total_contribs, best_streak = fetch_live_lang_and_calendar()
-    w, h = 430, 276
-
-    # Language bars
-    bars_svg: list[str] = []
-    bar_x = 128
-    bar_max_w = 218
-    for idx, (name, pct, col) in enumerate(langs[:6]):
-        ry = 62 + idx * 21
-        fill_w = max(4, round(bar_max_w * min(pct, 100.0) / 100.0))
-        short_name = "Jupyter" if name == "Jupyter Notebook" else name
-        bars_svg.append(
-            f'<text x="22" y="{ry + 9}" font-family="{MONO_FONT}" font-size="11" fill="{PALETTE["text"]}">{escape(short_name)}</text>'
-        )
-        bars_svg.append(
-            f'<rect x="{bar_x}" y="{ry}" width="{bar_max_w}" height="10" rx="1" fill="{PALETTE["bg_deep"]}" stroke="{PALETTE["border"]}" stroke-width="0.7"/>'
-        )
-        bars_svg.append(
-            f'<rect x="{bar_x}" y="{ry}" width="{fill_w}" height="10" rx="1" fill="{col}"/>'
-        )
-        bars_svg.append(
-            f'<text x="408" y="{ry + 9}" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="{col}">{pct:.1f}%</text>'
-        )
-
-    # Recent 24-week contribution pixel matrix
-    heat_cells: list[str] = []
-    hx0, hy0 = 22, 208
-    cell = 5
-    step = 7
-    for wi, week in enumerate(weeks):
-        for di, cnt in enumerate(week):
-            if cnt == 0:
-                cfill = PALETTE["bg_deep"]
-            elif cnt <= 2:
-                cfill = PALETTE["border"]
-            elif cnt <= 5:
-                cfill = PALETTE["green"]
-            elif cnt <= 10:
-                cfill = PALETTE["cyan"]
-            else:
-                cfill = PALETTE["blue"]
-            cx = hx0 + wi * step
-            cy = hy0 + di * step
-            heat_cells.append(f'<rect x="{cx}" y="{cy}" width="{cell}" height="{cell}" fill="{cfill}"/>')
-
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg"
-     width="{w}" height="{h}"
-     viewBox="0 0 {w} {h}"
-     role="img"
-     aria-label="Language Distribution and Contribution Matrix">
-  <defs>
-    {scanline_defs("scan-lang", 0.16)}
-  </defs>
-  <rect width="{w}" height="{h}" rx="4" fill="{PALETTE['bg']}"/>
-  <rect x="6" y="6" width="{w - 12}" height="{h - 12}" rx="2" fill="{PALETTE['surface']}" stroke="{PALETTE['border']}" stroke-width="1"/>
-  <rect width="{w}" height="{h}" rx="4" fill="url(#scan-lang)"/>
-  {pixel_corners(w, h, PALETTE['blue'], 8)}
-
-  <!-- Header bar -->
-  <rect x="7" y="7" width="{w - 14}" height="28" fill="{PALETTE['bg_deep']}"/>
-  <rect x="18" y="17" width="8" height="8" fill="{PALETTE['blue']}" shape-rendering="crispEdges"/>
-  <rect x="30" y="17" width="8" height="8" fill="{PALETTE['green']}" shape-rendering="crispEdges"/>
-  <text x="46" y="25" font-family="{MONO_FONT}" font-size="11" font-weight="700" fill="{PALETTE['cyan_bright']}">CRT-02 // LANGUAGE MATRIX</text>
-  <text x="410" y="25" text-anchor="end" font-family="{MONO_FONT}" font-size="10" fill="{PALETTE['muted']}">OWNED REPOS</text>
-
-  {"".join(bars_svg)}
-
-  <line x1="22" y1="194" x2="408" y2="194" stroke="{PALETTE['border']}" stroke-width="1"/>
-  <text x="206" y="218" font-family="{MONO_FONT}" font-size="10.5" fill="{PALETTE['muted']}">24W PULSE</text>
-  <text x="206" y="236" font-family="{MONO_FONT}" font-size="12" font-weight="700" fill="{PALETTE['cyan_bright']}">{total_contribs} contributions (1Y)</text>
-  <text x="206" y="253" font-family="{MONO_FONT}" font-size="10.5" fill="{PALETTE['green']}">MAX STREAK: {best_streak}d</text>
-
-  <g shape-rendering="crispEdges">
-    {"".join(heat_cells)}
-  </g>
-</svg>"""
-    write_svg("lang-telemetry.svg", svg)
-
-
-# ---------------------------------------------------------------------------
-# 10. Footer Shutdown SVG
+# 9. Footer Shutdown SVG
 # ---------------------------------------------------------------------------
 
 def build_footer_shutdown() -> None:
@@ -865,7 +726,6 @@ def main() -> None:
     build_tech_matrix()
     build_project_headers()
     build_terminal_stats_template()
-    build_lang_telemetry()
     build_footer_shutdown()
     print("Done.")
 

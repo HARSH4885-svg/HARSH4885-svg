@@ -123,6 +123,9 @@ class GitHubClient:
                 return resp
 
             if resp.status_code in (403, 429):
+                remaining = resp.headers.get("X-RateLimit-Remaining")
+                if resp.status_code == 403 and remaining is not None and int(remaining) > 0:
+                    resp.raise_for_status()
                 wait = 2 ** attempt * 10
                 log.warning("Rate-limited (HTTP %d). Sleeping %ds.", resp.status_code, wait)
                 time.sleep(wait)
@@ -198,13 +201,29 @@ def discover_repos(client: GitHubClient, config: dict) -> list[dict]:
     """Return deduplicated list of repo objects to scan."""
     repos: dict[str, dict] = {}
 
-    # Owned repos
+    # Owned repos (try /user/repos for private+public; fall back to /users/{username}/repos for GITHUB_TOKEN)
     log.info("Discovering owned repositories…")
-    for repo in client.paginate(
-        f"{client.BASE}/user/repos",
-        {"per_page": 100, "type": "owner"},
-    ):
-        repos[repo["full_name"]] = repo
+    try:
+        for repo in client.paginate(
+            f"{client.BASE}/user/repos",
+            {"per_page": 100, "type": "owner"},
+        ):
+            repos[repo["full_name"]] = repo
+    except requests.HTTPError as exc:
+        status = exc.response.status_code if exc.response is not None else None
+        if status in (401, 403, 404):
+            log.warning(
+                "/user/repos inaccessible (HTTP %s); falling back to public /users/%s/repos.",
+                status,
+                client.username,
+            )
+            for repo in client.paginate(
+                f"{client.BASE}/users/{client.username}/repos",
+                {"per_page": 100, "type": "owner"},
+            ):
+                repos[repo["full_name"]] = repo
+        else:
+            raise
 
     # Member repos (optional)
     if config.get("include_member_repos"):
@@ -310,7 +329,7 @@ def month_from_date(date_str: str) -> int:
 # ---------------------------------------------------------------------------
 
 def main() -> int:
-    token = os.environ.get("GITHUB_TOKEN", "")
+    token = os.environ.get("PAT_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
     username = os.environ.get("GITHUB_USERNAME", "")
 
     if not token or not username:

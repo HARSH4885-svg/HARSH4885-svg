@@ -133,7 +133,7 @@
       <img src="generated/terminal-stats.svg" width="100%" alt="GitHub Statistics Telemetry" />
     </td>
     <td width="50%" valign="top">
-      <img src="assets/lang-telemetry.svg" width="100%" alt="Language Distribution and Contribution Matrix" />
+      <img src="generated/lang-telemetry.svg" width="100%" alt="Language Distribution and Contribution Matrix" />
     </td>
   </tr>
 </table>

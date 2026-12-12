@@ -243,6 +243,43 @@ class TestMainGracefulApiFailure(unittest.TestCase):
             self.assertEqual(preserved["repos"], 10)
 
 
+class TestDynamicLanguageAndStreaks(unittest.TestCase):
+    """Dynamic language breakdown, streak calculation, and SVG generation."""
+
+    def test_language_breakdown_percentages(self):
+        nodes = [
+            {"languages": {"edges": [{"size": 750, "node": {"name": "TypeScript"}}, {"size": 250, "node": {"name": "CSS"}}]}}
+        ]
+        langs = us.compute_language_breakdown(nodes)
+        self.assertEqual(langs[0]["name"], "TypeScript")
+        self.assertEqual(langs[0]["percent"], 75.0)
+        self.assertEqual(langs[1]["name"], "CSS")
+        self.assertEqual(langs[1]["percent"], 25.0)
+
+    def test_compute_streaks(self):
+        weeks = [
+            {"contributionDays": [{"contributionCount": 0}, {"contributionCount": 3}, {"contributionCount": 4}, {"contributionCount": 0}]},
+            {"contributionDays": [{"contributionCount": 1}, {"contributionCount": 2}, {"contributionCount": 0}]},
+        ]
+        cur, best = us.compute_streaks(weeks)
+        self.assertEqual(best, 2)
+        self.assertEqual(cur, 2)
+
+    def test_render_lang_telemetry_svg_valid_xml(self):
+        import xml.etree.ElementTree as ET
+        stats = {
+            "languages": [{"name": "TypeScript", "bytes": 100, "percent": 100.0, "color": "#3B82F6"}],
+            "recent_weeks": [[0, 1, 3, 6, 12, 0, 2]],
+            "total_contributions": 24,
+            "current_streak": 1,
+            "longest_streak": 5,
+        }
+        svg = us.render_lang_telemetry_svg(stats)
+        root = ET.fromstring(svg)
+        self.assertTrue(root.tag.endswith("svg"))
+        self.assertIn("24 contribs", svg)
+
+
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":

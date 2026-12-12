@@ -24,10 +24,10 @@ jobs:
         with:
           github_user_name: HARSH4885-svg
           outputs: |
-            generated/github-snake.gif?color_snake=#287BEA&color_dots=#E6EFEA,#829B93,#568B7C,#244444,#73D6D0
-            generated/github-snake-dark.gif?palette=github-dark&color_snake=#73D6D0&color_background=#101C1D&color_dots=#192A2B,#244444,#568B7C,#287BEA,#C7ECD7
-            generated/github-snake.svg?color_snake=#287BEA&color_dots=#E6EFEA,#829B93,#568B7C,#244444,#73D6D0
-            generated/github-snake-dark.svg?palette=github-dark&color_snake=#73D6D0&color_dots=#192A2B,#244444,#568B7C,#287BEA,#C7ECD7
+            generated/github-snake.gif?color_snake=#3B82F6&color_dots=#E6F4F1,#99D5DE,#38BDF8,#0E7490,#22D3EE
+            generated/github-snake-dark.gif?palette=github-dark&color_snake=#22D3EE&color_background=#081012&color_dots=#0E1C20,#164E63,#0E7490,#06B6D4,#34D399
+            generated/github-snake.svg?color_snake=#3B82F6&color_dots=#E6F4F1,#99D5DE,#38BDF8,#0E7490,#22D3EE
+            generated/github-snake-dark.svg?palette=github-dark&color_snake=#22D3EE&color_dots=#0E1C20,#164E63,#0E7490,#06B6D4,#34D399
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="112" height="30" viewBox="0 0 112 30" role="img" aria-label="GITHUB">
-  <rect width="112" height="30" rx="3" fill="#0B1415"/>
-  <rect x="0.5" y="0.5" width="111" height="29" rx="3" fill="#192A2B" stroke="#244444" stroke-width="1"/>
+  <rect width="112" height="30" rx="3" fill="#081012"/>
+  <rect x="0.5" y="0.5" width="111" height="29" rx="3" fill="#0E1C20" stroke="#1B3B42" stroke-width="1"/>
   <!-- Top mechanical keycap highlight -->
-  <rect x="2" y="1" width="108" height="2" fill="#73D6D0" opacity="0.75"/>
-  <g transform="translate(10, 7)" fill="#73D6D0" color="#73D6D0">
+  <rect x="2" y="1" width="108" height="2" fill="#22D3EE" opacity="0.75"/>
+  <g transform="translate(10, 7)" fill="#22D3EE" color="#22D3EE">
     <path d="M8 1.5a6.5 6.5 0 0 0-2.05 12.67c.32.06.44-.14.44-.31v-1.1c-1.8.39-2.18-.87-2.18-.87-.3-.75-.72-.95-.72-.95-.59-.4.04-.39.04-.39.65.05 1 .67 1 .67.58 1 1.52.71 1.89.54.06-.42.23-.71.41-.87-1.44-.16-2.95-.72-2.95-3.2 0-.71.25-1.29.67-1.74-.07-.17-.29-.83.06-1.73 0 0 .55-.18 1.8.67a6.2 6.2 0 0 1 3.28 0c1.25-.85 1.8-.67 1.8-.67.35.9.13 1.56.06 1.73.42.45.67 1.03.67 1.74 0 2.49-1.51 3.04-2.96 3.2.23.2.44.6.44 1.21v1.79c0 .17.12.37.45.31A6.5 6.5 0 0 0 8 1.5z"/>
   </g>
-  <text x="32" y="19" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#C7ECD7">GITHUB</text>
+  <text x="32" y="19" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#E2F3F0">GITHUB</text>
 </svg>
