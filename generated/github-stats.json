@@ -2,12 +2,12 @@
   "repos": 9,
   "stars": 1,
   "followers": 4,
-  "commits_year": 87,
-  "prs": 29,
+  "commits_year": 84,
+  "prs": 27,
   "issues": 1,
   "top_language": "TypeScript",
-  "total_contributions": 155,
-  "all_time_contributions": 156,
+  "total_contributions": 150,
+  "all_time_contributions": 151,
   "current_streak": 1,
   "longest_streak": 5,
   "languages": [
@@ -48,5 +48,5 @@
       "color": "#7CA3AA"
     }
   ],
-  "updated": "2026-12-12 12:34 UTC"
+  "updated": "2026-12-13 10:23 UTC"
 }
