@@ -2,25 +2,25 @@
   "repos": 10,
   "stars": 1,
   "followers": 4,
-  "commits_year": 124,
+  "commits_year": 146,
   "prs": 28,
-  "issues": 4,
+  "issues": 6,
   "top_language": "TypeScript",
-  "total_contributions": 197,
-  "all_time_contributions": 198,
-  "current_streak": 3,
+  "total_contributions": 221,
+  "all_time_contributions": 222,
+  "current_streak": 4,
   "longest_streak": 5,
   "languages": [
     {
       "name": "TypeScript",
       "bytes": 1356914,
-      "percent": 36.9,
+      "percent": 36.8,
       "color": "#3B82F6"
     },
     {
       "name": "Java",
       "bytes": 904764,
-      "percent": 24.6,
+      "percent": 24.5,
       "color": "#22D3EE"
     },
     {
@@ -43,10 +43,10 @@
     },
     {
       "name": "Other",
-      "bytes": 147063,
-      "percent": 4.0,
+      "bytes": 158053,
+      "percent": 4.3,
       "color": "#7CA3AA"
     }
   ],
-  "updated": "2026-12-14 11:07 UTC"
+  "updated": "2026-12-15 17:09 UTC"
 }
