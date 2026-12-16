@@ -22,23 +22,23 @@
   <rect x="20" y="19" width="8" height="8" fill="#34D399" rx="1"/>
   <rect x="32" y="19" width="8" height="8" fill="#F43F5E" rx="1"/>
   <text x="48" y="27" class="loc-h">GIT.DELTA // ANNUAL CODE ACTIVITY · 2026</text>
-  <text x="858" y="27" class="loc-sub" text-anchor="end">TRACKED: 98,283 LINES</text>
+  <text x="858" y="27" class="loc-sub" text-anchor="end">TRACKED: 98,937 LINES</text>
   <rect x="20" y="48" width="198" height="54" fill="#081012" stroke="#1B3B42" stroke-width="1" rx="3"/>
   <rect x="20" y="48" width="3" height="54" fill="#34D399"/>
   <text x="32" y="67" class="loc-kpi-lbl">LINES ADDED</text>
-  <text x="32" y="90" class="loc-kpi-val" fill="#34D399">+96,329</text>
+  <text x="32" y="90" class="loc-kpi-val" fill="#34D399">+96,764</text>
   <rect x="234" y="48" width="198" height="54" fill="#081012" stroke="#1B3B42" stroke-width="1" rx="3"/>
   <rect x="234" y="48" width="3" height="54" fill="#F43F5E"/>
   <text x="246" y="67" class="loc-kpi-lbl">LINES DELETED</text>
-  <text x="246" y="90" class="loc-kpi-val" fill="#F43F5E">-1,954</text>
+  <text x="246" y="90" class="loc-kpi-val" fill="#F43F5E">-2,173</text>
   <rect x="448" y="48" width="198" height="54" fill="#081012" stroke="#1B3B42" stroke-width="1" rx="3"/>
   <rect x="448" y="48" width="3" height="54" fill="#22D3EE"/>
   <text x="460" y="67" class="loc-kpi-lbl">NET DELTA</text>
-  <text x="460" y="90" class="loc-kpi-val" fill="#22D3EE">+94,375</text>
+  <text x="460" y="90" class="loc-kpi-val" fill="#22D3EE">+94,591</text>
   <rect x="662" y="48" width="198" height="54" fill="#081012" stroke="#1B3B42" stroke-width="1" rx="3"/>
   <rect x="662" y="48" width="3" height="54" fill="#F59E0B"/>
   <text x="674" y="67" class="loc-kpi-lbl">REPOS / COMMITS</text>
-  <text x="674" y="90" class="loc-kpi-val" fill="#F59E0B">10 / 59</text>
+  <text x="674" y="90" class="loc-kpi-val" fill="#F59E0B">10 / 68</text>
   <rect x="20" y="114" width="840" height="204" fill="#0B161A" stroke="#1B3B42" stroke-width="1" rx="3"/>
   <text x="34" y="134" class="loc-sub" font-weight="700">MONTHLY VOLUME</text>
   <rect x="706" y="126" width="8" height="8" fill="#34D399" rx="1"/>
@@ -88,11 +88,11 @@
   <rect x="745" y="283" width="15" height="3" fill="#F43F5E" rx="1"/>
   <text x="744" y="150" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+35k</text>
   <text x="744" y="304" class="loc-month" text-anchor="middle" fill="#22D3EE">NOV</text>
-  <rect x="796" y="283" width="15" height="3" fill="#34D399" rx="1"/>
+  <rect x="796" y="282" width="15" height="4" fill="#34D399" rx="1"/>
   <rect x="813" y="283" width="15" height="3" fill="#F43F5E" rx="1"/>
-  <text x="812" y="277" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+852</text>
+  <text x="812" y="276" class="loc-bar-lbl" text-anchor="middle" fill="#E2F3F0">+1.3k</text>
   <text x="812" y="304" class="loc-month" text-anchor="middle" fill="#22D3EE">DEC</text>
-  <text x="20" y="342" class="loc-foot">PERIOD: 2026-01-01 → 2026-12-15   ·   SKIPPED: 0</text>
-  <text x="860" y="342" class="loc-foot" text-anchor="end">UPDATED: 2026-12-15 19:55 UTC</text>
+  <text x="20" y="342" class="loc-foot">PERIOD: 2026-01-01 → 2026-12-16   ·   SKIPPED: 0</text>
+  <text x="860" y="342" class="loc-foot" text-anchor="end">UPDATED: 2026-12-16 11:59 UTC</text>
   <text x="20" y="358" class="loc-foot">GitHub REST API, deduplicated by SHA, excluding merge commits</text>
 </svg>
