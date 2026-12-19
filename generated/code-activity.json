@@ -1,11 +1,11 @@
 {
   "year": 2026,
   "period_start": "2026-01-01T00:00:00Z",
-  "period_end": "2026-12-18T06:03:37Z",
-  "total_additions": 97348,
-  "total_deletions": 2230,
-  "net_lines": 95118,
-  "total_changed": 99578,
+  "period_end": "2026-12-19T05:50:38Z",
+  "total_additions": 98049,
+  "total_deletions": 2486,
+  "net_lines": 95563,
+  "total_changed": 100535,
   "monthly": {
     "1": {
       "additions": 4235,
@@ -52,15 +52,15 @@
       "deletions": 141
     },
     "12": {
-      "additions": 1871,
-      "deletions": 497
+      "additions": 2572,
+      "deletions": 753
     }
   },
   "repos_scanned": 10,
-  "total_commits": 78,
+  "total_commits": 90,
   "skipped_commits": 0,
   "skipped_reason": "",
-  "updated": "2026-12-18T06:03:37Z",
+  "updated": "2026-12-19T05:50:38Z",
   "methodology": "GitHub REST API, deduplicated by SHA, excluding merge commits",
   "coverage": "Public owned repos + private repos accessible to token"
 }
