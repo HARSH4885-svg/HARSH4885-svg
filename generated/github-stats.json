@@ -2,51 +2,51 @@
   "repos": 10,
   "stars": 1,
   "followers": 4,
-  "commits_year": 256,
+  "commits_year": 267,
   "prs": 2,
-  "issues": 15,
+  "issues": 18,
   "top_language": "TypeScript",
-  "total_contributions": 287,
-  "all_time_contributions": 368,
-  "current_streak": 16,
-  "longest_streak": 16,
+  "total_contributions": 301,
+  "all_time_contributions": 382,
+  "current_streak": 18,
+  "longest_streak": 18,
   "languages": [
     {
       "name": "TypeScript",
       "bytes": 1356914,
-      "percent": 35.9,
+      "percent": 35.8,
       "color": "#3B82F6"
     },
     {
       "name": "Java",
       "bytes": 904764,
-      "percent": 23.9,
+      "percent": 23.8,
       "color": "#22D3EE"
     },
     {
       "name": "Jupyter Notebook",
       "bytes": 577930,
-      "percent": 15.3,
+      "percent": 15.2,
       "color": "#34D399"
     },
     {
       "name": "JavaScript",
       "bytes": 357454,
-      "percent": 9.5,
+      "percent": 9.4,
       "color": "#F59E0B"
     },
     {
       "name": "Python",
       "bytes": 331212,
-      "percent": 8.8,
+      "percent": 8.7,
       "color": "#F43F5E"
     },
     {
       "name": "Other",
-      "bytes": 253535,
-      "percent": 6.7,
+      "bytes": 266792,
+      "percent": 7.0,
       "color": "#7CA3AA"
     }
   ],
-  "updated": "2026-12-28 03:31 UTC"
+  "updated": "2026-12-29 05:01 UTC"
 }
