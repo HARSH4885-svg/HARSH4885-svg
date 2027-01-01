@@ -1,15 +1,15 @@
 {
-  "year": 2026,
-  "period_start": "2026-01-01T00:00:00Z",
-  "period_end": "2026-12-31T07:34:08Z",
-  "total_additions": 104058,
-  "total_deletions": 4101,
-  "net_lines": 99957,
-  "total_changed": 108159,
+  "year": 2027,
+  "period_start": "2027-01-01T00:00:00Z",
+  "period_end": "2027-01-01T07:47:09Z",
+  "total_additions": 0,
+  "total_deletions": 0,
+  "net_lines": 0,
+  "total_changed": 0,
   "monthly": {
     "1": {
-      "additions": 4235,
-      "deletions": 63
+      "additions": 0,
+      "deletions": 0
     },
     "2": {
       "additions": 0,
@@ -20,23 +20,23 @@
       "deletions": 0
     },
     "4": {
-      "additions": 15939,
-      "deletions": 1023
+      "additions": 0,
+      "deletions": 0
     },
     "5": {
       "additions": 0,
       "deletions": 0
     },
     "6": {
-      "additions": 17760,
-      "deletions": 332
+      "additions": 0,
+      "deletions": 0
     },
     "7": {
-      "additions": 11980,
-      "deletions": 45
+      "additions": 0,
+      "deletions": 0
     },
     "8": {
-      "additions": 309,
+      "additions": 0,
       "deletions": 0
     },
     "9": {
@@ -44,23 +44,23 @@
       "deletions": 0
     },
     "10": {
-      "additions": 10425,
-      "deletions": 129
+      "additions": 0,
+      "deletions": 0
     },
     "11": {
-      "additions": 34829,
-      "deletions": 141
+      "additions": 0,
+      "deletions": 0
     },
     "12": {
-      "additions": 8581,
-      "deletions": 2368
+      "additions": 0,
+      "deletions": 0
     }
   },
   "repos_scanned": 10,
-  "total_commits": 187,
+  "total_commits": 0,
   "skipped_commits": 0,
   "skipped_reason": "",
-  "updated": "2026-12-31T07:34:08Z",
+  "updated": "2027-01-01T07:47:09Z",
   "methodology": "GitHub REST API, deduplicated by SHA, excluding merge commits",
   "coverage": "Public owned repos + private repos accessible to token"
 }
